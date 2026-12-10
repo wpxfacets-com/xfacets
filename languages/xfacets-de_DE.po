@@ -1,0 +1,1041 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XFacets\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: xfacets\n"
+
+msgid "Filters"
+msgstr "Filter"
+
+msgid "Close filters"
+msgstr "Filter schließen"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Clear all"
+msgstr "Alle zurücksetzen"
+
+msgid "Alpha by author (default)"
+msgstr "Alphabetisch (Standard)"
+
+msgid "Price: low-high"
+msgstr "Preis: niedrig–hoch"
+
+msgid "Price: high-low"
+msgstr "Preis: hoch–niedrig"
+
+msgid "Sort by latest"
+msgstr "Nach Aktualität sortieren"
+
+msgid "Date: old-new"
+msgstr "Datum: alt–neu"
+
+msgid "Date: new-old"
+msgstr "Datum: neu–alt"
+
+msgid "Showing items {start}-{end} of {count}"
+msgstr "Artikel {start}–{end} von {count} werden angezeigt"
+
+msgid "See more"
+msgstr "Mehr anzeigen"
+
+msgid "See less"
+msgstr "Weniger anzeigen"
+
+msgid "No options for the current selection"
+msgstr "Keine Optionen für die aktuelle Auswahl"
+
+msgid "Apply"
+msgstr "Anwenden"
+
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+msgid "Your Prev"
+msgstr "Zurück"
+
+msgid "Your Next"
+msgstr "Weiter"
+
+msgid "Search…"
+msgstr "Suchen…"
+
+msgid "& up"
+msgstr "und mehr"
+
+msgid "Shop order"
+msgstr "Shop-Sortierung"
+
+msgid "Search the product catalog"
+msgstr "Produktkatalog durchsuchen"
+
+msgid "Clear search"
+msgstr "Suche löschen"
+
+msgid "Suggestions"
+msgstr "Vorschläge"
+
+msgid "Products"
+msgstr "Produkte"
+
+msgid "Recent"
+msgstr "Zuletzt"
+
+msgid "Clear"
+msgstr "Löschen"
+
+msgid "Trending searches"
+msgstr "Beliebte Suchanfragen"
+
+msgid "Featured products"
+msgstr "Empfohlene Produkte"
+
+msgid "No suggestions"
+msgstr "Keine Vorschläge"
+
+msgid "Nothing matched “%s”."
+msgstr "Keine Treffer für „%s“."
+
+msgid "No exact match for “%s”. Did you mean"
+msgstr "Keine genaue Übereinstimmung für „%s“. Meinten Sie"
+
+msgid "Showing %d fuzzy matches below."
+msgstr "%d ähnliche Treffer werden unten angezeigt."
+
+msgid "See all %1$d results for “%2$s”"
+msgstr "Alle %1$d Ergebnisse für „%2$s“ anzeigen"
+
+msgid "Browse all %d products"
+msgstr "Alle %d Produkte durchsuchen"
+
+msgid "Loading suggestions…"
+msgstr "Vorschläge werden geladen…"
+
+msgid "%d suggestions loaded."
+msgstr "%d Vorschläge geladen."
+
+msgid "Suggestions are temporarily unavailable. Press Enter to search."
+msgstr "Vorschläge sind vorübergehend nicht verfügbar. Drücken Sie die Eingabetaste, um zu suchen."
+
+msgid "Suggestions are paused briefly. Press Enter to search."
+msgstr "Vorschläge sind kurzzeitig pausiert. Drücken Sie die Eingabetaste, um zu suchen."
+
+msgid "Autosuggest by"
+msgstr "Suchvorschläge von"
+
+msgid "Out of stock"
+msgstr "Nicht vorrätig"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "On sale"
+msgstr "Im Angebot"
+
+msgid "Filters name"
+msgstr "Name der Filter"
+
+msgid "Choose a JSON export to replace the current filters."
+msgstr "Wählen Sie einen JSON-Export, um die aktuellen Filter zu ersetzen."
+
+msgid "This site has one set of Filters. The filter shortcode names another filter form, so it shows nothing. Remove its form-id attribute."
+msgstr "Diese Website hat einen gemeinsamen Satz Filter. Der Filter-Shortcode nennt ein anderes Filterformular und zeigt deshalb nichts an. Entfernen Sie sein form-id-Attribut."
+
+msgid "Filters cannot be deleted. Edit or remove individual facets instead. Nothing was changed."
+msgstr "Die Filter können nicht gelöscht werden. Bearbeiten oder entfernen Sie stattdessen einzelne Facetten. Es wurde nichts geändert."
+
+msgid "There are no Filters to import into. Reload the Filters page and try again. Nothing was changed."
+msgstr "Es gibt keine Filter, in die importiert werden kann. Laden Sie die Seite „Filter“ neu und versuchen Sie es erneut. Es wurde nichts geändert."
+
+msgid "These are not the Filters of this site. Reload the page and try again. Nothing was changed."
+msgstr "Dies sind nicht die Filter dieser Website. Laden Sie die Seite neu und versuchen Sie es erneut. Es wurde nichts geändert."
+
+msgid "This facet does not belong to the Filters of this site. Reload the page and try again. Nothing was changed."
+msgstr "Diese Facette gehört nicht zu den Filtern dieser Website. Laden Sie die Seite neu und versuchen Sie es erneut. Es wurde nichts geändert."
+
+msgid "XFacets import"
+msgstr "XFacets-Import"
+
+msgid "Query Debugger is available only to administrators who enabled it on the storefront."
+msgstr "Der Query Debugger ist nur für Administratoren verfügbar, die ihn im Shop aktiviert haben."
+
+msgid "Open Query Debugger"
+msgstr "Query Debugger öffnen"
+
+msgid "Enable Query Debugger"
+msgstr "Query Debugger aktivieren"
+
+msgid "The request is too large."
+msgstr "Die Anfrage ist zu groß."
+
+msgid "The Query Debugger request is invalid. Reload the page."
+msgstr "Die Query-Debugger-Anfrage ist ungültig. Laden Sie die Seite neu."
+
+msgid "This capture has no catalogue language matching the current page. Reload the page in the language you are debugging."
+msgstr "Diese Erfassung hat keine Katalogsprache, die zur aktuellen Seite passt. Laden Sie die Seite in der Sprache neu, die Sie untersuchen."
+
+msgid "Choose ID or SKU and enter an exact value."
+msgstr "Wählen Sie ID oder SKU und geben Sie einen exakten Wert ein."
+
+msgid "The diagnostic time budget is exhausted."
+msgstr "Das Zeitbudget der Diagnose ist aufgebraucht."
+
+msgid "The transmitted body could not be observed."
+msgstr "Der übertragene Body konnte nicht beobachtet werden."
+
+msgid "Another Query Debugger action is being counted. Try again in a moment."
+msgstr "Eine andere Query-Debugger-Aktion wird gerade gezählt. Versuchen Sie es gleich noch einmal."
+
+msgid "Query Debugger allows %1$d actions per minute. Try again in %2$d seconds."
+msgstr "Der Query Debugger erlaubt %1$d Aktionen pro Minute. Versuchen Sie es in %2$d Sekunden erneut."
+
+msgid "Initial page"
+msgstr "Erste Seite"
+
+msgid "Refinement #%d"
+msgstr "Verfeinerung #%d"
+
+msgid "No capture"
+msgstr "Keine Erfassung"
+
+msgid "No managed slot"
+msgstr "Kein verwalteter Slot"
+
+msgid "Slot %d"
+msgstr "Slot %d"
+
+msgid "Prepared after xfacets_search_query_dsl, but not sent: the managed search stopped before transmission."
+msgstr "Nach xfacets_search_query_dsl vorbereitet, aber nicht gesendet: die verwaltete Suche wurde vor der Übertragung beendet."
+
+msgid "The connection to the gateway failed; the gateway may not have received this body."
+msgstr "Die Verbindung zum Gateway ist fehlgeschlagen; das Gateway hat diesen Body möglicherweise nicht erhalten."
+
+msgid "Sent, but the gateway did not return a usable result."
+msgstr "Gesendet, aber das Gateway hat kein verwendbares Ergebnis geliefert."
+
+msgid "Exact body sent to the gateway after xfacets_search_query_dsl. It differs from the generated body."
+msgstr "Exakter Body, der nach xfacets_search_query_dsl an das Gateway gesendet wurde. Er weicht vom generierten Body ab."
+
+msgid "Exact body sent to the gateway. xfacets_search_query_dsl did not change it."
+msgstr "Exakter Body, der an das Gateway gesendet wurde. xfacets_search_query_dsl hat ihn nicht geändert."
+
+msgid "Nothing was sent to the gateway for this listing, so there is no final body. The generated body was never executed."
+msgstr "Für diese Produktliste wurde nichts an das Gateway gesendet, daher gibt es keinen finalen Body. Der generierte Body wurde nie ausgeführt."
+
+msgid "Built by the plugin before xfacets_search_query_dsl ran. The hook changed it before sending."
+msgstr "Vom Plugin erstellt, bevor xfacets_search_query_dsl lief. Der Hook hat ihn vor dem Senden geändert."
+
+msgid "Built by the plugin before xfacets_search_query_dsl ran. Identical to the final body."
+msgstr "Vom Plugin erstellt, bevor xfacets_search_query_dsl lief. Identisch mit dem finalen Body."
+
+msgid "Captured text, values not re-encoded"
+msgstr "Erfasster Text, Werte nicht neu kodiert"
+
+msgid "Same as the last run"
+msgstr "Wie bei der letzten Ausführung"
+
+msgid "Same as the last attempt, which was not executed"
+msgstr "Wie beim letzten Versuch, der nicht ausgeführt wurde"
+
+msgid "Edited, not run yet"
+msgstr "Bearbeitet, noch nicht ausgeführt"
+
+msgid "Wait for the current action to finish"
+msgstr "Warten Sie, bis die aktuelle Aktion abgeschlossen ist"
+
+msgid "Wait for the storefront search to finish"
+msgstr "Warten Sie, bis die Shop-Suche abgeschlossen ist"
+
+msgid "Run and Check product need a capture of the listing on screen"
+msgstr "Ausführen und Produkt prüfen benötigen eine Erfassung der angezeigten Liste"
+
+msgid "This capture can no longer be used. Reload the page."
+msgstr "Diese Erfassung kann nicht mehr verwendet werden. Laden Sie die Seite neu."
+
+msgid "This capture is older than five minutes. Reload the page or repeat the refinement."
+msgstr "Diese Erfassung ist älter als fünf Minuten. Laden Sie die Seite neu oder wiederholen Sie die Verfeinerung."
+
+msgid "Copied to the clipboard."
+msgstr "In die Zwischenablage kopiert."
+
+msgid "Copy failed. Select the text and copy it manually."
+msgstr "Kopieren fehlgeschlagen. Markieren Sie den Text und kopieren Sie ihn manuell."
+
+msgid "Experiment finished."
+msgstr "Experiment abgeschlossen."
+
+msgid "Product check finished."
+msgstr "Produktprüfung abgeschlossen."
+
+msgid "The body is not valid JSON."
+msgstr "Der Body ist kein gültiges JSON."
+
+msgid "Keyword"
+msgstr "Suchbegriff"
+
+msgid "Custom clause"
+msgstr "Benutzerdefinierte Klausel"
+
+msgid "The evidence is not sufficient for a conclusion."
+msgstr "Die Belege reichen für eine Schlussfolgerung nicht aus."
+
+msgid "New capture: %s."
+msgstr "Neue Erfassung: %s."
+
+msgid "Query Debugger"
+msgstr "Query Debugger"
+
+msgid "Searching"
+msgstr "Suche läuft"
+
+msgid "Resize Query Debugger"
+msgstr "Größe des Query Debuggers ändern"
+
+msgid "%d%% of the window height"
+msgstr "%d%% der Fensterhöhe"
+
+msgid "Query Debugger views"
+msgstr "Ansichten des Query Debuggers"
+
+msgid "Request"
+msgstr "Anfrage"
+
+msgid "Playground"
+msgstr "Playground"
+
+msgid "Check product"
+msgstr "Produkt prüfen"
+
+msgid "edited, not run"
+msgstr "bearbeitet, nicht ausgeführt"
+
+msgid "Restore panel height"
+msgstr "Panelhöhe wiederherstellen"
+
+msgid "Expand panel"
+msgstr "Panel vergrößern"
+
+msgid "Restore panel"
+msgstr "Panel wiederherstellen"
+
+msgid "Minimize panel"
+msgstr "Panel minimieren"
+
+msgid "Close Query Debugger"
+msgstr "Query Debugger schließen"
+
+msgid "Close (Esc)"
+msgstr "Schließen (Esc)"
+
+msgid "Searching · #%d"
+msgstr "Suche läuft · #%d"
+
+msgid "The final body differs from the generated body: xfacets_search_query_dsl changed it."
+msgstr "Der finale Body weicht vom generierten Body ab: xfacets_search_query_dsl hat ihn geändert."
+
+msgid "Customized by hook"
+msgstr "Durch Hook angepasst"
+
+msgid "Receipt expired"
+msgstr "Beleg abgelaufen"
+
+msgid "Copy request ID %s"
+msgstr "Anfrage-ID %s kopieren"
+
+msgid "Copy request ID"
+msgstr "Anfrage-ID kopieren"
+
+msgid "Not sent to the gateway"
+msgstr "Nicht an das Gateway gesendet"
+
+msgid "total"
+msgstr "gesamt"
+
+msgid "products"
+msgstr "Produkte"
+
+msgid "Changes and saves nothing"
+msgstr "Ändert und speichert nichts"
+
+msgid "Turn off"
+msgstr "Ausschalten"
+
+msgid "Fewer details"
+msgstr "Weniger Details"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Searching… the capture will update when the newest results are displayed."
+msgstr "Suche läuft … die Erfassung wird aktualisiert, sobald die neuesten Ergebnisse angezeigt werden."
+
+msgid "The newest refinement failed. The products on screen, and this capture, still belong to the previous selection."
+msgstr "Die neueste Verfeinerung ist fehlgeschlagen. Die angezeigten Produkte und diese Erfassung gehören weiterhin zur vorherigen Auswahl."
+
+msgid "The newest refinement was refused before any search ran (rate limit or temporary protection)."
+msgstr "Die neueste Verfeinerung wurde abgelehnt, bevor eine Suche lief (Ratenbegrenzung oder vorübergehender Schutz)."
+
+msgid "This capture is too large to carry to the browser without shortening it, so it is not shown."
+msgstr "Diese Erfassung ist zu groß, um sie ungekürzt an den Browser zu übertragen, und wird daher nicht angezeigt."
+
+msgid "No capture is available for the products on screen. Reload the page with the Query Debugger enabled."
+msgstr "Für die angezeigten Produkte ist keine Erfassung verfügbar. Laden Sie die Seite mit aktiviertem Query Debugger neu."
+
+msgid "This capture is older than five minutes. Run and Check product are disabled until the listing is captured again."
+msgstr "Diese Erfassung ist älter als fünf Minuten. Ausführen und Produkt prüfen sind deaktiviert, bis die Liste erneut erfasst wird."
+
+msgid "Reload page"
+msgstr "Seite neu laden"
+
+msgid "This result belongs to an older selection and was discarded."
+msgstr "Dieses Ergebnis gehört zu einer älteren Auswahl und wurde verworfen."
+
+msgid "Selection"
+msgstr "Auswahl"
+
+msgid "Includes"
+msgstr "Enthält"
+
+msgid "Excludes"
+msgstr "Schließt aus"
+
+msgid "No facet is selected."
+msgstr "Keine Facette ausgewählt."
+
+msgid "Sort"
+msgstr "Sortierung"
+
+msgid "Page"
+msgstr "Seite"
+
+msgid "per page"
+msgstr "pro Seite"
+
+msgid "Execution"
+msgstr "Ausführung"
+
+msgid "Served by"
+msgstr "Ausgeliefert von"
+
+msgid "Request ID"
+msgstr "Anfrage-ID"
+
+msgid "Slot and language"
+msgstr "Slot und Sprache"
+
+msgid "Timing"
+msgstr "Zeit"
+
+msgid "gateway"
+msgstr "Gateway"
+
+msgid "Elasticsearch"
+msgstr "Elasticsearch"
+
+msgid "at least"
+msgstr "mindestens"
+
+msgid "Customized by xfacets_search_query_dsl"
+msgstr "Durch xfacets_search_query_dsl angepasst"
+
+msgid "Not applicable: nothing was sent"
+msgstr "Nicht zutreffend: es wurde nichts gesendet"
+
+msgid "Warnings and errors"
+msgstr "Warnungen und Fehler"
+
+msgid "Technical code"
+msgstr "Technischer Code"
+
+msgid "Body to show"
+msgstr "Anzuzeigender Body"
+
+msgid "Nothing was sent, so there is no final body"
+msgstr "Es wurde nichts gesendet, daher gibt es keinen finalen Body"
+
+msgid "Final body · sent"
+msgstr "Finaler Body · gesendet"
+
+msgid "Generated · before hook"
+msgstr "Generiert · vor dem Hook"
+
+msgid "%1$d lines · %2$s KiB"
+msgstr "%1$d Zeilen · %2$s KiB"
+
+msgid "Copied"
+msgstr "Kopiert"
+
+msgid "Copy"
+msgstr "Kopieren"
+
+msgid "Edit in Playground"
+msgstr "Im Playground bearbeiten"
+
+msgid "Final body sent to the gateway (after xfacets_search_query_dsl)"
+msgstr "An das Gateway gesendeter finaler Body (nach xfacets_search_query_dsl)"
+
+msgid "Generated body (before xfacets_search_query_dsl)"
+msgstr "Generierter Body (vor xfacets_search_query_dsl)"
+
+msgid "Display shortened. The full text is used by Run and Copy."
+msgstr "Anzeige gekürzt. Ausführen und Kopieren verwenden den vollständigen Text."
+
+msgid "Only your draft text was kept. It was based on %1$s; the experiment and product check of earlier captures were cleared. Run uses %2$s."
+msgstr "Nur Ihr Entwurfstext wurde behalten. Er basierte auf %1$s; Experiment und Produktprüfung früherer Erfassungen wurden verworfen. Ausführen verwendet %2$s."
+
+msgid "Load current capture"
+msgstr "Aktuelle Erfassung laden"
+
+msgid "Experiment body (JSON)"
+msgstr "Experiment-Body (JSON)"
+
+msgid "Runs once against %s, without xfacets_search_query_dsl; the listing never changes."
+msgstr "Wird einmal gegen %s ausgeführt, ohne xfacets_search_query_dsl; die Liste ändert sich nie."
+
+msgid "Run (Ctrl+Enter)"
+msgstr "Ausführen (Strg+Enter)"
+
+msgid "Running…"
+msgstr "Wird ausgeführt …"
+
+msgid "Run experiment"
+msgstr "Experiment ausführen"
+
+msgid "Reset to captured body"
+msgstr "Auf erfassten Body zurücksetzen"
+
+msgid "runs"
+msgstr "führt aus"
+
+msgid "Experiment result"
+msgstr "Ergebnis des Experiments"
+
+msgid "Waiting for the gateway…"
+msgstr "Warten auf das Gateway …"
+
+msgid "No experiment yet"
+msgstr "Noch kein Experiment"
+
+msgid "Edit the body, then run it once through the managed gateway."
+msgstr "Bearbeiten Sie den Body und führen Sie ihn dann einmal über das verwaltete Gateway aus."
+
+msgid "The result appears here and stays separate from the storefront listing."
+msgstr "Das Ergebnis erscheint hier und bleibt von der Shop-Liste getrennt."
+
+msgid "Not the storefront listing"
+msgstr "Nicht die Shop-Liste"
+
+msgid "Based on capture"
+msgstr "Basiert auf Erfassung"
+
+msgid "Hits"
+msgstr "Treffer"
+
+msgid "%1$s total · %2$s returned"
+msgstr "%1$s insgesamt · %2$s zurückgegeben"
+
+msgid "The result was larger than 1 MiB, so only the totals and hit IDs are shown."
+msgstr "Das Ergebnis war größer als 1 MiB, daher werden nur die Summen und Treffer-IDs angezeigt."
+
+msgid "Experiment hits"
+msgstr "Treffer des Experiments"
+
+msgid "The experiment returned no hits."
+msgstr "Das Experiment hat keine Treffer geliefert."
+
+msgid "Hits show only the sanitized _source fields the body requested; product names are not looked up."
+msgstr "Treffer zeigen nur die bereinigten _source-Felder, die der Body angefordert hat; Produktnamen werden nicht nachgeschlagen."
+
+msgid "The gateway answered with a refusal, so nothing was executed."
+msgstr "Das Gateway hat mit einer Ablehnung geantwortet, daher wurde nichts ausgeführt."
+
+msgid "No result was returned. This is not a result and cannot be checked against."
+msgstr "Es wurde kein Ergebnis zurückgegeben. Dies ist kein Ergebnis und kann nicht zur Prüfung verwendet werden."
+
+msgid "Nothing reached the gateway."
+msgstr "Nichts hat das Gateway erreicht."
+
+msgid "Aggregations"
+msgstr "Aggregationen"
+
+msgid "no buckets"
+msgstr "keine Buckets"
+
+msgid "Sanitized response JSON"
+msgstr "Bereinigtes Antwort-JSON"
+
+msgid "Body submitted"
+msgstr "Übermittelter Body"
+
+msgid "Body (not executed)"
+msgstr "Body (nicht ausgeführt)"
+
+msgid "Identify the product by"
+msgstr "Produkt identifizieren über"
+
+msgid "Identifier type"
+msgstr "Art der Kennung"
+
+msgid "Product ID"
+msgstr "Produkt-ID"
+
+msgid "SKU"
+msgstr "SKU"
+
+msgid "Check against"
+msgstr "Prüfen gegen"
+
+msgid "Captured storefront request"
+msgstr "Erfasste Shop-Anfrage"
+
+msgid "Last executed experiment"
+msgstr "Zuletzt ausgeführtes Experiment"
+
+msgid "Available after an experiment is executed"
+msgstr "Verfügbar, nachdem ein Experiment ausgeführt wurde"
+
+msgid "Checking…"
+msgstr "Wird geprüft …"
+
+msgid "Exact ID or SKU. At most 6 bounded probes or 20 seconds, in the same slot and language. Probes are fresh searches sent now, not the original execution."
+msgstr "Exakte ID oder SKU. Höchstens 6 begrenzte Proben oder 20 Sekunden, im selben Slot und in derselben Sprache. Proben sind neue, jetzt gesendete Suchen, nicht die ursprüngliche Ausführung."
+
+msgid "Product check result"
+msgstr "Ergebnis der Produktprüfung"
+
+msgid "Running bounded probes…"
+msgstr "Begrenzte Proben laufen …"
+
+msgid "Why is a product in, or missing from, this listing?"
+msgstr "Warum ist ein Produkt in dieser Liste enthalten oder fehlt darin?"
+
+msgid "Enter an exact product ID or SKU. Variations are checked through their parent."
+msgstr "Geben Sie eine exakte Produkt-ID oder SKU ein. Variationen werden über ihr übergeordnetes Produkt geprüft."
+
+msgid "The verdict comes first, then every condition that fails, with the facet or base rule that created it."
+msgstr "Zuerst kommt das Ergebnis, dann jede nicht erfüllte Bedingung mit der Facette oder Basisregel, die sie erzeugt hat."
+
+msgid "Timeouts and exhausted budgets stay unknown; they are never shown as proof."
+msgstr "Zeitüberschreitungen und aufgebrauchte Budgets bleiben unbekannt; sie werden nie als Beweis dargestellt."
+
+msgid "against"
+msgstr "gegen"
+
+msgid "Complete"
+msgstr "Vollständig"
+
+msgid "Partial: some evidence is unknown"
+msgstr "Teilweise: einige Belege sind unbekannt"
+
+msgid "Fresh managed probe: the listing was served by WordPress"
+msgstr "Neue verwaltete Probe: Die Liste wurde von WordPress ausgeliefert"
+
+msgid "Products with this SKU"
+msgstr "Produkte mit dieser SKU"
+
+msgid "Product ID %d"
+msgstr "Produkt-ID %d"
+
+msgid "Check #%d"
+msgstr "#%d prüfen"
+
+msgid "Storefront lists the parent product. Standard filters evaluate the parent document, so a matching parent does not prove that this variation matched."
+msgstr "Der Shop listet das übergeordnete Produkt. Standardfilter werten das übergeordnete Dokument aus; ein passendes übergeordnetes Produkt beweist daher nicht, dass diese Variante passte."
+
+msgid "Failing conditions (%d)"
+msgstr "Nicht erfüllte Bedingungen (%d)"
+
+msgid "fails"
+msgstr "nicht erfüllt"
+
+msgid "Not established (%d)"
+msgstr "Nicht festgestellt (%d)"
+
+msgid "unknown"
+msgstr "unbekannt"
+
+msgid "Why the result is partial"
+msgstr "Warum das Ergebnis unvollständig ist"
+
+msgid "Original request"
+msgstr "Ursprüngliche Anfrage"
+
+msgid "In the returned products"
+msgstr "In den zurückgegebenen Produkten"
+
+msgid "position"
+msgstr "Position"
+
+msgid "Rendered by WooCommerce"
+msgstr "Von WooCommerce dargestellt"
+
+msgid "Fresh probes sent now"
+msgstr "Jetzt gesendete neue Proben"
+
+msgid "In the index"
+msgstr "Im Index"
+
+msgid "Variation in the index"
+msgstr "Variante im Index"
+
+msgid "Whole query"
+msgstr "Gesamte Abfrage"
+
+msgid "Fresh position"
+msgstr "Aktuelle Position"
+
+msgid "Budget used"
+msgstr "Verbrauchtes Budget"
+
+msgid "probes"
+msgstr "Proben"
+
+msgid "seconds"
+msgstr "Sekunden"
+
+msgid "Passing conditions"
+msgstr "Erfüllte Bedingungen"
+
+msgid "passes"
+msgstr "erfüllt"
+
+msgid "Identity resolution"
+msgstr "Auflösung der Identität"
+
+msgid "Probe evidence"
+msgstr "Belege der Proben"
+
+msgid "The Elasticsearch facts come from fresh probes sent now, not from the original request."
+msgstr "Die Elasticsearch-Fakten stammen aus jetzt gesendeten neuen Proben, nicht aus der ursprünglichen Anfrage."
+
+msgid "Developer tool. Nothing you do here changes the storefront, its settings or Analytics, and nothing is saved."
+msgstr "Entwicklerwerkzeug. Nichts, was Sie hier tun, ändert den Shop, seine Einstellungen oder Analytics, und nichts wird gespeichert."
+
+msgid "Turn off Query Debugger"
+msgstr "Query Debugger ausschalten"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "Gateway"
+msgstr "Gateway"
+
+msgid "Managed search (gateway)"
+msgstr "Verwaltete Suche (Gateway)"
+
+msgid "WordPress fallback"
+msgstr "WordPress-Fallback"
+
+msgid "WordPress fallback after the managed search failed"
+msgstr "WordPress-Fallback, nachdem die verwaltete Suche fehlgeschlagen ist"
+
+msgid "Not sent · WordPress"
+msgstr "Nicht gesendet · WordPress"
+
+msgid "WordPress fallback; the managed search was not sent"
+msgstr "WordPress-Fallback; die verwaltete Suche wurde nicht gesendet"
+
+msgid "WordPress"
+msgstr "WordPress"
+
+msgid "WordPress (managed search is not enabled for the storefront)"
+msgstr "WordPress (die verwaltete Suche ist für den Shop nicht aktiviert)"
+
+msgid "WordPress (forced)"
+msgstr "WordPress (erzwungen)"
+
+msgid "WordPress (forced with force-wp)"
+msgstr "WordPress (mit force-wp erzwungen)"
+
+msgid "Unobserved"
+msgstr "Nicht beobachtet"
+
+msgid "Managed result without an observed gateway transmission"
+msgstr "Verwaltetes Ergebnis ohne beobachtete Gateway-Übertragung"
+
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+msgid "Failed: no engine could serve this listing"
+msgstr "Fehlgeschlagen: keine Engine konnte diese Produktliste ausliefern"
+
+msgid "Unavailable"
+msgstr "Nicht verfügbar"
+
+msgid "Executed once by the managed gateway"
+msgstr "Einmal vom verwalteten Gateway ausgeführt"
+
+msgid "Rejected by the gateway"
+msgstr "Vom Gateway abgelehnt"
+
+msgid "Failed before a result was returned"
+msgstr "Fehlgeschlagen, bevor ein Ergebnis zurückkam"
+
+msgid "Not sent"
+msgstr "Nicht gesendet"
+
+msgid "No WordPress product has this ID or SKU."
+msgstr "Kein WordPress-Produkt hat diese ID oder SKU."
+
+msgid "Several products have this SKU. Check one of them by ID."
+msgstr "Mehrere Produkte haben diese SKU. Prüfen Sie eines davon über die ID."
+
+msgid "The SKU could not be resolved exactly within the lookup limit. Check the product by ID."
+msgstr "Die SKU konnte innerhalb des Suchlimits nicht exakt aufgelöst werden. Prüfen Sie das Produkt über die ID."
+
+msgid "This variation has no parent product."
+msgstr "Diese Variante hat kein übergeordnetes Produkt."
+
+msgid "The product is not in the index for this slot and language. Synchronise it, and check that it is published and in this language."
+msgstr "Das Produkt ist für diesen Slot und diese Sprache nicht im Index. Synchronisieren Sie es und prüfen Sie, ob es veröffentlicht und in dieser Sprache ist."
+
+msgid "The product is indexed, but this query excludes it."
+msgstr "Das Produkt ist indexiert, aber diese Abfrage schließt es aus."
+
+msgid "The product matches this query and is on the requested page."
+msgstr "Das Produkt passt zu dieser Abfrage und ist auf der angefragten Seite."
+
+msgid "The product matches this query, but it is on another page because of the sort order and page size."
+msgstr "Das Produkt passt zu dieser Abfrage, ist aber wegen Sortierung und Seitengröße auf einer anderen Seite."
+
+msgid "The product matches this query, but it is beyond the searched result window."
+msgstr "Das Produkt passt zu dieser Abfrage, liegt aber außerhalb des durchsuchten Ergebnisfensters."
+
+msgid "The product matches this query; its position could not be determined."
+msgstr "Das Produkt passt zu dieser Abfrage; seine Position konnte nicht bestimmt werden."
+
+msgid "The search returned the product, but WordPress or WooCommerce did not render it."
+msgstr "Die Suche hat das Produkt geliefert, aber WordPress oder WooCommerce hat es nicht dargestellt."
+
+msgid "Some probes did not run because the probe or time budget was used up."
+msgstr "Einige Proben liefen nicht, weil das Proben- oder Zeitbudget aufgebraucht war."
+
+msgid "Whether the product is indexed is unknown, so a non-match is not proof of exclusion."
+msgstr "Ob das Produkt indexiert ist, ist unbekannt; ein fehlender Treffer beweist daher keinen Ausschluss."
+
+msgid "Eligibility could not be determined."
+msgstr "Die Eignung konnte nicht bestimmt werden."
+
+msgid "At least one condition could not be evaluated."
+msgstr "Mindestens eine Bedingung konnte nicht ausgewertet werden."
+
+msgid "The exclusion could not be attributed to a single top-level condition (for example an OR or a custom clause)."
+msgstr "Der Ausschluss konnte keiner einzelnen Bedingung der obersten Ebene zugeordnet werden (zum Beispiel einem ODER oder einer benutzerdefinierten Klausel)."
+
+msgid "The condition results disagree with the whole-query result; treat the attribution as unreliable."
+msgstr "Die Ergebnisse der Bedingungen widersprechen dem Ergebnis der gesamten Abfrage; behandeln Sie die Zuordnung als unzuverlässig."
+
+msgid "The body uses min_score, which depends on scoring; conditions alone cannot explain it."
+msgstr "Der Body verwendet min_score, das von der Bewertung abhängt; Bedingungen allein können das nicht erklären."
+
+msgid "The position could not be determined."
+msgstr "Die Position konnte nicht bestimmt werden."
+
+msgid "A nested condition over variations matched the parent; which variation matched is unknown."
+msgstr "Eine verschachtelte Bedingung über Varianten hat das übergeordnete Produkt getroffen; welche Variante passte, ist unbekannt."
+
+msgid "WordPress served this listing, so xfacets_search_query_dsl was never applied to this generated body."
+msgstr "WordPress hat diese Produktliste ausgeliefert, daher wurde xfacets_search_query_dsl nie auf diesen generierten Body angewendet."
+
+msgid "WordPress served the original listing; the probes ask the managed index, which may differ."
+msgstr "WordPress hat die ursprüngliche Produktliste ausgeliefert; die Proben fragen den verwalteten Index, der abweichen kann."
+
+msgid "The fresh result differs from the captured one: the catalogue or index changed since the capture."
+msgstr "Das aktuelle Ergebnis weicht vom erfassten ab: Katalog oder Index haben sich seit der Erfassung geändert."
+
+msgid "No body is available for this capture."
+msgstr "Für diese Erfassung ist kein Body verfügbar."
+
+msgid "The catalogue language of this capture is unknown."
+msgstr "Die Katalogsprache dieser Erfassung ist unbekannt."
+
+msgid "Rendered"
+msgstr "Dargestellt"
+
+msgid "Skipped by the product template (for example not visible)"
+msgstr "Von der Produktvorlage übersprungen (zum Beispiel nicht sichtbar)"
+
+msgid "Not reached by the product loop"
+msgstr "Von der Produktschleife nicht erreicht"
+
+msgid "Not observed (the theme does not fire the WooCommerce loop hooks)"
+msgstr "Nicht beobachtet (das Theme löst die WooCommerce-Schleifen-Hooks nicht aus)"
+
+msgid "Not applicable"
+msgstr "Nicht zutreffend"
+
+msgid "Experiments are never rendered"
+msgstr "Experimente werden nie dargestellt"
+
+msgid "Your login session or the page expired. Reload the page."
+msgstr "Ihre Anmeldesitzung oder die Seite ist abgelaufen. Laden Sie die Seite neu."
+
+msgid "The network request failed. Check your connection and try again."
+msgstr "Die Netzwerkanfrage ist fehlgeschlagen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+
+msgid "The gateway capability or entitlement this page negotiated has expired. Reload the storefront page and try again."
+msgstr "Die von dieser Seite ausgehandelte Gateway-Fähigkeit oder Berechtigung ist abgelaufen. Laden Sie die Shop-Seite neu und versuchen Sie es erneut."
+
+msgid "The diagnostic time budget was used up before the gateway answered."
+msgstr "Das Zeitbudget der Diagnose war aufgebraucht, bevor das Gateway antwortete."
+
+msgid "The answer arrived after the time budget, so it is not used as a result."
+msgstr "Die Antwort kam nach Ablauf des Zeitbudgets und wird daher nicht als Ergebnis verwendet."
+
+msgid "The managed gateway could not be reached."
+msgstr "Das verwaltete Gateway war nicht erreichbar."
+
+msgid "The managed gateway refused this body. Check the keys and values against the managed search contract."
+msgstr "Das verwaltete Gateway hat diesen Body abgelehnt. Prüfen Sie Schlüssel und Werte anhand des Vertrags der verwalteten Suche."
+
+msgid "Managed search is not available for this site."
+msgstr "Die verwaltete Suche ist für diese Website nicht verfügbar."
+
+msgid "The plugin refused this body before sending it: it is outside the managed search contract."
+msgstr "Das Plugin hat diesen Body vor dem Senden abgelehnt: er liegt außerhalb des Vertrags der verwalteten Suche."
+
+msgid "The gateway returned a response that does not match the contract."
+msgstr "Das Gateway hat eine Antwort geliefert, die nicht dem Vertrag entspricht."
+
+msgid "Base rule: published products"
+msgstr "Grundregel: veröffentlichte Produkte"
+
+msgid "Base rule: catalogue visibility and stock"
+msgstr "Grundregel: Katalogsichtbarkeit und Lagerbestand"
+
+msgid "Not checked"
+msgstr "Nicht geprüft"
+
+msgid "Matches the query"
+msgstr "Entspricht der Abfrage"
+
+msgid "Excluded by the query"
+msgstr "Von der Abfrage ausgeschlossen"
+
+msgid "Final body · not sent"
+msgstr "Finaler Body · nicht gesendet"
+
+msgid "Replace your draft with the generated body of %s?"
+msgstr "Ihren Entwurf durch den generierten Body von %s ersetzen?"
+
+msgid "Replace your draft with the final body of %s?"
+msgstr "Ihren Entwurf durch den finalen Body von %s ersetzen?"
+
+msgid "Your edited text will be discarded, and the experiment and product check will be cleared."
+msgstr "Ihr bearbeiteter Text wird verworfen, und Experiment sowie Produktprüfung werden geleert."
+
+msgid "Replace draft"
+msgstr "Entwurf ersetzen"
+
+msgid "Keep draft"
+msgstr "Entwurf behalten"
+
+msgid "Started from %s"
+msgstr "Ausgangspunkt: %s"
+
+msgid "Choose whether to replace your draft first"
+msgstr "Entscheiden Sie zuerst, ob Ihr Entwurf ersetzt werden soll"
+
+msgid "Enter a product ID as a whole number, for example 123."
+msgstr "Geben Sie eine Produkt-ID als ganze Zahl ein, zum Beispiel 123."
+
+msgid "Enter the exact SKU, at most 100 characters."
+msgstr "Geben Sie die exakte SKU ein, höchstens 100 Zeichen."
+
+msgid "Choose ID or SKU."
+msgstr "Wählen Sie ID oder SKU."
+
+msgid "Enter a Query DSL body as a JSON object."
+msgstr "Geben Sie einen Query-DSL-Body als JSON-Objekt ein."
+
+msgid "The Query DSL body is larger than the 256 KiB managed search limit."
+msgstr "Der Query-DSL-Body ist größer als das Limit der verwalteten Suche von 256 KiB."
+
+msgid "The body is not valid JSON: %s."
+msgstr "Der Body ist kein gültiges JSON: %s."
+
+msgid "The body must be a JSON object, for example {\"query\": {\"match_all\": {}}}."
+msgstr "Der Body muss ein JSON-Objekt sein, zum Beispiel {\"query\": {\"match_all\": {}}}."
+
+msgid "The body could not be checked for repeated keys. Shorten long string values and try again."
+msgstr "Der Body konnte nicht auf doppelte Schlüssel geprüft werden. Kürzen Sie lange Zeichenkettenwerte und versuchen Sie es erneut."
+
+msgid "The number %s would change when sent: managed search can only send numbers that a 64-bit value represents exactly. Write it as a string if the field is text or a keyword."
+msgstr "Die Zahl %s würde sich beim Senden ändern: Die verwaltete Suche kann nur Zahlen senden, die ein 64-Bit-Wert exakt darstellt. Schreiben Sie sie als Zeichenkette, wenn das Feld Text oder ein Keyword ist."
+
+msgid "The key \"%s\" appears twice in one object. Only one value would be sent; remove the duplicate."
+msgstr "Der Schlüssel „%s“ kommt in einem Objekt zweimal vor. Nur ein Wert würde gesendet; entfernen Sie das Duplikat."
+
+msgid "The top-level key \"%1$s\" is not part of the managed search contract. Allowed keys: %2$s."
+msgstr "Der Schlüssel „%1$s“ der obersten Ebene gehört nicht zum Vertrag der verwalteten Suche. Erlaubte Schlüssel: %2$s."
+
+msgid "Use either \"aggs\" or \"aggregations\", not both."
+msgstr "Verwenden Sie entweder „aggs“ oder „aggregations“, nicht beides."
+
+msgid "\"from\" and \"size\" must be whole numbers of at least 0, and together at most 10,000."
+msgstr "„from“ und „size“ müssen ganze Zahlen von mindestens 0 sein und zusammen höchstens 10.000 ergeben."
+
+msgid "The body is nested more than 32 levels deep."
+msgstr "Der Body ist mehr als 32 Ebenen tief verschachtelt."
+
+msgid "The body has more than 2,000 values, the managed search limit."
+msgstr "Der Body hat mehr als 2.000 Werte, das Limit der verwalteten Suche."
+
+msgid "Physical document identity (_index, _id, _routing) cannot be used."
+msgstr "Physische Dokumentidentität (_index, _id, _routing) kann nicht verwendet werden."
+
+msgid "\"%s\" is not allowed by the managed search contract."
+msgstr "„%s“ ist im Vertrag der verwalteten Suche nicht erlaubt."
+
+msgid "This capture could not be verified. Reload the page to capture the listing again."
+msgstr "Diese Erfassung konnte nicht überprüft werden. Laden Sie die Seite neu, um die Produktliste erneut zu erfassen."
+
+msgid "This capture belongs to another login session. Reload the page."
+msgstr "Diese Erfassung gehört zu einer anderen Anmeldesitzung. Laden Sie die Seite neu."
+
+msgid "This capture is older than five minutes. Reload the page or repeat the refinement to capture it again."
+msgstr "Diese Erfassung ist älter als fünf Minuten. Laden Sie die Seite neu oder wiederholen Sie die Verfeinerung, um sie erneut zu erfassen."
+
+msgid "The Filters or the managed environment changed after this capture. Reload the page."
+msgstr "Die Filter oder die verwaltete Umgebung haben sich nach dieser Erfassung geändert. Laden Sie die Seite neu."
+
+msgid "Browse category"
+msgstr "Kategorie ansehen"
+
+msgid "Shop by brand"
+msgstr "Nach Marke einkaufen"
+
+msgid "Browse products"
+msgstr "Produkte ansehen"
+
+msgid "Category for this match"
+msgstr "Kategorie zum Treffer"
+
+#. translators: {count} is the number of additional values, replaced client-side.
+msgid "Show more ({count})"
+msgstr "Mehr anzeigen ({count})"
+
+msgid "Show less"
+msgstr "Weniger anzeigen"
+
+#. translators: {facet} is the filter title, replaced client-side.
+msgid "Search within {facet}"
+msgstr "In \"{facet}\" suchen"
+
+msgid "Search values…"
+msgstr "Werte suchen …"
+
+msgid "Clear value search"
+msgstr "Sucheingabe löschen"
+
+#. translators: {count} is the number of matching filter values, replaced client-side.
+msgid "Matching values: {count}"
+msgstr "Passende Werte: {count}"
+
+msgid "No matching values"
+msgstr "Keine passenden Werte"

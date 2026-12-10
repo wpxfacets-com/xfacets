@@ -1,0 +1,51 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 5
+
+    # This plugin is installed on customer sites, so the runtime is not ours to choose. 8.2 is the
+    # floor composer.json declares; customers may be on anything above it. Checking the range is
+    # what catches "uses syntax the floor cannot parse". Raise `max` to 80500 once PHPStan supports
+    # 8.5 (2.1.x caps at 80499).
+    phpVersion:
+        min: 80200
+        max: 80400
+
+    paths:
+        - includes
+        - xfacets.php
+        - uninstall.php
+
+    scanFiles:
+        # WordPress stubs arrive through the extension above; these do not have one of their own.
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+        - vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
+        # No published stub package exists for these. Add to the files rather than silencing an
+        # error when new calls into them appear.
+        - phpstan/stubs/action-scheduler.php
+        - phpstan/stubs/polylang.php
+        - phpstan/stubs/query-monitor.php
+        - phpstan/stubs/wp-cli-progress.php
+
+    bootstrapFiles:
+        - phpstan/constants.php
+
+    # Set per site in wp-config.php, or by the companion theme kit. Without this PHPStan folds them
+    # to the placeholders in phpstan/constants.php and reports every guard as always-true/false.
+    dynamicConstantNames:
+        - XFACETS_API_BASE
+        - XFACETS_DISABLE_SYNC
+        - XFACETS_DISABLE_SEARCH_ANALYTICS
+        - XFACETS_CLIENT_SIDE_CACHE_VERSION
+
+    # Many collaborators are documented as loose types; trusting those docblocks as certain turns
+    # every duck-typed call into a false positive.
+    treatPhpDocTypesAsCertain: false
+
+    ignoreErrors:
+        # WooCommerce Product Bundles is an optional paid extension with no stub package. The whole
+        # file is guarded at runtime by a class_exists() check.
+        -
+            message: '#WC_Product_Bundle|WC_Bundled_Item#'
+            path: includes/extensions/class-xfacets-woocommerce-bundles.php

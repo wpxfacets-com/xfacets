@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "xfacets/search-results",
+  "version": "0.1.0",
+  "title": "XFacets Search Results",
+  "category": "widgets",
+  "icon": "search",
+  "description": "Displays the WooCommerce product search results filtered by the XFacets Filter Form block.",
+  "example": {},
+  "supports": {
+    "html": false
+  },
+  "textdomain": "xfacets",
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}

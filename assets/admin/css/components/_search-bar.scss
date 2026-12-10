@@ -1,0 +1,236 @@
+.xkit-searchbar-admin {
+  > .xkit-message { margin-bottom: 18px; }
+}
+
+.xkit-searchbar-usage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+
+  .xkit-card { min-width: 0; }
+}
+
+.xkit-searchbar-card {
+  > .xkit-card__head {
+    align-items: flex-start;
+
+    p {
+      max-width: 68ch;
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+  }
+}
+
+.xkit-searchbar-destination {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+  align-items: end;
+  gap: 18px;
+
+  .xkit-field { margin-bottom: 0; }
+  .xkit-message { min-height: 64px; margin: 0; }
+}
+
+.xkit-searchbar-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.xkit-searchbar-number {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--xkit-border-light);
+  border-radius: 11px;
+  background: var(--xkit-card-bg-alt);
+
+  &__label {
+    margin-bottom: 9px;
+    color: var(--xkit-contrast);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  &__hint {
+    margin-top: 9px;
+    color: var(--xkit-contrast-3);
+    font-size: 10.5px;
+    line-height: 1.5;
+  }
+}
+
+.xkit-searchbar-stepper {
+  display: grid;
+  grid-template-columns: 36px minmax(54px, 1fr) 36px;
+  overflow: hidden;
+  border: 1px solid var(--xkit-border-medium);
+  border-radius: 9px;
+  background: #fff;
+
+  button,
+  input {
+    min-width: 0;
+    height: 38px;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  button {
+    display: grid;
+    padding: 0;
+    place-items: center;
+    color: var(--xkit-contrast-2);
+    cursor: pointer;
+    font-size: 17px;
+
+    &:first-child { border-right: 1px solid var(--xkit-border-light); }
+    &:last-child { border-left: 1px solid var(--xkit-border-light); }
+    &:hover { color: var(--xkit-contrast); background: var(--xkit-base-2); }
+    &:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--xkit-accent-blue); outline-offset: -2px; }
+  }
+
+  input[type="number"] {
+    width: 100%;
+    padding: 0 5px;
+    color: var(--xkit-contrast);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button { margin: 0; appearance: none; }
+    &:focus { box-shadow: inset 0 0 0 2px rgba(30, 30, 30, .08); outline: none; }
+  }
+}
+
+.xkit-trending-list {
+  overflow: hidden;
+  border: 1px solid var(--xkit-border-light);
+  border-radius: 11px;
+}
+
+.xkit-trending {
+  display: grid;
+  grid-template-columns: 32px 34px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 62px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--xkit-border-light);
+  background: #fff;
+
+  &:last-child { border-bottom: 0; }
+  &:hover { background: #fdfdfe; }
+  &.has-warning { background: rgba(226, 104, 53, .05); }
+
+  &__drag {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    color: var(--xkit-contrast-3);
+    border: 0;
+    background: transparent;
+    cursor: grab;
+    font-size: 17px;
+
+    &:active { cursor: grabbing; }
+    &:focus-visible { border-radius: 6px; outline: 2px solid var(--xkit-accent-purple); outline-offset: 2px; }
+  }
+
+  &__type {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    color: var(--xkit-accent-purple);
+    border-radius: 8px;
+    background: rgba(136, 29, 236, .08);
+    font-weight: 700;
+  }
+
+  &__main {
+    min-width: 0;
+
+    strong,
+    span,
+    small { display: block; }
+    strong { color: var(--xkit-contrast); font-size: 12.5px; }
+    span { margin-top: 2px; color: var(--xkit-contrast-3); font-size: 10.5px; overflow-wrap: anywhere; }
+    small { margin-top: 3px; color: #b3421c; font-size: 10px; }
+  }
+
+  &__lang {
+    padding: 4px 8px;
+    color: var(--xkit-contrast-3);
+    border: 1px solid var(--xkit-border-light);
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 4px;
+
+    button {
+      padding: 5px 9px;
+      color: var(--xkit-contrast-2);
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 600;
+
+      &:hover,
+      &:focus-visible { color: var(--xkit-contrast); border-color: var(--xkit-border-medium); background: #fff; outline: none; }
+      &.is-danger:hover,
+      &.is-danger:focus-visible { color: var(--xkit-accent); border-color: rgba(255, 99, 99, .35); background: rgba(255, 99, 99, .06); }
+    }
+  }
+}
+
+.xkit-searchbar-tablefoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 11px;
+  color: var(--xkit-contrast-3);
+  font-size: 11px;
+
+  strong { color: var(--xkit-contrast-2); }
+}
+
+// The sticky save bar moved to `components/_unsaved-bar.scss` — it is shared with Fields now.
+
+@media (max-width: 782px) {
+  .xkit-searchbar-usage-grid,
+  .xkit-searchbar-destination { grid-template-columns: 1fr; }
+
+  .xkit-searchbar-destination .xkit-message { min-height: 0; }
+}
+
+@media (max-width: 700px) {
+  .xkit-searchbar-numbers { grid-template-columns: 1fr; }
+  .xkit-searchbar-tablefoot { align-items: flex-start; flex-direction: column; }
+
+  .xkit-trending {
+    grid-template-columns: 30px 32px minmax(0, 1fr);
+
+    &__lang,
+    &__actions { grid-column: 3; justify-self: start; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xkit-searchbar-admin .xkit-card--interactive { transition: none; }
+}

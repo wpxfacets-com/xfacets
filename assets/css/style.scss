@@ -1,0 +1,1457 @@
+.d-none {
+  display: none;
+}
+
+.xfacets-search-facets {
+  .filters-title {
+    font-size:  0.9rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--contrast-2, #575760);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border, #e5e5e5);
+    margin-bottom: 4px;
+  }
+  .xfacets-facet {
+    border-bottom: 1px solid var(--border, #e5e5e5);
+
+    &--header {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 13px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+      transition: color .15s;
+
+      // Reset the browser and theme button chrome property by property; `all: unset` would also
+      // drop the focus indicator. The negative block margins keep the header row height.
+      .facet-toggle {
+        -webkit-appearance: none;
+        appearance: none;
+        box-sizing: border-box;
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        min-width: 36px;
+        height: 36px;
+        min-height: 0;
+        margin: -7px -8px -7px 8px;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        background: none;
+        box-shadow: none;
+        color: var(--contrast-2, #575760);
+        font: inherit;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        cursor: pointer;
+        transition: color .15s, background-color .15s;
+
+        &:hover {
+          background-color: rgba(0, 0, 0, .05);
+          color: var(--contrast, #222);
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--contrast, #222);
+          outline-offset: 2px;
+        }
+
+        .facet-toggle__icon {
+          display: block;
+          width: 16px;
+          height: 16px;
+          transition: transform .15s;
+        }
+
+        // Chevron points down while collapsed and up while the facet is open.
+        &[aria-expanded="true"] .facet-toggle__icon {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    .xfacets-facet-empty {
+      margin: 0 0 13px;
+      color: var(--contrast-3, #8a8a92);
+      font-size: .85rem;
+    }
+
+    .facet-value-search {
+      &__field {
+        display: flex;
+        position: relative;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+
+      &__field input {
+        flex: 1;
+        width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        padding: 5px 38px 5px 32px;
+        border: 1px solid var(--border, #d5d5da);
+        border-radius: var(--radius, 4px);
+        background: var(--bg-alt, #f7f7f9);
+        color: var(--contrast, #222);
+        font-size: .875rem;
+      }
+
+      &__icon,
+      &__clear {
+        position: absolute;
+        color: var(--contrast-2, #575760);
+      }
+
+      &__icon {
+        left: 9px;
+        pointer-events: none;
+      }
+
+      &__clear {
+        inset: 0 2px 0 auto;
+        width: 34px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        border: 0;
+        border-radius: var(--radius, 4px);
+        cursor: pointer;
+      }
+
+      &__status {
+        margin: 0;
+        color: var(--contrast-2, #575760);
+        font-size: .8125rem;
+      }
+
+      &__status:not(:empty) {
+        margin: 3px 0 6px;
+      }
+    }
+
+    .facet-value-search-results {
+      max-height: 238px;
+      padding: 4px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .facet-value-match {
+      color: inherit;
+      background: var(--base-2, #ededf2);
+      font-weight: 700;
+    }
+
+    .facet-value-search-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      margin-top: 6px;
+      padding: 4px 7px;
+      border: 0;
+      border-radius: var(--radius, 4px);
+      background: transparent;
+      color: var(--contrast, #222);
+      font: inherit;
+      font-size: .875rem;
+      font-weight: 600;
+      cursor: pointer;
+
+      &[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+    }
+
+    .facet-value-search-toggle:hover,
+    .facet-value-search__clear:hover {
+      background: var(--bg-alt, #f7f7f9);
+    }
+
+    .facet-value-search-toggle:focus-visible,
+    .facet-value-search__clear:focus-visible,
+    .facet-value-search__field input:focus-visible {
+      outline: 2px solid var(--contrast, #222);
+      outline-offset: 1px;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .facet-value-search__field input {
+        min-height: 44px;
+        padding-right: 48px;
+        font-size: 1rem;
+      }
+      .facet-value-search__clear {
+        width: 44px;
+      }
+      .facet-value-search-toggle {
+        min-height: 44px;
+      }
+      .facet-value-search-results {
+        max-height: 280px;
+      }
+    }
+
+    &.search {
+      .facet-search-wrap {
+        position: relative;
+
+        .search-icon {
+          position: absolute;
+          left: 9px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: var(--contrast-3, #8a8a92);
+          pointer-events: none;
+          display: flex;
+        }
+
+        .search-input {
+          padding: 8px 10px 8px 30px;
+        }
+      }
+    }
+    &.rating {
+      .facet-row {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        .rating-option.active {
+          background: var(--bg-alt, #f7f7f9);
+          font-weight: 500;
+        }
+
+        .rating-option {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 5px 6px;
+          border-radius: var(--radius, 4px);
+          cursor: pointer;
+          transition: background .12s;
+          user-select: none;
+
+          &.on {
+            background: var(--bg-alt, #f7f7f9);
+            font-weight: 500;
+          }
+        }
+
+        .stars {
+          color: #111;
+          letter-spacing: 1px;
+        }
+
+        .star-empty {
+          color: var(--contrast-3, #8a8a92);
+        }
+
+        .rating-label {
+          color: var(--contrast-2, #575760);
+        }
+      }
+    }
+
+    &-items {
+      padding-bottom: 14px;
+
+      .facet-row {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+
+        &:hover {
+          background: var(--bg-alt, #f7f7f9);
+        }
+
+        // The include target is a <label> around a visually hidden native input (XFT-188), so it
+        // keeps the row layout of the former <div> and a 24px minimum target.
+        .facet-checkbox,
+        .facet-radio {
+          position: relative;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          min-height: 24px;
+          margin: 0;
+          padding: 4px 6px;
+          border-radius: var(--radius, 4px);
+          cursor: pointer;
+          font-weight: inherit;
+          transition: background .12s;
+          user-select: none;
+
+          .facet-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            clip-path: inset(50%);
+            border: 0;
+            white-space: nowrap;
+          }
+
+          .facet-input:focus-visible + .xfacets-refinement-list-icon {
+            outline: 2px solid var(--contrast, #222);
+            outline-offset: 2px;
+          }
+
+          // Decorative: labels/counts keep the value's name and native inputs keep its state.
+          .facet-swatch {
+            box-sizing: border-box;
+            display: inline-block;
+            flex: 0 0 auto;
+            width: 20px;
+            height: 20px;
+            overflow: hidden;
+            border: 0;
+            border-radius: 50%;
+            background-color: transparent;
+
+            img {
+              display: block;
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+            }
+          }
+
+          .xfacets-refinement-list-icon {
+            width: 15px;
+            height: 15px;
+            border: 1.5px solid var(--contrast-3, #8a8a92);
+            border-radius: 2px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .12s;
+
+            &.on {
+              background: var(--contrast, #222);
+              border-color: var(--contrast, #222);
+              color: #fff;
+              font-size: 0.8rem;
+            }
+          }
+        }
+
+        .facet-radio .xfacets-refinement-list-icon {
+          border-radius: 50%;
+        }
+
+        // Mapped values use their visual as the indicator; plain/broken-image rows keep the icon.
+        &.has-swatch {
+          &:hover {
+            background: transparent;
+          }
+
+          .facet-checkbox,
+          .facet-radio {
+            gap: 12px;
+            min-height: 32px;
+            padding: 6px 10px;
+
+            .xfacets-refinement-list-icon {
+              display: none;
+            }
+
+            .facet-swatch {
+              transition: transform .12s;
+            }
+
+            .facet-input:checked ~ .facet-swatch {
+              outline: 2px solid var(--contrast, #222);
+              outline-offset: 3px;
+            }
+
+            .facet-input:checked ~ .facet-label {
+              font-weight: 600;
+            }
+
+            // Focus encloses the target, independently of the selected swatch's outer ring.
+            &:has(.facet-input:focus-visible) {
+              outline: 2px dashed var(--contrast, #222);
+              outline-offset: 2px;
+            }
+
+            @media (hover: hover) {
+              &:hover {
+                .facet-swatch {
+                  transform: scale(1.08);
+                }
+              }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+              transition: none;
+
+              &,
+              &:hover {
+                .facet-swatch {
+                  transition: none;
+                  transform: none;
+                }
+              }
+            }
+          }
+        }
+
+        &.excluded .facet-swatch {
+          opacity: .45;
+        }
+
+        .facet-label {
+          flex: 1;
+        }
+
+        .facet-counter {
+          font-size: 0.8rem;
+          color: var(--contrast-3, #8a8a92);
+          margin-left: auto;
+        }
+
+        // Value exclusion (XFT-183): the row's include target and the exclusion button sit side by
+        // side, so neither is nested in the other.
+        &.has-exclude {
+          flex-direction: row;
+          align-items: center;
+
+          .facet-checkbox,
+          .facet-radio {
+            flex: 1;
+            min-width: 0;
+          }
+        }
+
+        &.excluded .facet-label {
+          color: var(--contrast-3, #8a8a92);
+          text-decoration: line-through;
+        }
+
+        // Inactive controls appear on row hover or keyboard focus; an active exclusion always
+        // shows. Opacity, not display or visibility, keeps the button in the tab order.
+        .facet-exclude {
+          -webkit-appearance: none;
+          appearance: none;
+          box-sizing: border-box;
+          display: inline-flex;
+          flex: 0 0 auto;
+          align-items: center;
+          justify-content: center;
+          width: 28px;
+          min-width: 28px;
+          height: 28px;
+          min-height: 0;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          border-radius: 4px;
+          background: none;
+          box-shadow: none;
+          color: var(--contrast-2, #575760);
+          font: inherit;
+          line-height: 1;
+          cursor: pointer;
+          opacity: 0;
+          transition: opacity .12s, color .12s, background-color .12s;
+
+          &:hover {
+            background-color: rgba(0, 0, 0, .05);
+            color: var(--contrast, #222);
+          }
+
+          &:focus-visible {
+            opacity: 1;
+            outline: 2px solid var(--contrast, #222);
+            outline-offset: 1px;
+          }
+
+          &.is-active {
+            opacity: 1;
+            color: #b42318;
+          }
+
+          .facet-exclude__icon {
+            display: block;
+            width: 16px;
+            height: 16px;
+          }
+        }
+
+        &:hover .facet-exclude,
+        &:focus-within .facet-exclude {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  // Touch screens have no hover to reveal the exclusion control: show it on every row, with a
+  // larger target.
+  @media (hover: none), (pointer: coarse) {
+    .xfacets-facet-items .facet-row .facet-exclude {
+      opacity: 1;
+      width: 36px;
+      min-width: 36px;
+      height: 36px;
+    }
+
+    // The same larger target for the include control.
+    .xfacets-facet-items .facet-row .facet-checkbox,
+    .xfacets-facet-items .facet-row .facet-radio {
+      min-height: 36px;
+    }
+  }
+
+  // Value layout "buttons" (XFT-234): each value's label becomes a compact text button around the
+  // same visually hidden native checkbox or radio, so selection, keyboard and the accessible name
+  // are those of the list. The group wraps; the See more link and the empty notice stay below it.
+  // Buttons show text only: the state icon is hidden and no swatch or exclusion control renders.
+  // States: selected is filled and bold, a value without matches in the current selection
+  // (count 0) has a dashed border, focus adds a dashed outline around the button.
+  .xfacets-facet.layout-buttons {
+    .facet-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 2px 0 4px;
+    }
+
+    .facet-buttons .facet-row {
+      flex-direction: row;
+      max-width: 100%;
+
+      &:hover {
+        background: transparent;
+      }
+
+      .facet-checkbox,
+      .facet-radio {
+        box-sizing: border-box;
+        justify-content: center;
+        gap: 6px;
+        min-width: 32px;
+        min-height: 32px;
+        max-width: 100%;
+        padding: 4px 10px;
+        border: 1px solid var(--contrast-3, #8a8a92);
+        border-radius: var(--radius, 4px);
+        background: var(--base-3, #fff);
+        color: var(--contrast, #222);
+        font-size: 0.875rem;
+        line-height: 1.25;
+        transition: background-color .12s, border-color .12s, color .12s;
+
+        .xfacets-refinement-list-icon {
+          display: none;
+        }
+
+        .facet-label {
+          flex: 0 1 auto;
+          min-width: 0;
+          overflow-wrap: anywhere;
+          text-align: center;
+        }
+
+        .facet-counter {
+          margin-left: 0;
+          font-size: 0.75rem;
+          color: inherit;
+          opacity: .75;
+        }
+
+        &:has(.facet-input:focus-visible) {
+          outline: 2px dashed var(--contrast, #222);
+          outline-offset: 2px;
+        }
+
+        @media (hover: hover) {
+          &:hover {
+            border-color: var(--contrast, #222);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+
+      &.is-selected {
+        .facet-checkbox,
+        .facet-radio {
+          border-color: var(--contrast, #222);
+          background: var(--contrast, #222);
+          color: var(--base-3, #fff);
+          font-weight: 600;
+        }
+      }
+
+      &.is-unavailable {
+        .facet-checkbox,
+        .facet-radio {
+          border-style: dashed;
+          color: var(--contrast-2, #575760);
+        }
+      }
+
+      // Selected but without matches in the current selection: still removable, shown by a
+      // thicker dashed border and bold label instead of the fill.
+      &.is-selected.is-unavailable {
+        .facet-checkbox,
+        .facet-radio {
+          border-width: 2px;
+          background: var(--base-3, #fff);
+          color: var(--contrast, #222);
+        }
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .facet-buttons .facet-row .facet-checkbox,
+      .facet-buttons .facet-row .facet-radio {
+        min-width: 36px;
+        min-height: 36px;
+      }
+    }
+  }
+
+  .xfacets-facet.range .xfacets-facet-items {
+    display: flex;
+    flex-direction: column;
+    row-gap: 14px;
+  }
+  .facet-range {
+
+     &.noUi-horizontal {
+       height: 4px;
+       background: rgba(10, 20, 36, 0.1); /* $xkit-border */
+       border: none;
+       border-radius: 9999px;
+       box-shadow: none;
+
+       .noUi-connects {
+         border-radius: 9999px;
+       }
+
+       .noUi-connect {
+         background: var(--contrast, #222);
+       }
+
+       .noUi-handle {
+         width: 18px;
+         height: 18px;
+         border-radius: 50%;
+         background: #ffffff;
+         border: 2px solid var(--contrast, #222); /* $xkit-accent */
+         box-shadow: none;
+         cursor: pointer;
+         top: -7px;
+         right: -9px;
+       }
+
+       .noUi-handle::before,
+       .noUi-handle::after {
+         display: none;
+       }
+
+       .noUi-handle:hover {
+         border-color: var(--contrast, #222);
+       }
+
+       .noUi-handle:focus {
+         outline: none;
+         box-shadow: 0 0 0 3px #11111124; /* $xkit-shadow-focus */
+       }
+     }
+  }
+
+}
+
+.xfacets-applied-filters {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+
+  .xfacets-applied-filters-label {
+    font-size: 12px;
+    color: var(--contrast-3, #8a8a92);
+    margin-right: 2px;
+  }
+
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--contrast, #222);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: opacity .12s;
+
+    &:hover {
+      opacity: .75;
+    }
+
+    .chip-x {
+      font-size: 14px;
+      line-height: 1;
+      opacity: .7;
+    }
+
+    // An exclusion chip reads differently from a selection, and not by colour alone: its text
+    // says "Excluded". It is a native button, so the theme's button chrome is reset here to keep
+    // the chip's look, and it gets its own keyboard focus ring.
+    &.filter-chip--excluded {
+      -webkit-appearance: none;
+      appearance: none;
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      border: 0;
+      background: #fff;
+      color: var(--contrast, #222);
+      box-shadow: inset 0 0 0 1px var(--contrast-3, #8a8a92);
+      font-family: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      letter-spacing: normal;
+      text-transform: none;
+
+      &:focus-visible {
+        outline: 2px solid var(--contrast, #222);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  .clear-all-btn {
+    width: auto;
+    color: var(--contrast, #222);
+    background: none;
+    border: 1px solid var(--border, #e5e5e5);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12.5px;
+    font-family: inherit;
+    transition: all .12s;
+
+    &:hover {
+      border-color: var(--contrast, #222);
+      color: var(--contrast, #222);
+    }
+  }
+}
+
+.xfacets-filter-toggle,
+.xfacets-filter-drawer__backdrop,
+.xfacets-filter-drawer__header {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .xfacets-filter-form--drawer {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .xfacets-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    min-height: 44px;
+    padding: 9px 16px;
+    border: 1px solid var(--contrast, #111);
+    border-radius: var(--radius, 4px);
+    background: var(--contrast, #111);
+    color: var(--base-3, #fff);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .xfacets-filter-drawer__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999997;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: rgba(0, 0, 0, .45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+
+  .xfacets-filter-drawer__panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 999998;
+    width: min(88vw, 360px);
+    max-width: 100%;
+    padding: 0 20px 24px;
+    background: var(--base-3, #fff);
+    box-shadow: 12px 0 32px rgba(0, 0, 0, .18);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 220ms ease, visibility 0s linear 220ms;
+  }
+
+  .xfacets-filter-drawer__header {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    margin: 0 -20px 4px;
+    padding: 8px 16px 8px 20px;
+    border-bottom: 1px solid var(--border, #e5e5e5);
+    background: var(--base-3, #fff);
+  }
+
+  .xfacets-filter-drawer__header h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+
+  .xfacets-filter-drawer__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--contrast, #111);
+    font: inherit;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .xfacets-filter-drawer__content > .xfacets-form-app > .xfacets-search-facets > .filters-title {
+    display: none;
+  }
+
+  body.admin-bar .xfacets-filter-drawer__backdrop,
+  body.admin-bar .xfacets-filter-drawer__panel {
+    top: 46px;
+  }
+
+  body.xfacets-filter-drawer-open {
+    overflow: hidden;
+  }
+
+  .xfacets-filter-form--drawer.is-open .xfacets-filter-drawer__backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .xfacets-filter-form--drawer.is-open .xfacets-filter-drawer__panel {
+    transform: translateX(0);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .xfacets-filter-drawer__backdrop,
+  .xfacets-filter-drawer__panel {
+    transition: none;
+  }
+}
+
+.xfacets-search-bar-app {
+  /* Theming surface — override these, not the rules below. */
+  --xfs-search-text: #111;
+  --xfs-search-muted: #777;
+  --xfs-search-detail: #666;
+  --xfs-search-light: #aaa;
+  --xfs-search-border: #e4e4e4;
+  --xfs-search-alt: #f7f7f7;
+  --xfs-search-surface: #fff;
+  --xfs-search-accent: #111;
+  --xfs-search-radius: 4px;
+  --xfs-search-panel-radius: 6px;
+  --xfs-search-field-height: 36px;
+  --xfs-search-font-size: 13.5px;
+  --xfs-search-max-width: 400px;
+  --xfs-search-panel-width: 660px;
+
+  position: relative;
+  z-index: auto;
+  display: block;
+  width: 100%;
+  max-width: var(--xfs-search-max-width);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--xfs-search-text);
+  font-family: inherit;
+  font-size: var(--xfs-search-font-size);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+
+  &,
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Neutralise theme typography and spacing on every element the bar renders. */
+  div, section, form, p, h2, span, strong, small, del, mark, kbd, label, button, a {
+    margin: 0;
+    letter-spacing: normal;
+    text-transform: none;
+    text-shadow: none;
+  }
+
+  button, a {
+    box-shadow: none;
+    text-decoration: none;
+    text-transform: none;
+  }
+
+  svg { display: block; vertical-align: middle; }
+  img { max-width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+
+  .xfacets-search-bar { position: relative; }
+
+  .xfacets-search-bar__form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .xfacets-search-bar__screen-reader,
+  .xfacets-search-bar__live {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  .xfacets-search-bar__search-icon {
+    position: absolute;
+    left: 11px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    color: var(--xfs-search-light);
+    pointer-events: none;
+  }
+
+  /*
+   * `[type="search"]` is part of the selector on purpose: themes and WooCommerce
+   * target search inputs by attribute, and matching their specificity is what
+   * keeps the field from inheriting a foreign height, border or margin.
+   */
+  input.xfacets-search-bar__input[type="search"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: var(--xfs-search-field-height);
+    min-height: 0;
+    margin: 0;
+    padding: 0 34px;
+    border: 1px solid var(--xfs-search-border);
+    border-radius: var(--xfs-search-radius);
+    background: var(--xfs-search-alt);
+    background-image: none;
+    box-shadow: none;
+    color: var(--xfs-search-text);
+    font-family: inherit;
+    font-size: var(--xfs-search-font-size);
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: normal;
+    text-align: left;
+    text-transform: none;
+    vertical-align: middle;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color .15s, background .15s, box-shadow .15s;
+
+    &:focus,
+    &:focus-visible {
+      border-color: var(--xfs-search-accent);
+      background: var(--xfs-search-surface);
+      box-shadow: 0 0 0 1px var(--xfs-search-accent);
+      outline: none;
+    }
+  }
+
+  .xfacets-search-bar__input {
+    &::placeholder {
+      color: var(--xfs-search-muted);
+      font-style: normal;
+      opacity: 1;
+    }
+
+    &::-webkit-search-cancel-button,
+    &::-webkit-search-decoration {
+      display: none;
+      -webkit-appearance: none;
+    }
+  }
+
+  .xfacets-search-bar__clear {
+    position: absolute;
+    right: 7px;
+    display: flex;
+    width: 22px;
+    height: 22px;
+    min-height: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--xfs-search-light);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background .12s, color .12s;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--xfs-search-border);
+      color: var(--xfs-search-text);
+      outline: 2px solid transparent;
+    }
+  }
+
+  .xfacets-search-bar__panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 9999;
+    width: min(var(--xfs-search-panel-width), calc(100vw - 48px));
+    overflow: hidden;
+    border: 1px solid var(--xfs-search-border);
+    border-radius: var(--xfs-search-panel-radius);
+    background: var(--xfs-search-surface);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, .10), 0 2px 6px rgba(0, 0, 0, .04);
+    text-align: left;
+  }
+
+  .xfacets-search-bar__correction {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--xfs-search-border);
+    background: #fffbef;
+    color: var(--xfs-search-muted);
+    font-size: 13px;
+    line-height: 1.4;
+
+    button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--xfs-search-text);
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 600;
+      line-height: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+  }
+
+  /*
+   * Carries role="listbox" without creating a box, so the columns and footer
+   * stay direct grid/flex children of the panel while the accessibility tree
+   * gets a listbox that owns only groups and options. Removing this rule
+   * silently breaks the dropdown layout.
+   */
+  .xfacets-search-bar__listbox { display: contents; }
+
+  .xfacets-search-bar__columns { display: grid; grid-template-columns: 214px minmax(0, 1fr); }
+  .xfacets-search-bar__column { min-width: 0; padding: 12px 0; }
+
+  .xfacets-search-bar__column--left {
+    border-right: 1px solid var(--xfs-search-border);
+    background: #fcfcfc;
+  }
+
+  .xfacets-search-bar__heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0 16px 8px;
+    color: var(--xfs-search-light);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+
+    button {
+      margin-left: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--xfs-search-light);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 400;
+      line-height: inherit;
+      letter-spacing: normal;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-transform: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+  }
+
+  .xfacets-search-bar__term,
+  .xfacets-search-bar__product {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    font-family: inherit;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-align: left;
+    text-decoration: none;
+    text-transform: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+
+    &:hover,
+    &.is-active,
+    &:focus-visible {
+      background: var(--xfs-search-alt);
+      color: inherit;
+      outline: 0;
+      text-decoration: none;
+    }
+  }
+
+  .xfacets-search-bar__term {
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 6px 16px;
+    font-size: 13px;
+    line-height: 1.4;
+
+    &:hover .xfacets-search-bar__arrow,
+    &.is-active .xfacets-search-bar__arrow { opacity: 1; }
+  }
+
+  .xfacets-search-bar__taxonomy-group {
+    margin: 0 0 12px;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--xfs-search-border);
+  }
+
+  .xfacets-search-bar__taxonomy-option { min-height: 44px; }
+  .xfacets-search-bar__taxonomy-icon { flex: 0 0 auto; color: var(--xfs-search-light); }
+  .xfacets-search-bar__taxonomy-body { min-width: 0; flex: 1; }
+
+  .xfacets-search-bar__taxonomy-label {
+    display: block;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .xfacets-search-bar__taxonomy-detail {
+    display: block;
+    color: var(--xfs-search-detail);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .xfacets-search-bar__term-icon { flex: 0 0 auto; color: var(--xfs-search-light); }
+
+  .xfacets-search-bar__term-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    strong { font-weight: 600; }
+  }
+
+  .xfacets-search-bar__typed { color: var(--xfs-search-muted); }
+
+  .xfacets-search-bar__arrow {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: var(--xfs-search-light);
+    opacity: 0;
+  }
+
+  .xfacets-search-bar__empty {
+    margin: 0;
+    padding: 20px 16px;
+    color: var(--xfs-search-muted);
+    font-size: 13px;
+    line-height: 1.4;
+
+    &--compact { padding: 2px 16px; }
+  }
+
+  .xfacets-search-bar__product {
+    align-items: center;
+    gap: 11px;
+    min-height: 60px;
+    padding: 7px 16px;
+  }
+
+  .xfacets-search-bar__thumbnail {
+    display: flex;
+    flex: 0 0 38px;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 46px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--xfs-search-alt);
+    color: var(--xfs-search-light);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      object-fit: contain;
+    }
+  }
+
+  .xfacets-search-bar__product-info { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+
+  .xfacets-search-bar__eyebrow {
+    overflow: hidden;
+    color: var(--xfs-search-light);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: .06em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .xfacets-search-bar__product-title {
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    mark {
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font-weight: 700;
+    }
+  }
+
+  .xfacets-search-bar__price {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+
+    strong { font-size: 13px; font-weight: 600; line-height: 1.3; }
+    del { color: var(--xfs-search-light); font-size: 11px; line-height: 1.3; }
+    small { color: var(--xfs-search-light); font-size: 10.5px; line-height: 1.3; }
+  }
+
+  .xfacets-search-bar__footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 43px;
+    padding: 9px 16px;
+    border-top: 1px solid var(--xfs-search-border);
+    background: #fcfcfc;
+  }
+
+  .xfacets-search-bar__see-all {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--xfs-search-text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    text-align: left;
+    -webkit-appearance: none;
+    appearance: none;
+
+    &:hover,
+    &.is-active,
+    &:focus-visible {
+      color: var(--xfs-search-text);
+      outline: 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  .xfacets-search-bar__credit {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    color: var(--xfs-search-light);
+    font-size: 10.5px;
+    line-height: 1;
+    white-space: nowrap;
+
+    kbd {
+      padding: 1px 4px;
+      border: 1px solid var(--xfs-search-border);
+      border-bottom-width: 2px;
+      border-radius: 3px;
+      background: var(--xfs-search-surface);
+      box-shadow: none;
+      color: var(--xfs-search-light);
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+    }
+  }
+}
+
+/*
+ * The Gutenberg block is a thin adapter with no style supports of its own, so its wrapper must not
+ * sit between the app and whatever layout the site builder set up. As a block-level flex item it
+ * shrank to its content, which meant `flex-grow`, `justify-content` and width controls applied to
+ * the parent container silently did nothing. `display: contents` removes it from layout so the bar
+ * itself becomes the flex item the editor's controls actually target.
+ */
+.wp-block-xfacets-search-bar { display: contents; }
+
+/* Rendered for editors when no destination is configured, outside the app wrapper. */
+.xfacets-search-bar__configuration-message {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 4px solid #dba617;
+  background: #fff8e5;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .xfacets-search-bar-app {
+    max-width: none;
+
+    .xfacets-search-bar__panel {
+      right: 0;
+      left: 0;
+      width: auto;
+      max-height: min(70vh, 620px);
+      overflow-y: auto;
+    }
+
+    .xfacets-search-bar__columns { grid-template-columns: 1fr; }
+
+    .xfacets-search-bar__column--left {
+      border-right: 0;
+      border-bottom: 1px solid var(--xfs-search-border);
+    }
+
+    .xfacets-search-bar__term,
+    .xfacets-search-bar__product { min-height: 44px; }
+
+    .xfacets-search-bar__credit { display: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xfacets-search-facets .xfacets-facet--header .facet-toggle,
+  .xfacets-search-facets .xfacets-facet--header .facet-toggle .facet-toggle__icon {
+    transition: none;
+  }
+
+  .xfacets-search-facets .xfacets-facet-items .facet-row .facet-exclude {
+    transition: none;
+  }
+
+  .xfacets-search-bar-app {
+    .xfacets-search-bar__input,
+    .xfacets-search-bar__clear,
+    .xfacets-search-bar__arrow { transition: none; }
+  }
+}

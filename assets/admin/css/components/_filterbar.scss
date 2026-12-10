@@ -1,0 +1,95 @@
+.xkit-filterbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--xkit-border-light);
+  border-radius: 12px;
+  background: var(--xkit-base-3);
+
+  &__hint {
+    margin-left: auto;
+    color: var(--xkit-contrast-3);
+    font-size: 12px;
+
+    strong { color: var(--xkit-contrast-2); }
+  }
+}
+
+.xkit-search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 220px;
+  max-width: 340px;
+  padding: 0 12px;
+  border: 1px solid var(--xkit-border-medium);
+  border-radius: 9px;
+  background: #fff;
+
+  &__icon { color: var(--xkit-contrast-3); font-size: 14px; }
+
+  input[type="search"] {
+    flex: 1;
+    min-height: 0;
+    padding: 9px 0;
+    color: var(--xkit-contrast);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: 13.5px;
+
+    &::placeholder { color: var(--xkit-contrast-3); }
+  }
+
+  &--disabled { opacity: .72; }
+}
+
+.xkit-catdrop {
+  &--disabled { opacity: .72; }
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    color: var(--xkit-contrast);
+    border: 1px solid var(--xkit-border-medium);
+    border-radius: 9px;
+    background: #fff;
+
+    &:disabled { cursor: not-allowed; }
+  }
+
+  // The category whose order the facet list shows.
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &__select {
+    max-width: 260px;
+    min-height: 36px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  &__label { color: var(--xkit-contrast-3); font-size: 12px; }
+  &__value { color: var(--xkit-contrast); font-size: 13.5px; font-weight: 600; }
+  &__chevron { color: var(--xkit-contrast-3); font-size: 10px; }
+}
+
+@media (max-width: 600px) {
+  .xkit-filterbar {
+    align-items: stretch;
+    flex-direction: column;
+
+    &__hint { margin-left: 0; }
+  }
+
+  .xkit-search { width: 100%; max-width: none; }
+  .xkit-catdrop__btn,
+  .xkit-catdrop__select { width: 100%; max-width: none; }
+}

@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "xfacets/filter-form",
+	"version": "0.1.0",
+	"title": "XFacets Filter Form",
+	"category": "widgets",
+	"icon": "filter",
+	"description": "Displays the site's default XFacets filter form.",
+	"example": {},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "xfacets",
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

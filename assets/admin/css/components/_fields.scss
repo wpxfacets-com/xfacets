@@ -1,0 +1,367 @@
+.xkit-fields {
+  > .xkit-card__head {
+    align-items: flex-start;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--xkit-border-light);
+
+    p {
+      max-width: 650px;
+      line-height: 1.5;
+    }
+  }
+
+  &-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--xkit-border-light);
+    border-radius: 11px;
+  }
+
+  &-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+
+    th {
+      padding: 10px 14px;
+      color: var(--xkit-contrast-3);
+      border-bottom: 1px solid var(--xkit-border-light);
+      background: var(--xkit-card-bg-alt);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-align: left;
+      text-transform: uppercase;
+
+      &:last-child {
+        width: 130px;
+        text-align: right;
+      }
+    }
+
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--xkit-border-light);
+      font-size: 12.5px;
+      vertical-align: middle;
+    }
+
+    tbody {
+      tr:last-child td { border-bottom: 0; }
+      tr:hover { background: #fdfdfe; }
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-top: 16px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 9px;
+  }
+
+  &-help {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    &__item {
+      padding: 16px 17px;
+      border: 1px solid var(--xkit-border-light);
+      border-radius: 11px;
+      background: var(--xkit-card-bg-alt);
+
+      h3 {
+        margin-bottom: 6px;
+        color: var(--xkit-contrast);
+        font-size: 12.5px;
+      }
+
+      p {
+        color: var(--xkit-contrast-3);
+        font-size: 11.5px;
+        line-height: 1.6;
+      }
+    }
+  }
+}
+
+.xkit-field-name {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  &__icon {
+    display: grid;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    color: var(--xkit-accent-purple);
+    border-radius: 8px;
+    background: rgba(136, 29, 236, .08);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  strong {
+    display: block;
+    color: var(--xkit-contrast);
+    font-size: 13px;
+  }
+
+  div > span {
+    display: block;
+    margin-top: 2px;
+    color: var(--xkit-contrast-3);
+    font-size: 10.5px;
+  }
+}
+
+.xkit-source-chip {
+  display: inline-flex;
+  padding: 4px 9px;
+  color: var(--xkit-contrast-2);
+  border: 1px solid var(--xkit-border-light);
+  border-radius: 20px;
+  background: var(--xkit-base-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.xkit-es-path {
+  display: inline-block;
+  padding: 5px 8px;
+  color: var(--xkit-contrast-2);
+  border: 1px solid var(--xkit-border-light);
+  border-radius: 7px;
+  background: var(--xkit-base-2);
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10.5px;
+  overflow-wrap: anywhere;
+}
+
+.xkit-weight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  input {
+    width: 72px;
+    min-height: 34px;
+    padding: 6px 9px;
+    color: var(--xkit-contrast);
+    border: 1px solid var(--xkit-border-medium);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: none;
+    font-size: 12px;
+    font-weight: 600;
+
+    &:focus {
+      border-color: var(--xkit-contrast);
+      box-shadow: 0 0 0 3px rgba(30, 30, 30, .06);
+      outline: none;
+    }
+  }
+
+  > span {
+    color: var(--xkit-contrast-3);
+    font-size: 10.5px;
+  }
+
+  &.has-error input {
+    border-color: var(--xkit-accent);
+    box-shadow: 0 0 0 3px rgba(255, 99, 99, .08);
+  }
+}
+
+.xkit-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+// The field count and save actions moved into the shared sticky bar
+// (`components/_unsaved-bar.scss`); Fields no longer has its own card footer.
+
+.xkit-no-reindex {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #17714a;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--xkit-accent-green);
+    content: "";
+  }
+}
+
+.xkit-field--short {
+  max-width: 180px;
+}
+
+.xkit-field-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--xkit-border-light);
+  border-radius: 9px;
+  background: var(--xkit-base-2);
+
+  span {
+    color: var(--xkit-contrast-3);
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  code {
+    color: var(--xkit-contrast);
+    font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    word-break: break-all;
+  }
+}
+
+.xkit-field-editor__error {
+  margin-top: 12px;
+  color: #9b3434;
+  font-size: 11.5px;
+}
+
+// Shown in the facet modal footer while a search-field draft blocks the facet Save.
+.xkit-field-draft-note {
+  color: #8a5a00;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.xkit-source-chip.has-error {
+  color: #9b3434;
+  border-color: var(--xkit-accent);
+}
+
+// Shared Search Bar / Search facet field list. Search facets keep the editor inline inside their
+// existing modal; Search Bar uses the shared side panel.
+.xkit-search-fields {
+  display: grid;
+  gap: 12px;
+  container-type: inline-size;
+
+  &__bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  &__hint {
+    margin: 0;
+    max-width: 560px;
+    color: var(--xkit-contrast-3);
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+
+  &__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  &__empty {
+    margin: 0;
+    padding: 14px;
+    color: var(--xkit-contrast-3);
+    border: 1px dashed var(--xkit-border-medium);
+    border-radius: 11px;
+    font-size: 12px;
+    text-align: center;
+  }
+}
+
+.xkit-field-editor {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--xkit-border-medium);
+  border-radius: 11px;
+  background: var(--xkit-card-bg-alt);
+
+  &--panel {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  &:focus-within {
+    border-color: var(--xkit-contrast-3);
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--xkit-contrast);
+    font-size: 13px;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}
+
+// In the facet modal (or any narrow column) the toolbar stacks and the two informational columns
+// give way, so weight and the row actions stay reachable without horizontal scrolling.
+@container (max-width: 640px) {
+  .xkit-search-fields__bar {
+    flex-direction: column;
+  }
+
+  .xkit-search-fields .xkit-fields-table {
+    min-width: 0;
+
+    .xkit-fields-table__optional {
+      display: none;
+    }
+  }
+}
+
+@media (max-width: 650px) {
+  .xkit-fields {
+    > .xkit-card__head,
+    &__footer {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    &__actions {
+      justify-content: flex-end;
+    }
+
+    &-help {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .xkit-field-preview {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

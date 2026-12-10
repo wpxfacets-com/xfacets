@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<ruleset name="XFacets">
+	<description>WordPress Coding Standards ruleset for the XFacets WooCommerce plugin.</description>
+
+	<!-- What to scan -->
+	<file>xfacets.php</file>
+	<file>uninstall.php</file>
+	<file>includes</file>
+	<file>templates</file>
+	<file>assets/wp-blocks/wp-blocks.php</file>
+	<file>assets/wp-blocks/src</file>
+
+	<!-- Exclude third-party, build outputs, and developer-only files -->
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/tests/*</exclude-pattern>
+	<exclude-pattern>*/phpstan/*</exclude-pattern>
+	<exclude-pattern>*/assets/wp-blocks/build/*</exclude-pattern>
+
+	<!-- Show sniff codes, progress, and colors; run in parallel -->
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<arg name="colors"/>
+	<arg name="parallel" value="8"/>
+	<arg name="basepath" value="."/>
+
+	<!-- Minimum supported WordPress and PHP versions -->
+	<config name="minimum_wp_version" value="6.9"/>
+	<config name="testVersion" value="8.2-"/>
+
+	<!-- Full WordPress Coding Standards (Core + Extra + Docs) -->
+	<rule ref="WordPress">
+		<!-- Do not rewrite machine-readable lowercase enum/contract values such as `'wordpress'` or `@xfacets-backend managed,wordpress`. -->
+		<exclude name="WordPress.WP.CapitalPDangit"/>
+	</rule>
+
+	<!-- Verify text domain consistency -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="xfacets"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Enforce plugin prefixes on global symbols -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="xfacets"/>
+				<element value="XFacets"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Templates and Gutenberg render.php files intentionally use local variables in global scope -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>*/templates/*</exclude-pattern>
+		<exclude-pattern>*/assets/wp-blocks/src/*/render.php</exclude-pattern>
+	</rule>
+</ruleset>

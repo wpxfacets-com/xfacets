@@ -1,0 +1,615 @@
+@import "../../../admin/css/variables";
+
+body .xkit {
+  .fs {
+    &-12 {
+      font-size: 12px;
+    }
+    &-16 {
+      font-size: $h6-font-size;
+    }
+    &-18 {
+      font-size: $h5-font-size;
+    }
+    &-24 {
+      font-size: $h4-font-size;
+    }
+    &-28 {
+      font-size: $h3-font-size;
+    }
+    &-30 {
+      font-size: $h2-font-size;
+    }
+    &-45 {
+      font-size: $h1-font-size;
+    }
+  }
+
+  .w {
+
+    &-0 {
+      width: 0 !important;
+    }
+    &-20 {
+      width: 20px !important;
+    }
+
+    /* SM */
+    @media screen and (min-width: 481px) {
+      &-sm{
+
+      }
+    }
+    /* MD */
+    @media screen and (min-width: 769px) {
+      &-md{
+        &-auto {
+          width: auto !important;
+        }
+      }
+    }
+    /* LG */
+    @media screen and (min-width: 921px) {
+
+    }
+    /* XL */
+    @media screen and (min-width: 1201px) {
+
+    }
+    /* XXL */
+    @media screen and (min-width: 1401px) {
+
+    }
+
+    &p {
+      &-10 {
+        width: 10% !important;
+      }
+      &-20 {
+        width: 20% !important;
+      }
+      &-25 {
+        width: 25% !important;
+      }
+      &-30 {
+        width: 33%;
+      }
+      &-50 {
+        width: 50%;
+      }
+      &-60 {
+        width: 60% !important;
+      }
+      &-80 {
+        width: 80% !important;
+      }
+      &-100 {
+        width: 100% !important;
+      }
+
+      /* SM */
+      @media screen and (min-width: 481px) {
+        &-sm{
+
+        }
+      }
+      /* MD */
+      @media screen and (min-width: 769px) {
+        &-md{
+          &-50 {
+            width: 50%;
+          }
+        }
+      }
+      /* LG */
+      @media screen and (min-width: 921px) {
+
+      }
+      /* XL */
+      @media screen and (min-width: 1201px) {
+
+      }
+      /* XXL */
+      @media screen and (min-width: 1401px) {
+
+      }
+    }
+  }
+
+  .m {
+
+    &-0 {
+      margin: 0 !important;
+    }
+
+    &s, &x {
+      &-0 {
+        margin-left: 0 !important;
+      }
+      &-auto {
+        margin-left: auto;
+      }
+
+      &-8 {
+        margin-left: 8px;
+      }
+      &-12 {
+        margin-left: 12px;
+      }
+      &-16 {
+        margin-left: 16px;
+      }
+
+      /* SM */
+      @media screen and (min-width: 481px) {
+        &-sm{
+
+        }
+      }
+      /* MD */
+      @media screen and (min-width: 769px) {
+        &-md{
+
+        }
+      }
+      /* LG */
+      @media screen and (min-width: 921px) {
+
+      }
+      /* XL */
+      @media screen and (min-width: 1201px) {
+
+      }
+      /* XXL */
+      @media screen and (min-width: 1401px) {
+
+      }
+
+    }
+    &e, &x {
+      &-0 {
+        margin-right: 0 !important;
+      }
+      &-auto {
+        margin-right: auto;
+      }
+      &-5 {
+        margin-right: 5px;
+      }
+      &-8 {
+        margin-right: 8px;
+      }
+      &-12 {
+        margin-right: 12px;
+      }
+      &-16 {
+        margin-right: 16px;
+      }
+
+      /* SM */
+      @media screen and (min-width: 481px) {
+        &-sm{
+
+        }
+      }
+      /* MD */
+      @media screen and (min-width: 769px) {
+        &-md{
+
+        }
+      }
+      /* LG */
+      @media screen and (min-width: 921px) {
+
+      }
+      /* XL */
+      @media screen and (min-width: 1201px) {
+
+      }
+      /* XXL */
+      @media screen and (min-width: 1401px) {
+
+      }
+    }
+
+    &t, &y {
+      &-auto {
+        margin-top: auto;
+      }
+      &-0 {
+        margin-top: 0 !important;
+      }
+      &-8 {
+        margin-top: 8px;
+      }
+      &-12 {
+        margin-top: 12px;
+      }
+      &-24 {
+        margin-top: 24px !important;
+      }
+
+      /* SM */
+      @media screen and (min-width: 481px) {
+        &-sm{
+
+        }
+      }
+      /* MD */
+      @media screen and (min-width: 769px) {
+        &-md{
+          &-0 {
+            margin-top: 0 !important;
+          }
+        }
+      }
+      /* LG */
+      @media screen and (min-width: 921px) {
+
+      }
+      /* XL */
+      @media screen and (min-width: 1201px) {
+
+      }
+      /* XXL */
+      @media screen and (min-width: 1401px) {
+
+      }
+    }
+
+    &b, &y {
+      &-auto {
+        margin-bottom: auto;
+      }
+      &-0 {
+        margin-bottom: 0;
+      }
+      &-8 {
+        margin-bottom: 8px;
+      }
+      &-12 {
+        margin-bottom: 12px;
+      }
+      &-24 {
+        margin-bottom: 24px !important;
+      }
+
+      /* SM */
+      @media screen and (min-width: 481px) {
+        &-sm{
+
+        }
+      }
+      /* MD */
+      @media screen and (min-width: 769px) {
+        &-md{
+
+        }
+      }
+      /* LG */
+      @media screen and (min-width: 921px) {
+
+      }
+      /* XL */
+      @media screen and (min-width: 1201px) {
+
+      }
+      /* XXL */
+      @media screen and (min-width: 1401px) {
+
+      }
+    }
+  }
+
+  .p {
+
+    &-0 {
+      padding: 0 !important;
+    }
+    &-24 {
+      padding: 24px;
+    }
+
+    &s, &x {
+      &-0 {
+        padding-left: 0 !important;
+      }
+      &-12 {
+        padding-left: 12px !important;
+      }
+      &-18 {
+        padding-left: 18px !important;
+      }
+      &-24 {
+        padding-left: 24px !important;
+      }
+      &-32 {
+        padding-left: 32px;
+      }
+      &-48 {
+        padding-left: 48px !important;
+      }
+
+      /* SM */
+      @media screen and (min-width: 481px) {
+        &-sm{
+
+        }
+      }
+      /* MD */
+      @media screen and (min-width: 769px) {
+        &-md{
+          &-0 {
+            padding-left: 0 !important;
+          }
+          &-12 {
+            padding-left: 12px !important;
+          }
+        }
+      }
+      /* LG */
+      @media screen and (min-width: 921px) {
+
+      }
+      /* XL */
+      @media screen and (min-width: 1201px) {
+
+      }
+      /* XXL */
+      @media screen and (min-width: 1401px) {
+
+      }
+    }
+
+    &e, &x {
+      &-0 {
+        padding-right: 0 !important;
+      }
+      &-12 {
+        padding-right: 12px !important;
+      }
+      &-18 {
+        padding-right: 18px !important;
+      }
+      &-24 {
+        padding-right: 24px !important;
+      }
+      &-32 {
+        padding-right: 32px !important;
+      }
+      &-48 {
+        padding-right: 48px !important;
+      }
+
+      /* SM */
+      @media screen and (min-width: 481px) {
+        &-sm{
+
+        }
+      }
+      /* MD */
+      @media screen and (min-width: 769px) {
+        &-md{
+          &-0 {
+            padding-right: 0 !important;
+          }
+          &-12 {
+            padding-right: 12px !important;
+          }
+        }
+      }
+      /* LG */
+      @media screen and (min-width: 921px) {
+
+      }
+      /* XL */
+      @media screen and (min-width: 1201px) {
+
+      }
+      /* XXL */
+      @media screen and (min-width: 1401px) {
+
+      }
+    }
+
+    &t, &y {
+      &-0 {
+        padding-top: 0px !important;
+      }
+      &-6 {
+        padding-top: 6px !important;
+      }
+      &-12 {
+        padding-top: 12px !important;
+      }
+      &-18 {
+        padding-top: 18px !important;
+      }
+      &-24 {
+        padding-top: 24px;
+      }
+      &-32 {
+        padding-top: 32px;
+      }
+      &-72 {
+        padding-top: 72px;
+      }
+    }
+    &b, &y {
+      &-0 {
+        padding-bottom: 0px !important;
+      }
+      &-6 {
+        padding-bottom: 6px !important;
+      }
+      &-12 {
+        padding-bottom: 12px !important;
+      }
+      &-18 {
+        padding-bottom: 18px !important;
+      }
+      &-24 {
+        padding-bottom: 24px;
+      }
+      &-32 {
+        padding-bottom: 32px;
+      }
+      &-72 {
+        padding-bottom: 72px;
+      }
+    }
+
+    /* SM */
+    @media screen and (min-width: 481px) {
+      &-sm{
+
+      }
+    }
+    /* MD */
+    @media screen and (min-width: 769px) {
+      &-md{
+        &-50 {
+          width: 50%;
+        }
+      }
+    }
+    /* LG */
+    @media screen and (min-width: 921px) {
+
+    }
+    /* XL */
+    @media screen and (min-width: 1201px) {
+
+    }
+    /* XXL */
+    @media screen and (min-width: 1401px) {
+
+    }
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  .text {
+    &-primary {
+      color: $palette-primary-main;
+    }
+    &-success {
+      color: $palette-success-main;
+    }
+    &-error {
+      color: $palette-error-main;
+    }
+
+    &-center {
+      text-align: center;
+    }
+    &-right {
+      text-align: right;
+    }
+  }
+
+  .d {
+    &-none {
+      display: none;
+    }
+    &-flex {
+      display: flex;
+    }
+    &-inline-block {
+      display: inline-block;
+    }
+
+    /* SM */
+    @media screen and (min-width: 481px) {
+      &-sm{
+        &-none {
+          display: none;
+        }
+        &-table-cell {
+          display: table-cell;
+        }
+      }
+    }
+    /* MD */
+    @media screen and (min-width: 769px) {
+      &-md{
+        &-none {
+          display: none;
+        }
+        &-table-cell {
+          display: table-cell;
+        }
+        &-flex {
+          display: flex;
+        }
+      }
+    }
+    /* LG */
+    @media screen and (min-width: 921px) {
+
+    }
+    /* XL */
+    @media screen and (min-width: 1201px) {
+
+    }
+    /* XXL */
+    @media screen and (min-width: 1401px) {
+
+    }
+  }
+
+  .flex {
+    &-grow {
+      &-1 {
+        flex-grow: 1;
+      }
+    }
+
+    &-wrap {
+      flex-wrap: wrap;
+    }
+  }
+
+  .align {
+    &-center {
+      align-items: center;
+    }
+  }
+
+  .float {
+    &-end {
+      float: right;
+      margin-left: auto;
+    }
+
+    /* SM */
+    @media screen and (min-width: 481px) {
+      &-sm{
+
+      }
+    }
+    /* MD */
+    @media screen and (min-width: 769px) {
+      &-md{
+        &-end {
+          float: right;
+          margin-left: auto;
+        }
+      }
+    }
+    /* LG */
+    @media screen and (min-width: 921px) {
+
+    }
+    /* XL */
+    @media screen and (min-width: 1201px) {
+
+    }
+    /* XXL */
+    @media screen and (min-width: 1401px) {
+
+    }
+  }
+}

@@ -1,0 +1,50 @@
+name: CI
+
+# The whole suite is offline: no database, no WordPress install, no network. It runs as plain PHP
+# processes, so this workflow needs nothing beyond a PHP binary — not even `composer install`,
+# because tests/run.php deliberately has no dependencies.
+#
+# tests/manual/test-search-analytics-gateway-canary.php is not here. It needs WP-CLI, a live
+# managed gateway and a real slot assignment, so it stays an explicit pre-release check.
+# tests/live/ needs a running Elasticsearch for the same reason.
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      # This plugin is installed on customer sites, so the runtime is not ours to choose. 8.2 is
+      # the floor composer.json declares; 8.5 is the newest a customer could be running. Testing
+      # the two ends is what catches both "uses syntax the floor cannot parse" and "relies on
+      # behaviour the newest version deprecated". fail-fast off so one end does not hide the other.
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.5']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          # pdo_sqlite backs the in-memory $wpdb stub in tests/lib/class-wpdb-sqlite-stub.php.
+          extensions: json, mbstring, pdo, pdo_sqlite
+          coverage: none
+          tools: composer:v2
+
+      - name: Run the suite
+        run: composer test

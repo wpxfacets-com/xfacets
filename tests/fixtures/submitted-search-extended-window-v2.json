@@ -1,0 +1,55 @@
+{
+    "api_version": 1,
+    "query_contract_version": 2,
+    "mapping_version": "products-v1",
+    "result": {
+        "took": 0,
+        "timed_out": false,
+        "hits": {
+            "total": {
+                "value": 100,
+                "relation": "gte"
+            },
+            "hits": [
+                {
+                    "_source": {
+                        "post_id": 49
+                    },
+                    "_score": 0.018102883355176933
+                },
+                {
+                    "_source": {
+                        "post_id": 52
+                    },
+                    "_score": 0.018102883355176933
+                },
+                {
+                    "_source": {
+                        "post_id": 50
+                    },
+                    "_score": 0.0180999180999181
+                },
+                {
+                    "_source": {
+                        "post_id": 51
+                    },
+                    "_score": 0.0180999180999181
+                }
+            ]
+        },
+        "aggregations": {}
+    },
+    "slot": 1,
+    "language": "de",
+    "search": {
+        "mode": "hybrid",
+        "reason": null,
+        "window": {
+            "limit": 100,
+            "available": 100,
+            "returned": 4,
+            "has_more": false,
+            "catalogue_total": null
+        }
+    }
+}

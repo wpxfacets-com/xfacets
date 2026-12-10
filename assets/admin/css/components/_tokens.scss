@@ -1,0 +1,20 @@
+@mixin properties {
+  --xkit-contrast: #1e1e1e;
+  --xkit-contrast-2: #5e5e6b;
+  --xkit-contrast-3: #8e8e98;
+  --xkit-base: #eeeef0;
+  --xkit-base-2: #f6f6f8;
+  --xkit-base-3: #fff;
+  --xkit-accent: #ff6363;
+  --xkit-accent-blue: #56c2ff;
+  --xkit-accent-green: #59d499;
+  --xkit-accent-yellow: #ffc531;
+  --xkit-accent-purple: #881dec;
+  --xkit-bg-dark: #0a0f1e;
+  --xkit-border-light: #ececf0;
+  --xkit-border-medium: #dbdbe2;
+  --xkit-border-strong: #c0c0cc;
+  --xkit-card-bg-alt: #fafafc;
+  --xkit-card-shadow: 0 10px 30px -10px rgba(0, 0, 0, .08);
+  --xkit-card-shadow-hover: 0 20px 40px -15px rgba(0, 0, 0, .15);
+}

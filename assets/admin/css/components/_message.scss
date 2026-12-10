@@ -1,0 +1,64 @@
+.xkit-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+
+  &__indicator { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; }
+  &__content { min-width: 0; }
+  &__spacer { margin-left: auto; }
+  strong { font-weight: 700; }
+
+  &__detail { display: block; margin-top: 1px; opacity: .88; }
+
+  &--success { color: #17714a; border-color: rgba(89, 212, 153, .25); background: rgba(89, 212, 153, .12); }
+  &--success > .xkit-message__indicator { background: var(--xkit-accent-green); box-shadow: 0 0 0 4px rgba(89, 212, 153, .2); }
+  &--info { color: #16648f; border-color: rgba(86, 194, 255, .28); background: rgba(86, 194, 255, .12); }
+  &--info > .xkit-message__indicator { background: var(--xkit-accent-blue); box-shadow: 0 0 0 4px rgba(86, 194, 255, .2); }
+  &--warning { color: #815f0c; border-color: rgba(255, 197, 49, .38); background: rgba(255, 197, 49, .14); }
+  &--warning > .xkit-message__indicator { background: var(--xkit-accent-yellow); box-shadow: 0 0 0 4px rgba(255, 197, 49, .2); }
+  &--error { color: #9b3434; border-color: rgba(255, 99, 99, .32); background: rgba(255, 99, 99, .11); }
+  &--error > .xkit-message__indicator { background: var(--xkit-accent); box-shadow: 0 0 0 4px rgba(255, 99, 99, .16); }
+
+  &--empty {
+    padding: 18px;
+    color: var(--xkit-contrast-2);
+    border-color: var(--xkit-border-medium);
+    border-style: dashed;
+    background: var(--xkit-base-2);
+
+    p { margin: 0; }
+  }
+
+  &__icon {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    color: var(--xkit-accent-purple);
+    border-radius: 9px;
+    background: rgba(136, 29, 236, .08);
+    font-size: 16px;
+  }
+}
+
+.xkit-live {
+  padding: 2px 7px;
+  color: #fff;
+  border-radius: 5px;
+  background: var(--xkit-accent-green);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .05em;
+}
+
+@media (max-width: 760px) {
+  .xkit-message { align-items: flex-start; flex-wrap: wrap; }
+  .xkit-message__spacer { display: none; }
+}

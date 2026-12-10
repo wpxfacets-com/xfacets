@@ -1,0 +1,20 @@
+{
+  "name": "xfacets-assets",
+  "version": "1.0.0",
+  "description": "XFacets classic JS and SCSS asset build",
+  "private": true,
+  "type": "module",
+  "author": "wpxfacets.com",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:prod": "node build.mjs",
+    "build:js": "node build.mjs --js",
+    "build:css": "node build.mjs --css",
+    "watch": "node build.mjs --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.86.0",
+    "vite": "^7.3.8"
+  }
+}

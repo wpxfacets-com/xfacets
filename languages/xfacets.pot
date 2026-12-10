@@ -1,0 +1,2474 @@
+# Copyright (C) 2026 WEBIXKIT SOLUTIONS SRL
+# This file is distributed under the GPLv3 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: XFacets — Advanced Product Filters for WooCommerce 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/xfacets\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-07-31T09:01:09+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: xfacets\n"
+
+#. Plugin Name of the plugin
+#: xfacets.php
+msgid "XFacets — Advanced Product Filters for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: xfacets.php
+msgid "https://www.wpxfacets.com"
+msgstr ""
+
+#. Description of the plugin
+#: xfacets.php
+msgid "Fast, Elasticsearch-powered product filters and facets for WooCommerce."
+msgstr ""
+
+#. Author of the plugin
+#: xfacets.php
+msgid "WEBIXKIT SOLUTIONS SRL"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-assets.php:110
+#: includes/admin/class-xfacets-admin-filter-forms.php:319
+#: includes/class-xfacets-main.php:295
+msgid "close"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-assets.php:111
+#: includes/class-xfacets-main.php:296
+msgid "confirm"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-assets.php:112
+#: includes/class-xfacets-main.php:297
+msgid "Notice"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-assets.php:113
+#: includes/class-xfacets-main.php:320
+msgid "Invalid form fields"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-assets.php:114
+#: includes/admin/class-xfacets-admin-filter-forms.php:315
+msgid "Are you sure you want to delete this facet?"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:181
+#: includes/admin/class-xfacets-admin-filter-forms.php:394
+msgid "New filter form"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:281
+#: includes/admin/class-xfacets-admin-settings.php:342
+#: includes/admin/class-xfacets-admin-sync-page.php:103
+msgid "XFacets navigation"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:283
+#: includes/admin/class-xfacets-admin-menus.php:31
+#: includes/admin/class-xfacets-admin-settings.php:344
+#: includes/admin/class-xfacets-admin-sync-page.php:105
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:284
+#: includes/admin/class-xfacets-admin-menus.php:33
+#: includes/admin/class-xfacets-admin-settings.php:345
+#: includes/admin/class-xfacets-admin-sync-page.php:106
+msgid "Sync"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:285
+#: includes/class-xfacets-install.php:167
+#: templates/admin/filter-forms.php:27
+msgid "Filter form"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:287
+msgid "facets"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:288
+msgid "Saved"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:289
+msgid "Import"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:290
+msgid "Export"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:291
+msgid "Submit"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:293
+msgid "Save Form"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:294
+msgid "Facets"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:295
+msgid "Drag to reorder — the order is reflected on the front-end."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:296
+msgid "Search facets…"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:297
+msgid "Category"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:298
+msgid "All categories"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:299
+msgid "Preview controls"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:300
+msgid "Add new facet"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:301
+msgid "Edit facet"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:302
+msgid "Hidden"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:303
+msgid "Title"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:304
+msgid "Source"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:305
+msgid "Type"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:306
+#: templates/admin/filter-forms.php:29
+msgid "Actions"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:307
+msgid "Source:"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:308
+#: includes/controllers/class-xfacets-debug-controller.php:160
+msgid "Type:"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:309
+#: templates/admin/filter-forms.php:50
+#: templates/admin/filter-forms.php:56
+msgid "Edit"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:310
+msgid "Delete"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:311
+msgid "Delete facet"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:312
+msgid "Drag to reorder"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:313
+msgid "No filters. Start by adding some."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:314
+msgid "No facets match your filters."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:316
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:320
+msgid "Facet"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:321
+msgid "Facet details"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:322
+msgid "Facet Title"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:323
+msgid "Facet Slug"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:324
+msgid "Facet data settings"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:325
+msgid "Facet source"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:326
+msgid "Select facet source"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:327
+msgid "Facet value"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:328
+msgid "Select facet value"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:329
+msgid "Content"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:330
+msgid "Metas"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:331
+msgid "Meta keys"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:332
+msgid "Facet display settings"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:333
+msgid "Facet type"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:334
+msgid "Select facet type"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:335
+msgid "Hide filter (do not display this filter on front-end)"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:336
+msgid "Show a limited number of filter terms"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:337
+msgid "How many items"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:338
+msgid "Facet's display settings depend on the data settings. They will show up once you set the data settings fields."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:339
+msgid "Please fill in the field: "
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:340
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:150
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:162
+msgid "Cancel"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:341
+msgid "Save"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:344
+msgid "Shortcode"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:345
+msgid "PHP function"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:346
+#: includes/controllers/class-xfacets-query-debugger-controller.php:526
+msgid "Copy"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:347
+#: includes/controllers/class-xfacets-query-debugger-controller.php:525
+msgid "Copied"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:348
+msgid "Paste into any page or post using your preferred editor."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:349
+msgid "For theme templates — recommended for developers."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:350
+msgid "Form shortcode: "
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:351
+msgid "Copy the shortcode above."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:352
+msgid "Edit the page where you want the form to appear."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:353
+msgid "Paste the shortcode in the page using you preferred editor."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:354
+msgid "Save the page."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:355
+msgid "Using a php function"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:356
+msgid "Copy this code: "
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:357
+msgid "Open the php template file for the page where you want the form to appear."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:358
+msgid "Paste the function in the template file."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:359
+msgid "Save the file."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:360
+msgid "This should be done by an experienced developer!"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:370
+#: includes/admin/class-xfacets-admin-filter-forms.php:386
+#: includes/admin/class-xfacets-admin-filter-forms.php:456
+#: includes/admin/class-xfacets-admin-filter-forms.php:484
+#: includes/admin/class-xfacets-admin-filter-forms.php:504
+#: includes/admin/class-xfacets-admin-filter-forms.php:526
+msgid "Invalid security. Please reload the page and try again."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-menus.php:28
+#: includes/controllers/class-xfacets-debug-controller.php:30
+#: includes/controllers/class-xfacets-debug-controller.php:59
+msgid "XFacets"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:72
+#: includes/controllers/class-xfacets-sync-ajax-controller.php:35
+#: includes/controllers/class-xfacets-sync-ajax-controller.php:51
+#: includes/controllers/class-xfacets-sync-ajax-controller.php:71
+#: includes/controllers/class-xfacets-sync-ajax-controller.php:90
+msgid "The request is not valid anymore. Please reload the page and try again."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:346
+msgid "Configuration"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:347
+msgid "Save Changes"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:348
+msgid "Filtering behavior, Elastic Server connection, and license."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:349
+msgid "General"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:350
+msgid "Elastic Server"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:351
+msgid "License"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:352
+msgid "Filtering"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:353
+msgid "Choose which post types are filterable and how their queries run."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:354
+msgid "WooCommerce Products"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:355
+msgid "post type:"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:356
+msgid "items indexed"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:357
+#: includes/class-xfacets-main.php:301
+msgid "Active"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:358
+msgid "Inactive"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:359
+msgid "WP Query"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:360
+msgid "WP Query (default)"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:361
+msgid "Elastic search"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:362
+msgid "Enable filtering"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:363
+msgid "Turn off to exclude this post type from all filter forms."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:364
+msgid "Index product variations"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:365
+msgid "Include variation attributes in facet values."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:366
+msgid "Hide out-of-stock products"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:367
+msgid "Exclude them from results and facet counts."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:368
+msgid "Coming soon"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:369
+msgid "Posts"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:370
+msgid "not indexed"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:371
+msgid "Turn on to make this post type available in filter forms."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:372
+msgid "Index status"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:373
+msgid "items are not indexed."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:374
+msgid "All products are indexed."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:375
+msgid "Indexing is currently running."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:376
+msgid "View sync"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:377
+msgid "Full re-index"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:378
+msgid "Connect an Elastic Server before selecting this mode."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:379
+msgid "Elastic Server connection"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:380
+msgid "Connect to the Elastic Search server for high-performance filtering."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:381
+msgid "Elastic Server URL"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:382
+msgid "Elastic Server User"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:383
+msgid "Elastic Server Password"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:384
+msgid "Sync Batch Size"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:385
+msgid "Show"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:386
+msgid "Hide"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:387
+msgid "Products sent per request during indexing. Raise it on strong hosting; lower it if requests time out."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:388
+msgid "Test Connection"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:389
+msgid "Disconnect"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:390
+#: includes/admin/class-xfacets-admin-sync-page.php:112
+msgid "LIVE"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:391
+msgid "Connection required"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:392
+msgid "Enter your server credentials, then save or test the connection."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:393
+msgid "Authentication failed"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:394
+msgid "The server rejected these credentials."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:395
+msgid "Server unavailable"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:396
+msgid "Checking connection…"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:397
+#: includes/admin/class-xfacets-admin-sync-page.php:116
+#: includes/controllers/class-xfacets-query-debugger-controller.php:572
+msgid "Checking…"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:398
+msgid "Could not check the connection"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:399
+msgid "Index size unknown until the server responds."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:400
+#: includes/admin/class-xfacets-admin-sync-page.php:115
+msgid "Recheck status"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:401
+#: includes/admin/class-xfacets-admin-sync-page.php:111
+msgid "Connected to"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:402
+msgid "and ready to handle indexes."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:403
+msgid "Are you sure you want to disconnect from Elastic Server?"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:404
+msgid "XFacets Pro license"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:405
+msgid "Activate your license to unlock Pro and receive automatic updates."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:406
+msgid "Enter the license key and token from your wpxfacets.com account dashboard."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:407
+msgid "License key"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:408
+msgid "License token"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:409
+msgid "Plugin access secret"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:410
+msgid "Activate License"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:411
+msgid "Pro license active"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:412
+msgid "Automatic updates are enabled for this site."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:413
+msgid "Deactivate"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:414
+msgid "Your license has expired."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:415
+msgid "Renew or replace the credentials below to reactivate Pro."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:416
+msgid "Could not verify this license."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:417
+msgid "Check the credentials or the connection to wpxfacets.com and try again."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:418
+msgid "Manage sites and renewals from your wpxfacets.com account."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-settings.php:419
+msgid "Are you sure you want to deactivate the license? Elasticsearch credentials will also be disconnected."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:93
+#: includes/admin/class-xfacets-admin-sync-page.php:97
+msgid "Never"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:107
+#: includes/controllers/class-xfacets-query-debugger-controller.php:512
+msgid "Elasticsearch"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:108
+msgid "Products index"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:109
+msgid "Keep the search index in sync with your catalog."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:110
+msgid "Last full re-index:"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:113
+msgid "Elastic Server is not connected"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:114
+msgid "Checking the Elastic Server connection…"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:117
+msgid "Connect the server before starting a product re-index."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:118
+msgid "Open Elastic Server settings"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:119
+msgid "Newly indexed products"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:120
+msgid "Failed products"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:121
+msgid "Items on Elastic Server"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:122
+msgid "Total indexed items"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:123
+msgid "Max allowed sync items"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:124
+msgid "Unlimited"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:125
+msgid "Indexing products…"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:126
+msgid "Do not close wp-admin — indexing runs in batches of %s."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:127
+#: includes/controllers/class-xfacets-query-debugger-controller.php:486
+msgid "products"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:128
+msgid "estimating…"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:129
+msgid "remaining"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:130
+msgid "Full Re-index"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:131
+msgid "Stop Indexing"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:132
+msgid "Are you sure you want to rebuild the products index? Filtering may be incomplete until indexing finishes."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:133
+msgid "Re-index complete"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:134
+msgid "Indexing stopped"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:135
+msgid "No products were found to index."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:136
+msgid "View Sync"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:137
+msgid "Toggle sync details"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:138
+msgid "Dismiss"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:139
+msgid "Indexed"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:140
+#: includes/controllers/class-xfacets-query-debugger-controller.php:630
+msgid "Failed"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:141
+msgid "Batch size"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:142
+msgid "Stop indexing"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-sync-page.php:143
+msgid "Sync is running in the background while wp-admin remains open."
+msgstr ""
+
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:37
+msgid "ElasticSearch"
+msgstr ""
+
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:51
+msgctxt "xfacets"
+msgid "Specifications"
+msgstr ""
+
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:115
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:142
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:148
+msgid "Add new"
+msgstr ""
+
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:151
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:163
+msgid "Add"
+msgstr ""
+
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:156
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:160
+msgid "Add new Product Specification"
+msgstr ""
+
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:161
+msgid "New spec"
+msgstr ""
+
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:325
+msgid "synced"
+msgstr ""
+
+#: includes/admin/metaboxes/class-xfacets-meta-box-product-specifications.php:325
+msgid "not synced"
+msgstr ""
+
+#: includes/cacheserver/class-xfacets-elasticserver.php:110
+msgid "Server credentials are not configured."
+msgstr ""
+
+#: includes/cacheserver/class-xfacets-elasticserver.php:141
+msgid "The server did not authenticate the configured user."
+msgstr ""
+
+#: includes/class-xfacets-main.php:60
+#: includes/class-xfacets-main.php:69
+msgid "Cheatin&#8217; huh?"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-bar.php:68
+#: includes/admin/class-xfacets-admin-elastic-server.php:714
+#: includes/admin/class-xfacets-admin-filter-forms.php:442
+#: includes/admin/class-xfacets-admin-menus.php:35
+#: includes/admin/class-xfacets-admin-settings.php:665
+#: includes/admin/class-xfacets-admin-sync-page.php:99
+#: includes/class-xfacets-main.php:451
+#: includes/xfacets-shortcode-functions.php:265
+#: includes/xfacets-shortcode-functions.php:281
+msgid "Filters"
+msgstr ""
+
+#: includes/class-xfacets-main.php:302
+msgid "Clear all"
+msgstr ""
+
+#: includes/class-xfacets-main.php:303
+msgid "Alpha by author (default)"
+msgstr ""
+
+#: includes/class-xfacets-main.php:304
+msgid "Price: low-high"
+msgstr ""
+
+#: includes/class-xfacets-main.php:305
+msgid "Price: high-low"
+msgstr ""
+
+#: includes/class-xfacets-main.php:306
+msgid "Sort by latest"
+msgstr ""
+
+#: includes/class-xfacets-main.php:307
+msgid "Date: old-new"
+msgstr ""
+
+#: includes/class-xfacets-main.php:308
+msgid "Date: new-old"
+msgstr ""
+
+#. translators: {start}, {end}, {count} are placeholders replaced client-side, keep them as-is
+#: includes/class-xfacets-main.php:310
+msgid "Showing items {start}-{end} of {count}"
+msgstr ""
+
+#: includes/class-xfacets-main.php:311
+msgid "See more"
+msgstr ""
+
+#: includes/class-xfacets-main.php:312
+msgid "See less"
+msgstr ""
+
+#: includes/class-xfacets-main.php:313
+msgid "Apply"
+msgstr ""
+
+#: includes/class-xfacets-main.php:314
+msgid "Reset"
+msgstr ""
+
+#: includes/class-xfacets-main.php:315
+msgid "Your Prev"
+msgstr ""
+
+#: includes/class-xfacets-main.php:316
+msgid "Your Next"
+msgstr ""
+
+#: includes/class-xfacets-main.php:317
+msgid "Search…"
+msgstr ""
+
+#: includes/class-xfacets-main.php
+msgid "& up"
+msgstr ""
+
+#: includes/class-xfacets-main.php:318
+msgid "Shop order"
+msgstr ""
+
+#: includes/class-xfacets-main.php:328
+msgid "Your request has failed. Please refresh the page and try again."
+msgstr ""
+
+#. translators: %s template
+#: includes/class-xfacets-main.php:367
+msgid "%s does not exist."
+msgstr ""
+
+#: includes/class-xfacets-main.php:477
+msgid "XFacets plugin requires the following plugins to be active: %s"
+msgstr ""
+
+#: includes/controllers/class-xfacets-debug-controller.php:94
+msgid "Total XFacets Queries:"
+msgstr ""
+
+#: includes/controllers/class-xfacets-debug-controller.php:100
+msgid "Total Blocking XFacets Query Time:"
+msgstr ""
+
+#. translators: time spent
+#: includes/controllers/class-xfacets-debug-controller.php:107
+msgid "%d ms"
+msgstr ""
+
+#: includes/controllers/class-xfacets-debug-controller.php:131
+msgid "No queries to show"
+msgstr ""
+
+#: includes/controllers/class-xfacets-debug-controller.php:165
+msgid "Errors:"
+msgstr ""
+
+#. translators: time spent running the query.
+#: includes/controllers/class-xfacets-debug-controller.php:175
+msgid "<strong>Time Taken:</strong> %d ms"
+msgstr ""
+
+#: includes/controllers/class-xfacets-debug-controller.php:179
+msgid "<strong>Time Taken:</strong> -"
+msgstr ""
+
+#: includes/controllers/class-xfacets-debug-controller.php:188
+msgid "Host:"
+msgstr ""
+
+#: includes/controllers/class-xfacets-debug-controller.php:193
+msgid "URL:"
+msgstr ""
+
+#: includes/controllers/class-xfacets-debug-controller.php:198
+msgid "Method:"
+msgstr ""
+
+#: includes/controllers/class-xfacets-debug-controller.php:204
+msgid "Headers:"
+msgstr ""
+
+#: includes/controllers/class-xfacets-debug-controller.php:211
+msgid "Query Body:"
+msgstr ""
+
+#. translators: Query HTTP Code response
+#: includes/controllers/class-xfacets-debug-controller.php:230
+msgid "<strong>Query Response Code:</strong> HTTP %d"
+msgstr ""
+
+#: includes/controllers/class-xfacets-debug-controller.php:235
+#: includes/controllers/class-xfacets-debug-controller.php:251
+msgid "Query Result:"
+msgstr ""
+
+#: includes/controllers/class-xfacets-debug-controller.php:241
+msgid "SQL"
+msgstr ""
+
+#: includes/controllers/class-xfacets-debug-controller.php:246
+msgid "Args:"
+msgstr ""
+
+#: includes/controllers/class-xfacets-indexer-controller.php:206
+msgid "Please start the sync before."
+msgstr ""
+
+#: includes/controllers/class-xfacets-indexer-controller.php:208
+msgid "There is a sync running for %s. Please wait for it to finish or abort it before you start a new sync."
+msgstr ""
+
+#. translators: %s: maximum number of indexed products for the current plan.
+#: includes/controllers/class-xfacets-indexer-controller.php:278
+msgid "The current XFacets plan is limited to %s indexed products."
+msgstr ""
+
+#. translators: %s: URL of WooCommerce.com subscriptions tab.
+#: includes/controllers/class-xfacets-plugin-updater.php:293
+msgid "Please visit the <a href=\"%s\" target=\"_blank\">subscriptions page</a> and renew to continue receiving updates."
+msgstr ""
+
+#: includes/controllers/class-xfacets-sync-ajax-controller.php:58
+msgid "Starting products re-index."
+msgstr ""
+
+#: includes/controllers/class-xfacets-sync-ajax-controller.php:78
+msgid "Requested to stop indexing."
+msgstr ""
+
+#: includes/controllers/class-xfacets-sync-ajax-controller.php:99
+msgid "Waiting for the current indexing batch to finish."
+msgstr ""
+
+#: includes/controllers/class-xfacets-sync-ajax-controller.php:113
+msgid "Done processing products %s of %s."
+msgstr ""
+
+#: includes/controllers/class-xfacets-sync-ajax-controller.php:115
+msgid " %s newly updated products"
+msgstr ""
+
+#: includes/controllers/class-xfacets-sync-ajax-controller.php:119
+msgid "Done processing products %s."
+msgstr ""
+
+#: includes/datastores/class-xfacets-facet-datastore.php:46
+msgid "Invalid facet."
+msgstr ""
+
+#: includes/datastores/class-xfacets-filter-form-datastore.php:35
+msgid "Invalid filter form."
+msgstr ""
+
+#: includes/indexables/class-xfacets-product-indexable.php:180
+msgid "error sending request to cache server api"
+msgstr ""
+
+#: includes/models/facets/class-xfacets-rating-facet.php:41
+msgid "star(s)"
+msgstr ""
+
+#: includes/models/facets/class-xfacets-refinement-list-facet.php:48
+#: includes/controllers/class-xfacets-query-debugger-controller.php:616
+msgid "Yes"
+msgstr ""
+
+#: includes/xfacets-data.php:21
+msgid "Taxonomy"
+msgstr ""
+
+#: includes/xfacets-data.php:22
+msgid "Meta Fields"
+msgstr ""
+
+#: includes/xfacets-data.php:24
+msgid "WP Objects"
+msgstr ""
+
+#: includes/xfacets-data.php:25
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/xfacets-data.php:26
+msgid "Product attributes"
+msgstr ""
+
+#: includes/xfacets-data.php:37
+msgid "Price"
+msgstr ""
+
+#: includes/xfacets-data.php:38
+#: includes/xfacets-data.php:62
+msgid "Rating"
+msgstr ""
+
+#: includes/xfacets-data.php:39
+msgid "On sale"
+msgstr ""
+
+#: includes/xfacets-data.php:40
+msgid "Favorites"
+msgstr ""
+
+#: includes/xfacets-data.php:41
+msgid "Stock"
+msgstr ""
+
+#: includes/xfacets-data.php:57
+msgid "Slider"
+msgstr ""
+
+#: includes/xfacets-data.php:58
+msgid "Checkbox"
+msgstr ""
+
+#: includes/xfacets-data.php:59
+msgid "Radio"
+msgstr ""
+
+#: includes/xfacets-data.php:60
+msgid "Single custom range  (min/max inputs)"
+msgstr ""
+
+#: includes/xfacets-data.php:61
+msgid "Search field"
+msgstr ""
+
+#: includes/xfacets-shortcode-functions.php:59
+msgid "shortcode filter form not found"
+msgstr ""
+
+#: templates/admin/filter-forms.php:12
+msgid "XFacets filter forms"
+msgstr ""
+
+#: templates/admin/filter-forms.php:14
+msgid "Add new filter form"
+msgstr ""
+
+#: templates/admin/filter-forms.php:20
+msgid "Manage filter forms"
+msgstr ""
+
+#: templates/admin/filter-forms.php:21
+msgid "Here you can configure your filter forms so you can later use them in your pages."
+msgstr ""
+
+#: templates/admin/filter-forms.php:28
+msgid "Form shortcode"
+msgstr ""
+
+#: templates/admin/filter-forms.php:44
+msgid "Form Shortcode:"
+msgstr ""
+
+#: assets/wp-blocks/build/xfacets-filter-form/index.js:1
+#: assets/wp-blocks/src/xfacets-filter-form/edit.js:32
+msgid "XFacets Filter Form"
+msgstr ""
+
+#: assets/wp-blocks/build/xfacets-filter-form/index.js:1
+#: assets/wp-blocks/src/xfacets-filter-form/edit.js:35
+msgid "Defined facets"
+msgstr ""
+
+#: assets/wp-blocks/build/xfacets-filter-form/index.js:1
+#: assets/wp-blocks/src/xfacets-filter-form/edit.js:35
+msgid "will show up here."
+msgstr ""
+
+#: assets/wp-blocks/build/xfacets-search-results/index.js:1
+#: assets/wp-blocks/src/xfacets-search-results/edit.js:17
+msgid "XFacets Search Results"
+msgstr ""
+
+#: assets/wp-blocks/build/xfacets-search-results/index.js:1
+#: assets/wp-blocks/src/xfacets-search-results/edit.js:20
+msgid "Items filtered with the XFacets Filter Form Block will be displayed here, using the default woocommerce archive template."
+msgstr ""
+
+#: assets/wp-blocks/build/xfacets-filter-form/block.json
+#: assets/wp-blocks/src/xfacets-filter-form/block.json
+msgctxt "block title"
+msgid "XFacets Filter Form"
+msgstr ""
+
+#: assets/wp-blocks/build/xfacets-filter-form/block.json
+#: assets/wp-blocks/src/xfacets-filter-form/block.json
+msgctxt "block description"
+msgid "Displays the site's default XFacets filter form."
+msgstr ""
+
+#: assets/wp-blocks/build/xfacets-search-results/block.json
+#: assets/wp-blocks/src/xfacets-search-results/block.json
+msgctxt "block title"
+msgid "XFacets Search Results"
+msgstr ""
+
+#: assets/wp-blocks/build/xfacets-search-results/block.json
+#: assets/wp-blocks/src/xfacets-search-results/block.json
+msgctxt "block description"
+msgid "Displays the WooCommerce product search results filtered by the XFacets Filter Form block."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:446
+msgid "Filters name"
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:452
+msgid "Choose a JSON export to replace the current filters."
+msgstr ""
+
+#: includes/xfacets-functions.php:281
+msgid "This site has one set of Filters. The filter shortcode names another filter form, so it shows nothing. Remove its form-id attribute."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:82
+msgid "Filters cannot be deleted. Edit or remove individual facets instead. Nothing was changed."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:180
+msgid "There are no Filters to import into. Reload the Filters page and try again. Nothing was changed."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:805
+msgid "These are not the Filters of this site. Reload the page and try again. Nothing was changed."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:809
+msgid "This facet does not belong to the Filters of this site. Reload the page and try again. Nothing was changed."
+msgstr ""
+
+#: includes/admin/class-xfacets-admin-filter-forms.php:181
+#: includes/admin/class-xfacets-admin-filter-forms.php:189
+#: includes/admin/class-xfacets-admin-filter-forms.php:206
+#: includes/admin/class-xfacets-admin-filter-forms.php:226
+#: includes/admin/class-xfacets-admin-filter-forms.php:241
+msgid "XFacets import"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:110
+msgid "Query Debugger is available only to administrators who enabled it on the storefront."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:138
+msgid "Open Query Debugger"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:138
+msgid "Enable Query Debugger"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:196
+msgid "The request is too large."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:202
+msgid "The Query Debugger request is invalid. Reload the page."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:211
+msgid "This capture has no catalogue language matching the current page. Reload the page in the language you are debugging."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:226
+msgid "Choose ID or SKU and enter an exact value."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:263
+#: includes/debug/class-xfacets-product-diagnostics.php:598
+msgid "The diagnostic time budget is exhausted."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:292
+msgid "The transmitted body could not be observed."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:371
+msgid "Another Query Debugger action is being counted. Try again in a moment."
+msgstr ""
+
+#. translators: 1: actions per minute, 2: seconds to wait.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:382
+#, php-format
+msgid "Query Debugger allows %1$d actions per minute. Try again in %2$d seconds."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:426
+msgid "Initial page"
+msgstr ""
+
+#. translators: storefront search sequence number.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:428
+#, php-format
+msgid "Refinement #%d"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:429
+msgid "No capture"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:430
+msgid "No managed slot"
+msgstr ""
+
+#. translators: managed index slot number.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:432
+#, php-format
+msgid "Slot %d"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:433
+msgid "Prepared after xfacets_search_query_dsl, but not sent: the managed search stopped before transmission."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:434
+msgid "The connection to the gateway failed; the gateway may not have received this body."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:435
+msgid "Sent, but the gateway did not return a usable result."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:436
+msgid "Exact body sent to the gateway after xfacets_search_query_dsl. It differs from the generated body."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:437
+msgid "Exact body sent to the gateway. xfacets_search_query_dsl did not change it."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:438
+msgid "Nothing was sent to the gateway for this listing, so there is no final body. The generated body was never executed."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:439
+msgid "Built by the plugin before xfacets_search_query_dsl ran. The hook changed it before sending."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:440
+msgid "Built by the plugin before xfacets_search_query_dsl ran. Identical to the final body."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:441
+msgid "Captured text, values not re-encoded"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:442
+msgid "Same as the last run"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:443
+msgid "Same as the last attempt, which was not executed"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:444
+msgid "Edited, not run yet"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:445
+msgid "Wait for the current action to finish"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:446
+msgid "Wait for the storefront search to finish"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:447
+msgid "Run and Check product need a capture of the listing on screen"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:448
+msgid "This capture can no longer be used. Reload the page."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:449
+msgid "This capture is older than five minutes. Reload the page or repeat the refinement."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:450
+msgid "Copied to the clipboard."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:451
+msgid "Copy failed. Select the text and copy it manually."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:452
+msgid "Experiment finished."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:453
+msgid "Product check finished."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:454
+msgid "The body is not valid JSON."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:455
+msgid "Keyword"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:456
+msgid "Custom clause"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:457
+msgid "The evidence is not sufficient for a conclusion."
+msgstr ""
+
+#. translators: capture name.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:459
+#, php-format
+msgid "New capture: %s."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:460
+msgid "Query Debugger"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:461
+msgid "Searching"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:462
+msgid "Resize Query Debugger"
+msgstr ""
+
+#. translators: panel height in percent.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:464
+#, php-format
+msgid "%d%% of the window height"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:465
+msgid "Query Debugger views"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:466
+msgid "Request"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:467
+msgid "Playground"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:468
+msgid "Check product"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:469
+msgid "edited, not run"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:470
+msgid "Restore panel height"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:471
+msgid "Expand panel"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:472
+msgid "Restore panel"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:473
+msgid "Minimize panel"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:474
+msgid "Close Query Debugger"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:475
+msgid "Close (Esc)"
+msgstr ""
+
+#. translators: storefront search sequence number.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:477
+#, php-format
+msgid "Searching · #%d"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:478
+msgid "The final body differs from the generated body: xfacets_search_query_dsl changed it."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:479
+msgid "Customized by hook"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:480
+msgid "Receipt expired"
+msgstr ""
+
+#. translators: gateway request ID.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:482
+#, php-format
+msgid "Copy request ID %s"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:483
+msgid "Copy request ID"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:484
+msgid "Not sent to the gateway"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:485
+msgid "total"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:487
+msgid "Changes and saves nothing"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:488
+msgid "Turn off"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:489
+msgid "Fewer details"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:490
+msgid "Details"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:491
+msgid "Searching… the capture will update when the newest results are displayed."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:492
+msgid "The newest refinement failed. The products on screen, and this capture, still belong to the previous selection."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:493
+msgid "The newest refinement was refused before any search ran (rate limit or temporary protection)."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:494
+msgid "This capture is too large to carry to the browser without shortening it, so it is not shown."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:495
+msgid "No capture is available for the products on screen. Reload the page with the Query Debugger enabled."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:496
+msgid "This capture is older than five minutes. Run and Check product are disabled until the listing is captured again."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:497
+msgid "Reload page"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:498
+msgid "This result belongs to an older selection and was discarded."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:499
+msgid "Selection"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:500
+msgid "Includes"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:501
+msgid "Excludes"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:502
+msgid "No facet is selected."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:503
+msgid "Sort"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:504
+msgid "Page"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:505
+msgid "per page"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:506
+msgid "Execution"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:507
+msgid "Served by"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:508
+msgid "Request ID"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:509
+msgid "Slot and language"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:510
+msgid "Timing"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:511
+msgid "gateway"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:513
+msgid "Products"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:514
+msgid "at least"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:515
+msgid "Customized by xfacets_search_query_dsl"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:516
+msgid "Not applicable: nothing was sent"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:517
+msgid "Warnings and errors"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:518
+msgid "Technical code"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:519
+msgid "Body to show"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:520
+msgid "Nothing was sent, so there is no final body"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:521
+msgid "Final body · sent"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:522
+msgid "Generated · before hook"
+msgstr ""
+
+#. translators: 1: number of lines, 2: size in KiB.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:524
+#, php-format
+msgid "%1$d lines · %2$s KiB"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:527
+msgid "Edit in Playground"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:528
+msgid "Final body sent to the gateway (after xfacets_search_query_dsl)"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:529
+msgid "Generated body (before xfacets_search_query_dsl)"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:530
+msgid "Display shortened. The full text is used by Run and Copy."
+msgstr ""
+
+#. translators: 1: capture the draft was based on, 2: current capture.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:532
+#, php-format
+msgid "Only your draft text was kept. It was based on %1$s; the experiment and product check of earlier captures were cleared. Run uses %2$s."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:533
+msgid "Load current capture"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:534
+msgid "Experiment body (JSON)"
+msgstr ""
+
+#. translators: capture name.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:536
+#, php-format
+msgid "Runs once against %s, without xfacets_search_query_dsl; the listing never changes."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:537
+msgid "Run (Ctrl+Enter)"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:538
+msgid "Running…"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:539
+msgid "Run experiment"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:540
+msgid "Reset to captured body"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:541
+msgid "runs"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:542
+msgid "Experiment result"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:543
+msgid "Waiting for the gateway…"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:544
+msgid "No experiment yet"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:545
+msgid "Edit the body, then run it once through the managed gateway."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:546
+msgid "The result appears here and stays separate from the storefront listing."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:547
+msgid "Not the storefront listing"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:548
+msgid "Based on capture"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:549
+msgid "Hits"
+msgstr ""
+
+#. translators: 1: total hits, 2: hits returned.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:551
+#, php-format
+msgid "%1$s total · %2$s returned"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:552
+msgid "The result was larger than 1 MiB, so only the totals and hit IDs are shown."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:553
+msgid "Experiment hits"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:554
+msgid "The experiment returned no hits."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:555
+msgid "Hits show only the sanitized _source fields the body requested; product names are not looked up."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:556
+msgid "The gateway answered with a refusal, so nothing was executed."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:557
+msgid "No result was returned. This is not a result and cannot be checked against."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:558
+msgid "Nothing reached the gateway."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:559
+msgid "Aggregations"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:560
+msgid "no buckets"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:561
+msgid "Sanitized response JSON"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:562
+msgid "Body submitted"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:563
+msgid "Body (not executed)"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:564
+msgid "Identify the product by"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:565
+msgid "Identifier type"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:566
+msgid "Product ID"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:567
+msgid "SKU"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:568
+msgid "Check against"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:569
+msgid "Captured storefront request"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:570
+msgid "Last executed experiment"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:571
+msgid "Available after an experiment is executed"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:573
+msgid "Exact ID or SKU. At most 6 bounded probes or 20 seconds, in the same slot and language. Probes are fresh searches sent now, not the original execution."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:574
+msgid "Product check result"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:575
+msgid "Running bounded probes…"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:576
+msgid "Why is a product in, or missing from, this listing?"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:577
+msgid "Enter an exact product ID or SKU. Variations are checked through their parent."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:578
+msgid "The verdict comes first, then every condition that fails, with the facet or base rule that created it."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:579
+msgid "Timeouts and exhausted budgets stay unknown; they are never shown as proof."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:580
+msgid "against"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:581
+msgid "Complete"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:582
+msgid "Partial: some evidence is unknown"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:583
+msgid "Fresh managed probe: the listing was served by WordPress"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:584
+msgid "Products with this SKU"
+msgstr ""
+
+#. translators: product ID.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:586
+#, php-format
+msgid "Product ID %d"
+msgstr ""
+
+#. translators: product ID.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:588
+#, php-format
+msgid "Check #%d"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:589
+msgid "Storefront lists the parent product. Standard filters evaluate the parent document, so a matching parent does not prove that this variation matched."
+msgstr ""
+
+#. translators: number of conditions.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:591
+#, php-format
+msgid "Failing conditions (%d)"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:592
+msgid "fails"
+msgstr ""
+
+#. translators: number of conditions.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:594
+#, php-format
+msgid "Not established (%d)"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:595
+msgid "unknown"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:596
+msgid "Why the result is partial"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:597
+msgid "Original request"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:598
+msgid "In the returned products"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:599
+msgid "position"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:600
+msgid "Rendered by WooCommerce"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:601
+msgid "Fresh probes sent now"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:602
+msgid "In the index"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:603
+msgid "Variation in the index"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:604
+msgid "Whole query"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:605
+msgid "Fresh position"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:606
+msgid "Budget used"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:607
+msgid "probes"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:608
+msgid "seconds"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:609
+msgid "Passing conditions"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:610
+msgid "passes"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:611
+msgid "Identity resolution"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:612
+msgid "Probe evidence"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:613
+msgid "The Elasticsearch facts come from fresh probes sent now, not from the original request."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:614
+msgid "Developer tool. Nothing you do here changes the storefront, its settings or Analytics, and nothing is saved."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:615
+msgid "Turn off Query Debugger"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:617
+msgid "No"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:618
+msgid "Gateway"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:619
+msgid "Managed search (gateway)"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:620
+msgid "WordPress fallback"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:621
+msgid "WordPress fallback after the managed search failed"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:622
+msgid "Not sent · WordPress"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:623
+msgid "WordPress fallback; the managed search was not sent"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:624
+msgid "WordPress"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:625
+msgid "WordPress (managed search is not enabled for the storefront)"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:626
+msgid "WordPress (forced)"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:627
+msgid "WordPress (forced with force-wp)"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:628
+msgid "Unobserved"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:629
+msgid "Managed result without an observed gateway transmission"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:631
+msgid "Failed: no engine could serve this listing"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:632
+msgid "Unavailable"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:633
+msgid "Executed once by the managed gateway"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:634
+msgid "Rejected by the gateway"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:635
+msgid "Failed before a result was returned"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:636
+msgid "Not sent"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:637
+msgid "No WordPress product has this ID or SKU."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:638
+msgid "Several products have this SKU. Check one of them by ID."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:639
+msgid "The SKU could not be resolved exactly within the lookup limit. Check the product by ID."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:640
+msgid "This variation has no parent product."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:641
+msgid "The product is not in the index for this slot and language. Synchronise it, and check that it is published and in this language."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:642
+msgid "The product is indexed, but this query excludes it."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:643
+msgid "The product matches this query and is on the requested page."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:644
+msgid "The product matches this query, but it is on another page because of the sort order and page size."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:645
+msgid "The product matches this query, but it is beyond the searched result window."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:646
+msgid "The product matches this query; its position could not be determined."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:647
+msgid "The search returned the product, but WordPress or WooCommerce did not render it."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:648
+msgid "Some probes did not run because the probe or time budget was used up."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:649
+msgid "Whether the product is indexed is unknown, so a non-match is not proof of exclusion."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:650
+msgid "Eligibility could not be determined."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:651
+msgid "At least one condition could not be evaluated."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:652
+msgid "The exclusion could not be attributed to a single top-level condition (for example an OR or a custom clause)."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:653
+msgid "The condition results disagree with the whole-query result; treat the attribution as unreliable."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:654
+msgid "The body uses min_score, which depends on scoring; conditions alone cannot explain it."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:655
+msgid "The position could not be determined."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:656
+msgid "A nested condition over variations matched the parent; which variation matched is unknown."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:657
+msgid "WordPress served this listing, so xfacets_search_query_dsl was never applied to this generated body."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:658
+msgid "WordPress served the original listing; the probes ask the managed index, which may differ."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:659
+msgid "The fresh result differs from the captured one: the catalogue or index changed since the capture."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:660
+msgid "No body is available for this capture."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:661
+msgid "The catalogue language of this capture is unknown."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:662
+msgid "Rendered"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:663
+msgid "Skipped by the product template (for example not visible)"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:664
+msgid "Not reached by the product loop"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:665
+msgid "Not observed (the theme does not fire the WooCommerce loop hooks)"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:666
+msgid "Not applicable"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:667
+msgid "Experiments are never rendered"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:668
+msgid "Your login session or the page expired. Reload the page."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:669
+msgid "The network request failed. Check your connection and try again."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:670
+msgid "The gateway capability or entitlement this page negotiated has expired. Reload the storefront page and try again."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:671
+msgid "The diagnostic time budget was used up before the gateway answered."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:672
+msgid "The answer arrived after the time budget, so it is not used as a result."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:673
+msgid "The managed gateway could not be reached."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:674
+msgid "The managed gateway refused this body. Check the keys and values against the managed search contract."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:675
+msgid "Managed search is not available for this site."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:676
+msgid "The plugin refused this body before sending it: it is outside the managed search contract."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:677
+msgid "The gateway returned a response that does not match the contract."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:678
+msgid "Base rule: published products"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:679
+msgid "Base rule: catalogue visibility and stock"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:680
+msgid "Not checked"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:681
+msgid "Matches the query"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:682
+msgid "Excluded by the query"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:683
+msgid "Final body · not sent"
+msgstr ""
+
+#. translators: capture name.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:685
+#, php-format
+msgid "Replace your draft with the generated body of %s?"
+msgstr ""
+
+#. translators: capture name.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:687
+#, php-format
+msgid "Replace your draft with the final body of %s?"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:688
+msgid "Your edited text will be discarded, and the experiment and product check will be cleared."
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:689
+msgid "Replace draft"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:690
+msgid "Keep draft"
+msgstr ""
+
+#. translators: name of the captured body.
+#: includes/controllers/class-xfacets-query-debugger-controller.php:692
+#, php-format
+msgid "Started from %s"
+msgstr ""
+
+#: includes/controllers/class-xfacets-query-debugger-controller.php:693
+msgid "Choose whether to replace your draft first"
+msgstr ""
+
+#: includes/debug/class-xfacets-product-diagnostics.php:86
+msgid "Enter a product ID as a whole number, for example 123."
+msgstr ""
+
+#: includes/debug/class-xfacets-product-diagnostics.php:91
+msgid "Enter the exact SKU, at most 100 characters."
+msgstr ""
+
+#: includes/debug/class-xfacets-product-diagnostics.php:120
+msgid "Choose ID or SKU."
+msgstr ""
+
+#: includes/debug/class-xfacets-query-debugger-body.php:47
+msgid "Enter a Query DSL body as a JSON object."
+msgstr ""
+
+#: includes/debug/class-xfacets-query-debugger-body.php:50
+#: includes/debug/class-xfacets-query-debugger-body.php:80
+msgid "The Query DSL body is larger than the 256 KiB managed search limit."
+msgstr ""
+
+#. translators: %s: JSON parser message.
+#: includes/debug/class-xfacets-query-debugger-body.php:59
+#, php-format
+msgid "The body is not valid JSON: %s."
+msgstr ""
+
+#: includes/debug/class-xfacets-query-debugger-body.php:63
+msgid "The body must be a JSON object, for example {\"query\": {\"match_all\": {}}}."
+msgstr ""
+
+#: includes/debug/class-xfacets-query-debugger-body.php:69
+msgid "The body could not be checked for repeated keys. Shorten long string values and try again."
+msgstr ""
+
+#. translators: %s: JSON number as written.
+#: includes/debug/class-xfacets-query-debugger-body.php:75
+#, php-format
+msgid "The number %s would change when sent: managed search can only send numbers that a 64-bit value represents exactly. Write it as a string if the field is text or a keyword."
+msgstr ""
+
+#. translators: %s: JSON object key.
+#: includes/debug/class-xfacets-query-debugger-body.php:88
+#, php-format
+msgid "The key \"%s\" appears twice in one object. Only one value would be sent; remove the duplicate."
+msgstr ""
+
+#. translators: 1: rejected key, 2: allowed keys.
+#: includes/debug/class-xfacets-query-debugger-body.php:98
+#, php-format
+msgid "The top-level key \"%1$s\" is not part of the managed search contract. Allowed keys: %2$s."
+msgstr ""
+
+#: includes/debug/class-xfacets-query-debugger-body.php:103
+msgid "Use either \"aggs\" or \"aggregations\", not both."
+msgstr ""
+
+#: includes/debug/class-xfacets-query-debugger-body.php:108
+msgid "\"from\" and \"size\" must be whole numbers of at least 0, and together at most 10,000."
+msgstr ""
+
+#: includes/debug/class-xfacets-query-debugger-body.php:130
+msgid "The body is nested more than 32 levels deep."
+msgstr ""
+
+#: includes/debug/class-xfacets-query-debugger-body.php:133
+msgid "The body has more than 2,000 values, the managed search limit."
+msgstr ""
+
+#: includes/debug/class-xfacets-query-debugger-body.php:136
+msgid "Physical document identity (_index, _id, _routing) cannot be used."
+msgstr ""
+
+#. translators: %s: JSON object key.
+#: includes/debug/class-xfacets-query-debugger-body.php:144
+#, php-format
+msgid "\"%s\" is not allowed by the managed search contract."
+msgstr ""
+
+#: includes/debug/class-xfacets-query-debugger.php:399
+#: includes/debug/class-xfacets-query-debugger.php:403
+msgid "This capture could not be verified. Reload the page to capture the listing again."
+msgstr ""
+
+#: includes/debug/class-xfacets-query-debugger.php:408
+msgid "This capture belongs to another login session. Reload the page."
+msgstr ""
+
+#: includes/debug/class-xfacets-query-debugger.php:413
+msgid "This capture is older than five minutes. Reload the page or repeat the refinement to capture it again."
+msgstr ""
+
+#: includes/debug/class-xfacets-query-debugger.php:416
+msgid "The Filters or the managed environment changed after this capture. Reload the page."
+msgstr ""
+
+msgid "Browse category"
+msgstr ""
+
+msgid "Shop by brand"
+msgstr ""
+
+msgid "Browse products"
+msgstr ""
+
+msgid "Category for this match"
+msgstr ""
+
+#. translators: {count} is the number of additional values, replaced client-side.
+msgid "Show more ({count})"
+msgstr ""
+
+msgid "Show less"
+msgstr ""
+
+#. translators: {facet} is the filter title, replaced client-side.
+msgid "Search within {facet}"
+msgstr ""
+
+msgid "Search values…"
+msgstr ""
+
+msgid "Clear value search"
+msgstr ""
+
+#. translators: {count} is the number of matching filter values, replaced client-side.
+msgid "Matching values: {count}"
+msgstr ""
+
+msgid "No matching values"
+msgstr ""

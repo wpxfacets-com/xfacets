@@ -1,0 +1,55 @@
+@import "variables";
+@import "../../vendor/xkit/css/framework";
+@import "../../vendor/xkit/css/ui-dialog";
+@import "../../vendor/xkit/validations/css/style";
+@import "components/notifications";
+
+.xfacets-cache-server-sync-status {
+  width: 100%;
+  padding: 10px 40px;
+  margin-left: -20px;
+  background: #fff;
+
+  z-index: 999999;
+  position: relative;
+  //position: absolute;
+  //top: 0;
+  .xfacets-sync-results {
+    //display: none;
+  }
+}
+
+.vue-app-not-initialised:not([data-v-app]) {
+  display:none;
+}
+
+.xfacets-spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #3498db;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  display: inline-block;
+  margin-bottom: -4px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* General Admin Styles */
+
+// Removed 2026-08-04: the `.xfacets { ... }` wrapper block (typography, jQuery UI tabs,
+// expandable table rows, filter-mode/sync-progress/box-container wrappers, `.btn`, `fieldset`,
+// `.title-edit-field`, `.ui-sortable-helper`, drag-handle icons) styled a pre-Vue page layout.
+// No current template renders a `.xfacets`-classed wrapper on any screen this stylesheet loads
+// on (product edit), so the whole block was unreachable — confirmed via admin-scripts.js's
+// matching jQuery handlers (tabs/filter-mode-wrapper/expand-details-row) also targeting
+// selectors with nothing left to bind to. See scss-components.md for the full trail.
+//
+// Removed the same day: `.xfacets-modal`/`.xfacets-modal-overlay` (explicitly superseded by the
+// Vue modal per the comment that used to sit above it) and `.xfacets-alert`/`.xkit-toast-wrapper`/
+// `.xkit-overlay`/`.btn-close`/`.disabled`, which *are* still live (driven by the shared
+// `XKIT_Utils.toast()` helper) — moved to components/_notifications.scss.

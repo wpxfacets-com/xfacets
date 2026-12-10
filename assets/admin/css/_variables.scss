@@ -1,0 +1,56 @@
+
+//Primary
+$palette-primary-light: #8e8e98; //#a850f5;
+$palette-primary-main: #1e1e1e; //#8A2BE2;
+$palette-primary-dark: #5e5e6b; //#6e1e96;
+//Secondary
+$palette-secondary-light: #9614c8;
+$palette-secondary-main: #6A0DAD;
+$palette-secondary-dark: #4d076e;
+//Tint
+$palette-tint-light: #f0eaf9;
+$palette-tint-main: #E8E1F5;
+$palette-tint-dark: #dcd7eb;
+//Error
+$palette-error-light: #ef5350;
+$palette-error-main: #d32f2f;
+$palette-error-dark: #c62828;
+
+$palette-error-main-20: rgba(211, 47, 47, 0.2);
+
+//Warning
+$palette-warning-light: #ff9800;
+$palette-warning-main: #ed6c02;
+$palette-warning-dark: #e65100;
+
+$palette-warning-main-20: rgba(237, 108, 2, 0.2);
+
+//Info
+$palette-info-light: #03a9f4;
+$palette-info-main: #0288d1;
+$palette-info-dark: #01579b;
+
+$palette-info-main-20: rgba(2, 136, 209, 0.2);
+
+//Success
+$palette-success-light: rgba(76, 175, 80, 0.60);
+$palette-success-main: rgba(46, 125, 50, 0.60);
+$palette-success-dark: rgba(27, 94, 32, 0.60);
+
+$palette-success-main-20: rgba(46, 125, 50, 0.2);
+
+$gray-200: #E8ECF0;
+
+$h1-font-size: calc(36px + (45 - 36) * ((100vw - 320px) / (1400 - 320)));
+$h2-font-size: calc(28px + (30 - 28) * ((100vw - 320px) / (1400 - 320)));
+$h3-font-size: calc(16px + (28 - 24) * ((100vw - 320px) / (1400 - 320)));
+$h4-font-size: calc(18px + (24 - 18) * ((100vw - 320px) / (1400 - 320)));
+$h5-font-size: calc(16px + (18 - 16) * ((100vw - 320px) / (1400 - 320)));
+$h6-font-size: calc(14px + (16 - 14) * ((100vw - 320px) / (1400 - 320)));
+
+$text-color: rgba(74, 74, 74, 1);
+$text-color-80: rgba(74, 74, 74, 0.8);
+$text-color-60: rgba(74, 74, 74, 0.6);
+$text-color-40: rgba(74, 74, 74, 0.4);
+$text-color-20: rgba(74, 74, 74, 0.2);
+$text-color-10: rgba(74, 74, 74, 0.1);

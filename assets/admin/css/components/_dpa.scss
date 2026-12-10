@@ -1,0 +1,53 @@
+.xkit-dpa {
+  > .xkit-card__head { padding-bottom: 18px; border-bottom: 1px solid var(--xkit-border-light); }
+
+  .xkit-message { margin-bottom: 14px; }
+
+  h3 { margin: 22px 0 6px; color: var(--xkit-contrast); font-size: 13.5px; }
+
+  &__actions {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    // The shared `button { font: inherit }` reset outranks the small modifier; match the link.
+    .xkit-btn--small { font-size: 12.5px; }
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 14px;
+
+    > div {
+      padding: 12px 14px;
+      border: 1px solid var(--xkit-border-light);
+      border-radius: 10px;
+      background: var(--xkit-card-bg-alt);
+    }
+
+    dt { color: var(--xkit-contrast-3); font-size: 11.5px; }
+    dd { margin: 4px 0 0; color: var(--xkit-contrast); font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+  }
+
+  &__hint { margin: 0 0 8px; color: var(--xkit-contrast-3); font-size: 12px; }
+
+  &__list {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--xkit-contrast-2);
+    font-size: 12.5px;
+    list-style: disc;
+
+    li { margin: 0 0 4px; }
+  }
+
+  @media (max-width: 782px) {
+    &__actions { flex-shrink: 1; }
+    &__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}

@@ -1,0 +1,118 @@
+{
+    "size": 10,
+    "from": 0,
+    "sort": [
+        {
+            "_score": {
+                "order": "desc"
+            }
+        }
+    ],
+    "_source": {
+        "includes": [
+            "post_id"
+        ]
+    },
+    "post_filter": {
+        "bool": {
+            "must": [
+                {
+                    "term": {
+                        "post_status": "publish"
+                    }
+                }
+            ],
+            "must_not": [
+                {
+                    "terms": {
+                        "post_tax.product_visibility.slug": [
+                            "exclude-from-catalog",
+                            "exclude-from-search"
+                        ]
+                    }
+                }
+            ]
+        }
+    },
+    "aggs": {
+        "not_filtered": {
+            "filter": {
+                "bool": {
+                    "must": [
+                        {
+                            "term": {
+                                "post_status": "publish"
+                            }
+                        }
+                    ],
+                    "must_not": [
+                        {
+                            "terms": {
+                                "post_tax.product_visibility.slug": [
+                                    "exclude-from-catalog",
+                                    "exclude-from-search"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "query": {
+        "bool": {
+            "should": [
+                {
+                    "multi_match": {
+                        "query": "red trail shoes",
+                        "type": "phrase",
+                        "fields": [
+                            "post_title^5",
+                            "post_excerpt^2",
+                            "post_content^2"
+                        ],
+                        "boost": 4
+                    }
+                },
+                {
+                    "multi_match": {
+                        "query": "red trail shoes",
+                        "fields": [
+                            "post_title^5",
+                            "post_excerpt^2",
+                            "post_content^2"
+                        ],
+                        "boost": 2,
+                        "fuzziness": 0,
+                        "operator": "and"
+                    }
+                },
+                {
+                    "multi_match": {
+                        "query": "red trail shoes",
+                        "type": "phrase_prefix",
+                        "fields": [
+                            "post_title^5",
+                            "post_excerpt^2",
+                            "post_content^2"
+                        ],
+                        "boost": 1.5,
+                        "max_expansions": 50
+                    }
+                },
+                {
+                    "multi_match": {
+                        "fields": [
+                            "post_title^5",
+                            "post_excerpt^2",
+                            "post_content^2"
+                        ],
+                        "query": "red trail shoes",
+                        "fuzziness": "AUTO"
+                    }
+                }
+            ],
+            "minimum_should_match": 1
+        }
+    }
+}

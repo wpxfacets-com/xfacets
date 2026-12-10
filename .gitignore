@@ -1,0 +1,15 @@
+assets/node_modules
+
+# macOS Finder metadata
+.DS_Store
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+/vendor/

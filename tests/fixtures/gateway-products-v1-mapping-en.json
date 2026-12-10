@@ -1,0 +1,617 @@
+{
+ "about": "Producer-owned products-v1 mapping, English profile, as built by the managed gateway. Test evidence only: the customer plugin never builds, sends or reads a mapping at runtime. Regenerate from the named producer when its pinned contract hash changes; never edit by hand.",
+ "provenance": {
+  "repository": "xfacets-server",
+  "commit": "cc5c8e4513a737e3045972fd970ef390e3609aa0",
+  "producer": "services/es-gateway/src/Infrastructure/Elasticsearch/ProductIndex/Schema/ProductsV1MappingFactory.php",
+  "producer_sha256": "27ee764f3fd228ca5e4069d6d0657c86aa15ae616c179b484e3094866246885a",
+  "contract": "services/es-gateway/src/Application/DocumentIndexing/Product/Contract/ProductsV1MappingContract.php",
+  "contract_sha256": "364cb21b6d0151df6a54bafe55f121adcb358c2041dcdf78ec3b87a9c52b655e",
+  "pinned_by": "services/es-gateway/tests/Unit/ProductsV1MappingFactoryTest.php profiles()['English']",
+  "pinned_by_sha256": "203c36c027acfbe607242a5dd2a3dc0ac186c1d82a97f7e8e80217c574cbfcfc",
+  "inputs": {
+   "analyzer": {
+    "locale": "en_US",
+    "profile": "en",
+    "resolution": "derived"
+   },
+   "synonym_rules": [],
+   "synonym_set": "xfs-516-slot-1-synonyms-v1"
+  },
+  "producer_contract_hash": "72d44873fafc71b0f9ac7b27f8d01d6764f54fb287887f576e43ede263f0ec20",
+  "canonicalization": "recursive ksort of non-list arrays; sha256 of json_encode(JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE)"
+ },
+ "mapping": {
+  "settings": {
+   "index.number_of_shards": 1,
+   "index.auto_expand_replicas": "0-1",
+   "index.mapping.total_fields.limit": 2000,
+   "index.mapping.ignore_malformed": true,
+   "index.max_result_window": 10000,
+   "analysis": {
+    "analyzer": {
+     "default": {
+      "tokenizer": "standard",
+      "filter": [
+       "ewp_word_delimiter",
+       "lowercase",
+       "ewp_snowball"
+      ],
+      "char_filter": [
+       "html_strip"
+      ]
+     },
+     "xfacets_search": {
+      "type": "custom",
+      "tokenizer": "standard",
+      "filter": [
+       "lowercase",
+       "xfacets_synonyms",
+       "ewp_snowball"
+      ],
+      "char_filter": [
+       "html_strip"
+      ]
+     }
+    },
+    "filter": {
+     "ewp_word_delimiter": {
+      "type": "word_delimiter_graph",
+      "preserve_original": true
+     },
+     "ewp_snowball": {
+      "type": "snowball",
+      "language": "english"
+     },
+     "xfacets_synonyms": {
+      "type": "synonym_graph",
+      "synonyms_set": "xfs-516-slot-1-synonyms-v1",
+      "updateable": true
+     }
+    },
+    "normalizer": {
+     "lowerasciinormalizer": {
+      "type": "custom",
+      "filter": [
+       "lowercase",
+       "asciifolding"
+      ]
+     }
+    }
+   }
+  },
+  "mappings": {
+   "_meta": {
+    "mapping_version": "products-v1",
+    "analyzer_profile": "en",
+    "analyzer_locale": "en_US",
+    "analyzer_resolution": "derived",
+    "analyzer_artifacts": "",
+    "synonyms_enabled": true,
+    "synonyms_set": "xfs-516-slot-1-synonyms-v1"
+   },
+   "date_detection": false,
+   "dynamic_templates": [
+    {
+     "template_meta_types": {
+      "match_pattern": "regex",
+      "path_match": "(.*\\.)?meta\\..*",
+      "mapping": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "text",
+         "search_analyzer": "xfacets_search",
+         "fields": {
+          "sortable": {
+           "type": "keyword",
+           "ignore_above": 10922,
+           "normalizer": "lowerasciinormalizer"
+          },
+          "raw": {
+           "type": "keyword",
+           "ignore_above": 10922
+          }
+         }
+        },
+        "raw": {
+         "type": "keyword",
+         "ignore_above": 10922
+        },
+        "long": {
+         "type": "long"
+        },
+        "double": {
+         "type": "double"
+        },
+        "boolean": {
+         "type": "boolean"
+        },
+        "date": {
+         "type": "date",
+         "format": "yyyy-MM-dd"
+        },
+        "datetime": {
+         "type": "date",
+         "format": "yyyy-MM-dd HH:mm:ss"
+        },
+        "time": {
+         "type": "date",
+         "format": "HH:mm:ss"
+        }
+       }
+      }
+     }
+    },
+    {
+     "template_post_tax": {
+      "path_match": "post_tax.*",
+      "mapping": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "text",
+         "fields": {
+          "raw": {
+           "type": "keyword"
+          },
+          "sortable": {
+           "type": "keyword",
+           "normalizer": "lowerasciinormalizer"
+          }
+         },
+         "search_analyzer": "xfacets_search"
+        },
+        "term_id": {
+         "type": "long"
+        },
+        "term_taxonomy_id": {
+         "type": "long"
+        },
+        "parent": {
+         "type": "long"
+        },
+        "slug": {
+         "type": "keyword"
+        },
+        "facet": {
+         "type": "keyword"
+        },
+        "term_order": {
+         "type": "long"
+        },
+        "checked": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    },
+    {
+     "template_product_specifications": {
+      "path_match": "product_specifications.*",
+      "mapping": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "text",
+         "fields": {
+          "raw": {
+           "type": "keyword"
+          },
+          "sortable": {
+           "type": "keyword",
+           "normalizer": "lowerasciinormalizer"
+          }
+         }
+        },
+        "term_id": {
+         "type": "long"
+        },
+        "term_taxonomy_id": {
+         "type": "long"
+        },
+        "parent": {
+         "type": "long"
+        },
+        "slug": {
+         "type": "keyword"
+        },
+        "facet": {
+         "type": "keyword"
+        },
+        "term_order": {
+         "type": "long"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "properties": {
+    "post_id": {
+     "type": "long"
+    },
+    "ID": {
+     "type": "long"
+    },
+    "post_author": {
+     "type": "object",
+     "properties": {
+      "display_name": {
+       "type": "text",
+       "fields": {
+        "raw": {
+         "type": "keyword"
+        },
+        "sortable": {
+         "type": "keyword",
+         "normalizer": "lowerasciinormalizer"
+        }
+       }
+      },
+      "login": {
+       "type": "text",
+       "fields": {
+        "raw": {
+         "type": "keyword"
+        },
+        "sortable": {
+         "type": "keyword",
+         "normalizer": "lowerasciinormalizer"
+        }
+       }
+      },
+      "id": {
+       "type": "long"
+      },
+      "raw": {
+       "type": "keyword"
+      }
+     }
+    },
+    "post_date": {
+     "type": "date",
+     "format": "yyyy-MM-dd HH:mm:ss"
+    },
+    "post_date_gmt": {
+     "type": "date",
+     "format": "yyyy-MM-dd HH:mm:ss"
+    },
+    "post_title": {
+     "type": "text",
+     "fields": {
+      "raw": {
+       "type": "keyword",
+       "ignore_above": 10922
+      },
+      "sortable": {
+       "type": "keyword",
+       "ignore_above": 10922,
+       "normalizer": "lowerasciinormalizer"
+      }
+     },
+     "search_analyzer": "xfacets_search"
+    },
+    "post_excerpt": {
+     "type": "text",
+     "search_analyzer": "xfacets_search"
+    },
+    "post_password": {
+     "type": "text"
+    },
+    "post_content": {
+     "type": "text",
+     "search_analyzer": "xfacets_search"
+    },
+    "post_content_filtered": {
+     "type": "text"
+    },
+    "post_status": {
+     "type": "keyword"
+    },
+    "post_name": {
+     "type": "text",
+     "fields": {
+      "raw": {
+       "type": "keyword",
+       "ignore_above": 10922
+      }
+     }
+    },
+    "post_modified": {
+     "type": "date",
+     "format": "yyyy-MM-dd HH:mm:ss"
+    },
+    "post_modified_gmt": {
+     "type": "date",
+     "format": "yyyy-MM-dd HH:mm:ss"
+    },
+    "post_parent": {
+     "type": "long"
+    },
+    "post_type": {
+     "type": "text",
+     "fields": {
+      "post_type": {
+       "type": "text"
+      },
+      "raw": {
+       "type": "keyword"
+      }
+     }
+    },
+    "post_mime_type": {
+     "type": "keyword"
+    },
+    "permalink": {
+     "type": "keyword"
+    },
+    "guid": {
+     "type": "keyword"
+    },
+    "post_tax": {
+     "type": "object"
+    },
+    "product_specifications": {
+     "type": "object"
+    },
+    "on_sale": {
+     "type": "boolean"
+    },
+    "price": {
+     "type": "object",
+     "dynamic": false,
+     "properties": {
+      "current": {
+       "type": "double"
+      },
+      "regular": {
+       "type": "double"
+      },
+      "sale": {
+       "type": "double"
+      },
+      "on_sale": {
+       "type": "boolean"
+      }
+     }
+    },
+    "stock": {
+     "type": "object",
+     "dynamic": false,
+     "properties": {
+      "status": {
+       "type": "keyword"
+      },
+      "in_stock": {
+       "type": "boolean"
+      }
+     }
+    },
+    "catalog_visibility": {
+     "type": "keyword"
+    },
+    "search_suggest_context": {
+     "type": "keyword"
+    },
+    "search_suggest": {
+     "type": "completion",
+     "analyzer": "simple",
+     "search_analyzer": "simple",
+     "preserve_separators": true,
+     "preserve_position_increments": true,
+     "max_input_length": 100,
+     "contexts": [
+      {
+       "name": "catalog_state",
+       "type": "category",
+       "path": "search_suggest_context"
+      }
+     ]
+    },
+    "children_count": {
+     "type": "integer"
+    },
+    "children": {
+     "type": "nested",
+     "dynamic": false,
+     "properties": {
+      "id": {
+       "type": "long"
+      },
+      "parent_id": {
+       "type": "long"
+      },
+      "type": {
+       "type": "keyword"
+      },
+      "status": {
+       "type": "keyword"
+      },
+      "sku": {
+       "type": "keyword",
+       "ignore_above": 512
+      },
+      "menu_order": {
+       "type": "integer"
+      },
+      "visible": {
+       "type": "boolean"
+      },
+      "purchasable": {
+       "type": "boolean"
+      },
+      "virtual": {
+       "type": "boolean"
+      },
+      "downloadable": {
+       "type": "boolean"
+      },
+      "sold_individually": {
+       "type": "boolean"
+      },
+      "image_id": {
+       "type": "long"
+      },
+      "tax_class": {
+       "type": "keyword"
+      },
+      "attributes": {
+       "type": "flattened",
+       "depth_limit": 5
+      },
+      "attribute_pairs": {
+       "type": "keyword",
+       "ignore_above": 1024
+      },
+      "price": {
+       "type": "object",
+       "dynamic": false,
+       "properties": {
+        "current": {
+         "type": "double"
+        },
+        "regular": {
+         "type": "double"
+        },
+        "sale": {
+         "type": "double"
+        },
+        "on_sale": {
+         "type": "boolean"
+        },
+        "sale_from": {
+         "type": "date",
+         "format": "strict_date_optional_time"
+        },
+        "sale_to": {
+         "type": "date",
+         "format": "strict_date_optional_time"
+        }
+       }
+      },
+      "stock": {
+       "type": "object",
+       "dynamic": false,
+       "properties": {
+        "status": {
+         "type": "keyword"
+        },
+        "quantity": {
+         "type": "double"
+        },
+        "manage": {
+         "type": "keyword"
+        },
+        "in_stock": {
+         "type": "boolean"
+        },
+        "backorders": {
+         "type": "keyword"
+        },
+        "backorders_allowed": {
+         "type": "boolean"
+        }
+       }
+      },
+      "shipping": {
+       "type": "object",
+       "dynamic": false,
+       "properties": {
+        "weight": {
+         "type": "double"
+        },
+        "class_id": {
+         "type": "long"
+        },
+        "class_slug": {
+         "type": "keyword"
+        },
+        "dimensions": {
+         "type": "object",
+         "dynamic": false,
+         "properties": {
+          "length": {
+           "type": "double"
+          },
+          "width": {
+           "type": "double"
+          },
+          "height": {
+           "type": "double"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "post_meta": {
+     "type": "object"
+    },
+    "meta": {
+     "type": "object"
+    },
+    "date_terms": {
+     "type": "object",
+     "properties": {
+      "year": {
+       "type": "integer"
+      },
+      "month": {
+       "type": "integer"
+      },
+      "m": {
+       "type": "integer"
+      },
+      "week": {
+       "type": "integer"
+      },
+      "day": {
+       "type": "integer"
+      },
+      "dayofweek": {
+       "type": "integer"
+      },
+      "dayofweek_iso": {
+       "type": "integer"
+      },
+      "dayofyear": {
+       "type": "integer"
+      },
+      "hour": {
+       "type": "integer"
+      },
+      "minute": {
+       "type": "integer"
+      },
+      "second": {
+       "type": "integer"
+      }
+     }
+    },
+    "thumbnail": {
+     "type": "object",
+     "properties": {
+      "ID": {
+       "type": "long"
+      },
+      "src": {
+       "type": "text"
+      },
+      "width": {
+       "type": "integer"
+      },
+      "height": {
+       "type": "integer"
+      },
+      "alt": {
+       "type": "text"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,78 @@
+/*
+ * Sticky save bar, shared by every Elastic Server tab that edits a saved section.
+ *
+ * Lives in its own partial rather than under `_search-bar.scss` because it is no longer owned by
+ * one tab: Fields uses it too, and anything else with a dirty/save cycle should reuse it instead
+ * of growing another in-card footer row.
+ */
+
+.xkit-unsaved-bar-spacer { height: 66px; }
+
+.xkit-unsaved-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 160px;
+  z-index: 9990;
+  padding: 13px 24px;
+  border-top: 1px solid var(--xkit-border-light);
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 -12px 30px -24px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(8px);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 920px);
+    margin: 0 auto;
+  }
+
+  &__state {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-right: auto;
+    color: var(--xkit-contrast-3);
+    font-size: 11.5px;
+  }
+
+  &__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--xkit-border-strong);
+  }
+
+  &.is-dirty {
+    .xkit-unsaved-bar__state { color: #815f0c; font-weight: 600; }
+    .xkit-unsaved-bar__dot { background: var(--xkit-accent-yellow); box-shadow: 0 0 0 3px rgba(255, 197, 49, .22); }
+  }
+
+  &.is-saving .xkit-unsaved-bar__dot {
+    background: var(--xkit-accent-blue);
+    box-shadow: 0 0 0 3px rgba(86, 194, 255, .2);
+  }
+}
+
+body.folded .xkit-unsaved-bar { left: 36px; }
+
+@media (max-width: 960px) {
+  body.auto-fold .xkit-unsaved-bar { left: 36px; }
+}
+
+@media (max-width: 782px) {
+  .xkit-unsaved-bar { left: 0; padding-right: 16px; padding-left: 16px; }
+}
+
+@media (max-width: 520px) {
+  .xkit-unsaved-bar-spacer { height: 112px; }
+
+  .xkit-unsaved-bar__inner {
+    flex-wrap: wrap;
+
+    .xkit-btn { flex: 1; }
+  }
+
+  .xkit-unsaved-bar__state { flex-basis: 100%; }
+}

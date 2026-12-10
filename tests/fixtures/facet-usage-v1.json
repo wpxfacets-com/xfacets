@@ -1,0 +1,4575 @@
+{
+  "about": "XFT-140 synthetic golden cases for category facet usage, revised 2026-09-27 after review. Contract: Notion specification 'Category facet usage and adaptive ordering'. Placeholders {rev:<form>} expand to formRevision() of that form. Facet IDs mirror the local demo form 84; form 85 adds facet 195; form 86 renders the category facet. All data is synthetic. The gateway cases are sequential interleavings in one process, not real concurrency.",
+  "site": {
+    "default_form_id": 84,
+    "terms": {
+      "phones@en": 21,
+      "clothes@en": 24,
+      "smartphones@de": 88,
+      "kleidung@de": 198
+    },
+    "forms": {
+      "84": {
+        "id": 84,
+        "facets": [
+          {
+            "id": 181,
+            "slug": "cat",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "taxonomy",
+            "source_value": "product_cat",
+            "show_when": "search_only",
+            "order": 0
+          },
+          {
+            "id": 168,
+            "slug": "search",
+            "type": "search",
+            "display_type": "search",
+            "source": "search_fields",
+            "source_value": "",
+            "show_when": "always",
+            "order": 1
+          },
+          {
+            "id": 167,
+            "slug": "price-range",
+            "type": "range",
+            "display_type": "slider",
+            "source": "woocommerce",
+            "source_value": "_price",
+            "show_when": "always",
+            "order": 2
+          },
+          {
+            "id": 111,
+            "slug": "brand",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "taxonomy",
+            "source_value": "product_brand",
+            "show_when": "always",
+            "order": 3
+          },
+          {
+            "id": 169,
+            "slug": "operating-system",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "taxonomy",
+            "source_value": "product_operating_system",
+            "show_when": "always",
+            "order": 4
+          },
+          {
+            "id": 170,
+            "slug": "storage",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "product_attribute",
+            "source_value": "pa_storage",
+            "show_when": "always",
+            "order": 5
+          },
+          {
+            "id": 171,
+            "slug": "color",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "product_attribute",
+            "source_value": "pa_color",
+            "show_when": "always",
+            "order": 6
+          },
+          {
+            "id": 172,
+            "slug": "rating",
+            "type": "refinement_list",
+            "display_type": "rating",
+            "source": "woocommerce",
+            "source_value": "rating",
+            "show_when": "always",
+            "order": 7
+          },
+          {
+            "id": 193,
+            "slug": "stock",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "woocommerce",
+            "source_value": "stock",
+            "show_when": "always",
+            "order": 8
+          },
+          {
+            "id": 194,
+            "slug": "on-sale",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "woocommerce",
+            "source_value": "on-sale",
+            "show_when": "always",
+            "order": 9
+          }
+        ]
+      },
+      "85": {
+        "id": 85,
+        "facets": [
+          {
+            "id": 181,
+            "slug": "cat",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "taxonomy",
+            "source_value": "product_cat",
+            "show_when": "search_only",
+            "order": 0
+          },
+          {
+            "id": 168,
+            "slug": "search",
+            "type": "search",
+            "display_type": "search",
+            "source": "search_fields",
+            "source_value": "",
+            "show_when": "always",
+            "order": 1
+          },
+          {
+            "id": 167,
+            "slug": "price-range",
+            "type": "range",
+            "display_type": "slider",
+            "source": "woocommerce",
+            "source_value": "_price",
+            "show_when": "always",
+            "order": 2
+          },
+          {
+            "id": 111,
+            "slug": "brand",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "taxonomy",
+            "source_value": "product_brand",
+            "show_when": "always",
+            "order": 3
+          },
+          {
+            "id": 169,
+            "slug": "operating-system",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "taxonomy",
+            "source_value": "product_operating_system",
+            "show_when": "always",
+            "order": 4
+          },
+          {
+            "id": 170,
+            "slug": "storage",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "product_attribute",
+            "source_value": "pa_storage",
+            "show_when": "always",
+            "order": 5
+          },
+          {
+            "id": 171,
+            "slug": "color",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "product_attribute",
+            "source_value": "pa_color",
+            "show_when": "always",
+            "order": 6
+          },
+          {
+            "id": 172,
+            "slug": "rating",
+            "type": "refinement_list",
+            "display_type": "rating",
+            "source": "woocommerce",
+            "source_value": "rating",
+            "show_when": "always",
+            "order": 7
+          },
+          {
+            "id": 193,
+            "slug": "stock",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "woocommerce",
+            "source_value": "stock",
+            "show_when": "always",
+            "order": 8
+          },
+          {
+            "id": 194,
+            "slug": "on-sale",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "woocommerce",
+            "source_value": "on-sale",
+            "show_when": "always",
+            "order": 9
+          },
+          {
+            "id": 195,
+            "slug": "material",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "product_attribute",
+            "source_value": "pa_material",
+            "show_when": "always",
+            "order": 10
+          }
+        ]
+      },
+      "86": {
+        "id": 86,
+        "facets": [
+          {
+            "id": 281,
+            "slug": "cat",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "taxonomy",
+            "source_value": "product_cat",
+            "show_when": "always",
+            "order": 0
+          },
+          {
+            "id": 211,
+            "slug": "brand",
+            "type": "refinement_list",
+            "display_type": "checkbox",
+            "source": "taxonomy",
+            "source_value": "product_brand",
+            "show_when": "always",
+            "order": 1
+          }
+        ]
+      }
+    }
+  },
+  "revision": {
+    "golden_84": "8fb9d8f3f7ec4dc8",
+    "cases": [
+      {
+        "id": "V01 reversing every position keeps the revision",
+        "mutate": "f => f.map((x, i) => ({ ...x, order: 1000 - i }))",
+        "expect": "same"
+      },
+      {
+        "id": "V02 swapping two positions keeps the revision",
+        "mutate": "f => f.map(x => x.id === 111 ? { ...x, order: 6 } : x.id === 171 ? { ...x, order: 3 } : x)",
+        "expect": "same"
+      },
+      {
+        "id": "V03 a different input (query) order keeps the revision",
+        "mutate": "f => f.reverse()",
+        "expect": "same"
+      },
+      {
+        "id": "V04 renaming title and slug keeps the revision",
+        "mutate": "f => f.map(x => x.id === 111 ? { ...x, slug: 'marke', title: 'Marke' } : x)",
+        "expect": "same"
+      },
+      {
+        "id": "V05 hiding a facet changes the revision",
+        "mutate": "f => f.map(x => x.id === 111 ? { ...x, show_when: 'hidden' } : x)",
+        "expect": "different"
+      },
+      {
+        "id": "V06 changing a display type changes the revision",
+        "mutate": "f => f.map(x => x.id === 111 ? { ...x, display_type: 'radio' } : x)",
+        "expect": "different"
+      },
+      {
+        "id": "V07 changing a source value changes the revision",
+        "mutate": "f => f.map(x => x.id === 171 ? { ...x, source_value: 'pa_colour' } : x)",
+        "expect": "different"
+      },
+      {
+        "id": "V08 limiting the Search facet to search mode changes the revision",
+        "mutate": "f => f.map(x => x.id === 168 ? { ...x, show_when: 'search_only' } : x)",
+        "expect": "different"
+      },
+      {
+        "id": "V09 adding a facet changes the revision",
+        "mutate": "f => [ ...f, { id: 195, slug: 'material', type: 'refinement_list', display_type: 'checkbox', source: 'product_attribute', source_value: 'pa_material', show_when: 'always', order: 10 } ]",
+        "expect": "different"
+      },
+      {
+        "id": "V10 removing a facet changes the revision",
+        "mutate": "f => f.filter(x => x.id !== 194)",
+        "expect": "different"
+      },
+      {
+        "id": "V11 changing the category facet visibility changes the revision",
+        "mutate": "f => f.map(x => x.id === 181 ? { ...x, show_when: 'hidden' } : x)",
+        "expect": "different"
+      }
+    ]
+  },
+  "resolver": [
+    {
+      "id": "X01 hidden category pin on a normal page, EN",
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "context": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}"
+          }
+        }
+      }
+    },
+    {
+      "id": "X02 same page, DE translation has its own term ID",
+      "request": {
+        "language": "de",
+        "selected": {
+          "cat": [
+            "smartphones"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "de",
+            "form_id": 84,
+            "category_id": 88
+          }
+        },
+        "collection": {
+          "context": {
+            "lang": "de",
+            "form_id": 84,
+            "category_id": 88,
+            "revision": "{rev:84}"
+          }
+        }
+      }
+    },
+    {
+      "id": "X03 EN slug under DE is not resolved across languages",
+      "request": {
+        "language": "de",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "unscoped": "unknown_category"
+        },
+        "collection": {
+          "ineligible": "unknown_category"
+        }
+      }
+    },
+    {
+      "id": "X04 no pin: whole-catalogue listing has no category scope",
+      "request": {
+        "language": "en"
+      },
+      "expect": {
+        "scope": {
+          "unscoped": "no_category"
+        },
+        "collection": {
+          "ineligible": "no_category"
+        }
+      }
+    },
+    {
+      "id": "X05 two pinned categories are ambiguous",
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "phones",
+            "clothes"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "unscoped": "multiple_categories"
+        },
+        "collection": {
+          "ineligible": "multiple_categories"
+        }
+      }
+    },
+    {
+      "id": "X06 excluded category values are not a scope",
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "phones"
+          ],
+          "cat_excluded": [
+            "clothes"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "unscoped": "category_excluded_values"
+        },
+        "collection": {
+          "ineligible": "category_excluded_values"
+        }
+      }
+    },
+    {
+      "id": "X07 keyword search mode has no category scope",
+      "request": {
+        "language": "en",
+        "search_mode": true,
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "unscoped": "search_mode"
+        },
+        "collection": {
+          "ineligible": "search_mode"
+        }
+      }
+    },
+    {
+      "id": "X08 a shop manager keeps the scope but is excluded from collection",
+      "request": {
+        "language": "en",
+        "user_can_manage_woocommerce": true,
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "ineligible": "excluded_manager"
+        }
+      }
+    },
+    {
+      "id": "X09 identifiable automation keeps the scope but is excluded from collection",
+      "request": {
+        "language": "en",
+        "user_agent": "Mozilla/5.0 HeadlessChrome/140",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "ineligible": "excluded_synthetic"
+        }
+      }
+    },
+    {
+      "id": "X10 a non-default page form is a valid scope; collection waits for the refinement bug fix",
+      "request": {
+        "language": "en",
+        "form_ids": [
+          85
+        ],
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 85,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "ineligible": "refinement_form_unresolved"
+        }
+      }
+    },
+    {
+      "id": "X11 two forms on one page are ambiguous",
+      "request": {
+        "language": "en",
+        "form_ids": [
+          84,
+          85
+        ],
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "unscoped": "ambiguous_form"
+        },
+        "collection": {
+          "ineligible": "ambiguous_form"
+        }
+      }
+    },
+    {
+      "id": "X12 a visible category facet is shopper-controlled, not page scope",
+      "site": {
+        "default_form_id": 86
+      },
+      "request": {
+        "language": "en",
+        "form_ids": [
+          86
+        ],
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "unscoped": "category_facet_visible"
+        },
+        "collection": {
+          "ineligible": "category_facet_visible"
+        }
+      }
+    },
+    {
+      "id": "X13 collection disabled keeps the scope",
+      "site": {
+        "collection_enabled": false
+      },
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "ineligible": "disabled"
+        }
+      }
+    },
+    {
+      "id": "X14 unresolved catalogue language",
+      "request": {
+        "language": "",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "unscoped": "no_language"
+        },
+        "collection": {
+          "ineligible": "no_language"
+        }
+      }
+    },
+    {
+      "id": "X15 unknown pinned slug (empty grid) has no scope",
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "does-not-exist"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "unscoped": "unknown_category"
+        },
+        "collection": {
+          "ineligible": "unknown_category"
+        }
+      }
+    },
+    {
+      "id": "X16 Free (no managed Main) keeps the scope and never collects",
+      "site": {
+        "managed_main": false,
+        "collection_enabled": false
+      },
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "ineligible": "not_managed_main"
+        }
+      }
+    }
+  ],
+  "client": [
+    {
+      "id": "C01 repeated use counts each facet once per session and context",
+      "keys": [
+        "a1"
+      ],
+      "steps": [
+        {
+          "op": "load",
+          "at": "2026-09-01T10:00:00Z",
+          "context": "en|84|21|{rev:84}",
+          "rankable": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T10:00:10Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T10:00:11Z",
+          "seq": 1,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T10:00:20Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T10:00:21Z",
+          "seq": 2,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T10:00:30Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T10:00:31Z",
+          "seq": 3,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T10:00:40Z",
+          "source": "manual",
+          "facet": 171
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T10:00:41Z",
+          "seq": 4,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        }
+      ],
+      "expect": [
+        {
+          "type": "visit",
+          "vk": "a1",
+          "context": "en|84|21|{rev:84}",
+          "at": "2026-09-01T10:00:00.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "a1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "at": "2026-09-01T10:00:11.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "a1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 171,
+          "at": "2026-09-01T10:00:41.000Z"
+        }
+      ]
+    },
+    {
+      "id": "C02 eligible visit without facet use still enters the denominator; sort and paging are not use",
+      "keys": [
+        "b1"
+      ],
+      "steps": [
+        {
+          "op": "load",
+          "at": "2026-09-01T11:00:00Z",
+          "context": "en|84|21|{rev:84}",
+          "rankable": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T11:00:05Z",
+          "source": "sort",
+          "facet": null
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T11:00:06Z",
+          "seq": 1,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T11:00:10Z",
+          "source": "page",
+          "facet": null
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T11:00:11Z",
+          "seq": 2,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        }
+      ],
+      "expect": [
+        {
+          "type": "visit",
+          "vk": "b1",
+          "context": "en|84|21|{rev:84}",
+          "at": "2026-09-01T11:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "C03 URL preselection, back/forward, Clear all and hidden facets are not use; a later manual change is",
+      "keys": [
+        "c1"
+      ],
+      "steps": [
+        {
+          "op": "load",
+          "at": "2026-09-01T12:00:00Z",
+          "context": "en|84|21|{rev:84}",
+          "rankable": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ],
+          "url_state": {
+            "brand": [
+              "apple"
+            ]
+          }
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T12:00:05Z",
+          "source": "popstate",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T12:00:06Z",
+          "seq": 1,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T12:00:10Z",
+          "source": "clear_all",
+          "facet": null
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T12:00:11Z",
+          "seq": 2,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T12:00:15Z",
+          "source": "manual",
+          "facet": 181
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T12:00:16Z",
+          "seq": 3,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T12:00:20Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T12:00:21Z",
+          "seq": 4,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        }
+      ],
+      "expect": [
+        {
+          "type": "visit",
+          "vk": "c1",
+          "context": "en|84|21|{rev:84}",
+          "at": "2026-09-01T12:00:00.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "c1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "at": "2026-09-01T12:00:21.000Z"
+        }
+      ]
+    },
+    {
+      "id": "C04 a successful zero-result refinement is use",
+      "keys": [
+        "d1"
+      ],
+      "steps": [
+        {
+          "op": "load",
+          "at": "2026-09-01T13:00:00Z",
+          "context": "en|84|24|{rev:84}",
+          "rankable": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T13:00:05Z",
+          "source": "manual",
+          "facet": 170
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T13:00:06Z",
+          "seq": 1,
+          "ok": true,
+          "count": 0,
+          "context": "en|84|24|{rev:84}"
+        }
+      ],
+      "expect": [
+        {
+          "type": "visit",
+          "vk": "d1",
+          "context": "en|84|24|{rev:84}",
+          "at": "2026-09-01T13:00:00.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "d1",
+          "context": "en|84|24|{rev:84}",
+          "facet": 170,
+          "at": "2026-09-01T13:00:06.000Z"
+        }
+      ]
+    },
+    {
+      "id": "C05 superseded responses are ignored, their changes carry into the accepted request; a failed latest request discards its changes",
+      "keys": [
+        "e1"
+      ],
+      "steps": [
+        {
+          "op": "load",
+          "at": "2026-09-01T14:00:00Z",
+          "context": "en|84|21|{rev:84}",
+          "rankable": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T14:00:01Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T14:00:02Z",
+          "source": "manual",
+          "facet": 171
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T14:00:03Z",
+          "seq": 1,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T14:00:04Z",
+          "seq": 2,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T14:00:10Z",
+          "source": "manual",
+          "facet": 170
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T14:00:11Z",
+          "seq": 3,
+          "ok": false
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T14:00:20Z",
+          "source": "manual",
+          "facet": 169
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T14:00:21Z",
+          "seq": 4,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        }
+      ],
+      "expect": [
+        {
+          "type": "visit",
+          "vk": "e1",
+          "context": "en|84|21|{rev:84}",
+          "at": "2026-09-01T14:00:00.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "e1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "at": "2026-09-01T14:00:04.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "e1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 171,
+          "at": "2026-09-01T14:00:04.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "e1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 169,
+          "at": "2026-09-01T14:00:21.000Z"
+        }
+      ]
+    },
+    {
+      "id": "C06 two categories sharing one form keep separate visits and dedup in one tab session",
+      "keys": [
+        "f1",
+        "f2"
+      ],
+      "steps": [
+        {
+          "op": "load",
+          "at": "2026-09-01T15:00:00Z",
+          "context": "en|84|21|{rev:84}",
+          "rankable": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T15:00:05Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T15:00:06Z",
+          "seq": 1,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "load",
+          "at": "2026-09-01T15:05:00Z",
+          "context": "en|84|24|{rev:84}",
+          "rankable": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T15:05:05Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T15:05:06Z",
+          "seq": 1,
+          "ok": true,
+          "context": "en|84|24|{rev:84}"
+        },
+        {
+          "op": "load",
+          "at": "2026-09-01T15:10:00Z",
+          "context": "en|84|21|{rev:84}",
+          "rankable": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T15:10:05Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T15:10:06Z",
+          "seq": 1,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T15:10:10Z",
+          "source": "manual",
+          "facet": 172
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T15:10:11Z",
+          "seq": 2,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        }
+      ],
+      "expect": [
+        {
+          "type": "visit",
+          "vk": "f1",
+          "context": "en|84|21|{rev:84}",
+          "at": "2026-09-01T15:00:00.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "f1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "at": "2026-09-01T15:00:06.000Z"
+        },
+        {
+          "type": "visit",
+          "vk": "f2",
+          "context": "en|84|24|{rev:84}",
+          "at": "2026-09-01T15:05:00.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "f2",
+          "context": "en|84|24|{rev:84}",
+          "facet": 111,
+          "at": "2026-09-01T15:05:06.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "f1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 172,
+          "at": "2026-09-01T15:10:11.000Z"
+        }
+      ]
+    },
+    {
+      "id": "C07 the same category in two languages is two contexts",
+      "keys": [
+        "g1",
+        "g2"
+      ],
+      "steps": [
+        {
+          "op": "load",
+          "at": "2026-09-01T16:00:00Z",
+          "context": "en|84|21|{rev:84}",
+          "rankable": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T16:00:05Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T16:00:06Z",
+          "seq": 1,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "load",
+          "at": "2026-09-01T16:01:00Z",
+          "context": "de|84|88|{rev:84}",
+          "rankable": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T16:01:05Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T16:01:06Z",
+          "seq": 1,
+          "ok": true,
+          "context": "de|84|88|{rev:84}"
+        }
+      ],
+      "expect": [
+        {
+          "type": "visit",
+          "vk": "g1",
+          "context": "en|84|21|{rev:84}",
+          "at": "2026-09-01T16:00:00.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "g1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "at": "2026-09-01T16:00:06.000Z"
+        },
+        {
+          "type": "visit",
+          "vk": "g2",
+          "context": "de|84|88|{rev:84}",
+          "at": "2026-09-01T16:01:00.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "g2",
+          "context": "de|84|88|{rev:84}",
+          "facet": 111,
+          "at": "2026-09-01T16:01:06.000Z"
+        }
+      ]
+    },
+    {
+      "id": "C08 more than 30 idle minutes starts a new session, visit and dedup set",
+      "keys": [
+        "h1",
+        "h2"
+      ],
+      "steps": [
+        {
+          "op": "load",
+          "at": "2026-09-01T17:00:00Z",
+          "context": "en|84|21|{rev:84}",
+          "rankable": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T17:00:04Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T17:00:05Z",
+          "seq": 1,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T17:40:00Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T17:40:01Z",
+          "seq": 2,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        }
+      ],
+      "expect": [
+        {
+          "type": "visit",
+          "vk": "h1",
+          "context": "en|84|21|{rev:84}",
+          "at": "2026-09-01T17:00:00.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "h1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "at": "2026-09-01T17:00:05.000Z"
+        },
+        {
+          "type": "visit",
+          "vk": "h2",
+          "context": "en|84|21|{rev:84}",
+          "at": "2026-09-01T17:40:01.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "h2",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "at": "2026-09-01T17:40:01.000Z"
+        }
+      ]
+    },
+    {
+      "id": "C09 a slider counts on its committed set event; programmatic re-sync does not",
+      "keys": [
+        "i1"
+      ],
+      "steps": [
+        {
+          "op": "load",
+          "at": "2026-09-01T18:00:00Z",
+          "context": "en|84|21|{rev:84}",
+          "rankable": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T18:00:05Z",
+          "source": "manual",
+          "facet": 167
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T18:00:06Z",
+          "seq": 1,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T18:00:10Z",
+          "source": "programmatic",
+          "facet": 167
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T18:00:11Z",
+          "seq": 2,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        }
+      ],
+      "expect": [
+        {
+          "type": "visit",
+          "vk": "i1",
+          "context": "en|84|21|{rev:84}",
+          "at": "2026-09-01T18:00:00.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "i1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 167,
+          "at": "2026-09-01T18:00:06.000Z"
+        }
+      ]
+    },
+    {
+      "id": "C10 no consent signal: nothing stored, nothing sent",
+      "keys": [
+        "j1"
+      ],
+      "consent": false,
+      "steps": [
+        {
+          "op": "load",
+          "at": "2026-09-01T19:00:00Z",
+          "context": "en|84|21|{rev:84}",
+          "rankable": [
+            111
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T19:00:05Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T19:00:06Z",
+          "seq": 1,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "C11 sessionStorage unavailable fails closed",
+      "keys": [
+        "k1"
+      ],
+      "storage_available": false,
+      "steps": [
+        {
+          "op": "load",
+          "at": "2026-09-01T19:10:00Z",
+          "context": "en|84|21|{rev:84}",
+          "rankable": [
+            111
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T19:10:05Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T19:10:06Z",
+          "seq": 1,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        }
+      ],
+      "expect": []
+    },
+    {
+      "id": "C12 a response whose server-resolved context no longer matches (lost pin) is not use",
+      "keys": [
+        "l1"
+      ],
+      "steps": [
+        {
+          "op": "load",
+          "at": "2026-09-01T20:00:00Z",
+          "context": "en|84|21|{rev:84}",
+          "rankable": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T20:00:05Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T20:00:06Z",
+          "seq": 1,
+          "ok": true,
+          "context": null
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T20:00:10Z",
+          "source": "manual",
+          "facet": 171
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T20:00:11Z",
+          "seq": 2,
+          "ok": true,
+          "context": "en|84|21|{rev:84}"
+        }
+      ],
+      "expect": [
+        {
+          "type": "visit",
+          "vk": "l1",
+          "context": "en|84|21|{rev:84}",
+          "at": "2026-09-01T20:00:00.000Z"
+        },
+        {
+          "type": "use",
+          "vk": "l1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 171,
+          "at": "2026-09-01T20:00:11.000Z"
+        }
+      ]
+    },
+    {
+      "id": "C13 ineligible page (no server context) emits nothing",
+      "keys": [
+        "m1"
+      ],
+      "steps": [
+        {
+          "op": "load",
+          "at": "2026-09-01T21:00:00Z",
+          "context": null,
+          "rankable": [
+            111
+          ]
+        },
+        {
+          "op": "commit",
+          "at": "2026-09-01T21:00:05Z",
+          "source": "manual",
+          "facet": 111
+        },
+        {
+          "op": "response",
+          "at": "2026-09-01T21:00:06Z",
+          "seq": 1,
+          "ok": true,
+          "context": null
+        }
+      ],
+      "expect": []
+    }
+  ],
+  "gateway": [
+    {
+      "id": "G01 two categories x two languages roll up separately; a no-use visit counts in the denominator",
+      "collection_started": "2026-09-01",
+      "steps": [
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "k1",
+          "context": "en|84|21|{rev:84}",
+          "received_at": "2026-09-01T10:00:00Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "k1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "received_at": "2026-09-01T10:00:10Z"
+        },
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "k2",
+          "context": "en|84|24|{rev:84}",
+          "received_at": "2026-09-01T10:01:00Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "k2",
+          "context": "en|84|24|{rev:84}",
+          "facet": 111,
+          "received_at": "2026-09-01T10:01:10Z"
+        },
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "k3",
+          "context": "de|84|88|{rev:84}",
+          "received_at": "2026-09-01T10:02:00Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "k3",
+          "context": "de|84|88|{rev:84}",
+          "facet": 111,
+          "received_at": "2026-09-01T10:02:10Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "k3",
+          "context": "de|84|88|{rev:84}",
+          "facet": 171,
+          "received_at": "2026-09-01T10:02:20Z"
+        },
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "k4",
+          "context": "en|84|21|{rev:84}",
+          "received_at": "2026-09-01T10:03:00Z"
+        },
+        {
+          "op": "maintain",
+          "at": "2026-09-03T01:00:00Z"
+        }
+      ],
+      "expect": {
+        "outcomes": [
+          "recorded",
+          "recorded",
+          "recorded",
+          "recorded",
+          "recorded",
+          "recorded",
+          "recorded",
+          "recorded",
+          "maintain 2026-09-01:complete"
+        ],
+        "aggregates": [
+          {
+            "doc_type": "use",
+            "day": "2026-09-01",
+            "lang": "de",
+            "form_id": 84,
+            "category_id": 88,
+            "revision": "{rev:84}",
+            "facet_id": 111,
+            "count": 1
+          },
+          {
+            "doc_type": "use",
+            "day": "2026-09-01",
+            "lang": "de",
+            "form_id": 84,
+            "category_id": 88,
+            "revision": "{rev:84}",
+            "facet_id": 171,
+            "count": 1
+          },
+          {
+            "doc_type": "use",
+            "day": "2026-09-01",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}",
+            "facet_id": 111,
+            "count": 1
+          },
+          {
+            "doc_type": "use",
+            "day": "2026-09-01",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 24,
+            "revision": "{rev:84}",
+            "facet_id": 111,
+            "count": 1
+          },
+          {
+            "doc_type": "visit",
+            "day": "2026-09-01",
+            "lang": "de",
+            "form_id": 84,
+            "category_id": 88,
+            "revision": "{rev:84}",
+            "facet_id": 0,
+            "available_facet_ids": [
+              167,
+              111,
+              169,
+              170,
+              171,
+              172,
+              193,
+              194
+            ],
+            "count": 1
+          },
+          {
+            "doc_type": "visit",
+            "day": "2026-09-01",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}",
+            "facet_id": 0,
+            "available_facet_ids": [
+              167,
+              111,
+              169,
+              170,
+              171,
+              172,
+              193,
+              194
+            ],
+            "count": 2
+          },
+          {
+            "doc_type": "visit",
+            "day": "2026-09-01",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 24,
+            "revision": "{rev:84}",
+            "facet_id": 0,
+            "available_facet_ids": [
+              167,
+              111,
+              169,
+              170,
+              171,
+              172,
+              193,
+              194
+            ],
+            "count": 1
+          }
+        ],
+        "manifests": [
+          "2026-09-01:complete:4:4"
+        ],
+        "marks_remaining": 4,
+        "invariant": "ok"
+      }
+    },
+    {
+      "id": "G02 midnight attribution, retries, sequential duplicate delivery and an expired use",
+      "collection_started": "2026-09-01",
+      "steps": [
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "m1",
+          "context": "en|84|21|{rev:84}",
+          "received_at": "2026-09-01T23:59:50Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "m1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "received_at": "2026-09-02T00:00:10Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "m1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "received_at": "2026-09-02T00:00:12Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "m1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "received_at": "2026-09-02T00:00:12Z"
+        },
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "m1",
+          "context": "en|84|21|{rev:84}",
+          "received_at": "2026-09-02T00:00:30Z"
+        },
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "m2",
+          "context": "en|84|21|{rev:84}",
+          "received_at": "2026-09-02T00:05:00Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "m1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 171,
+          "received_at": "2026-09-03T00:10:00Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "m2",
+          "context": "en|84|21|{rev:84}",
+          "facet": 171,
+          "received_at": "2026-09-03T00:11:00Z"
+        },
+        {
+          "op": "maintain",
+          "at": "2026-09-04T01:00:00Z"
+        }
+      ],
+      "expect": {
+        "outcomes": [
+          "recorded",
+          "recorded",
+          "duplicate",
+          "duplicate",
+          "duplicate",
+          "recorded",
+          "expired_use",
+          "recorded",
+          "maintain 2026-09-01:complete",
+          "maintain 2026-09-02:complete"
+        ],
+        "aggregates": [
+          {
+            "doc_type": "use",
+            "day": "2026-09-01",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}",
+            "facet_id": 111,
+            "count": 1
+          },
+          {
+            "doc_type": "visit",
+            "day": "2026-09-01",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}",
+            "facet_id": 0,
+            "available_facet_ids": [
+              167,
+              111,
+              169,
+              170,
+              171,
+              172,
+              193,
+              194
+            ],
+            "count": 1
+          },
+          {
+            "doc_type": "use",
+            "day": "2026-09-02",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}",
+            "facet_id": 171,
+            "count": 1
+          },
+          {
+            "doc_type": "visit",
+            "day": "2026-09-02",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}",
+            "facet_id": 0,
+            "available_facet_ids": [
+              167,
+              111,
+              169,
+              170,
+              171,
+              172,
+              193,
+              194
+            ],
+            "count": 1
+          }
+        ],
+        "manifests": [
+          "2026-09-01:complete:1:1",
+          "2026-09-02:complete:1:1"
+        ],
+        "marks_remaining": 2,
+        "invariant": "ok"
+      }
+    },
+    {
+      "id": "G03 rejections and an orphan use that is never counted",
+      "collection_started": "2026-09-01",
+      "steps": [
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "z1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "received_at": "2026-09-01T09:00:00Z"
+        },
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "n0",
+          "context": "en|84|21|deadbeefdeadbeef",
+          "received_at": "2026-09-01T09:00:05Z"
+        },
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "n1",
+          "context": "en|84|21|{rev:84}",
+          "received_at": "2026-09-01T09:00:10Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "n1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 181,
+          "received_at": "2026-09-01T09:00:20Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "n1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 168,
+          "received_at": "2026-09-01T09:00:30Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "n1",
+          "context": "en|84|24|{rev:84}",
+          "facet": 111,
+          "received_at": "2026-09-01T09:00:40Z"
+        },
+        {
+          "op": "maintain",
+          "at": "2026-09-03T01:00:00Z"
+        }
+      ],
+      "expect": {
+        "outcomes": [
+          "recorded_pending_visit",
+          "stale_revision",
+          "recorded",
+          "facet_not_available",
+          "facet_not_available",
+          "context_mismatch",
+          "maintain 2026-09-01:complete"
+        ],
+        "aggregates": [
+          {
+            "doc_type": "visit",
+            "day": "2026-09-01",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}",
+            "facet_id": 0,
+            "available_facet_ids": [
+              167,
+              111,
+              169,
+              170,
+              171,
+              172,
+              193,
+              194
+            ],
+            "count": 1
+          }
+        ],
+        "manifests": [
+          "2026-09-01:complete:1:0"
+        ],
+        "marks_remaining": 1,
+        "invariant": "ok"
+      }
+    },
+    {
+      "id": "G04 a use that arrives before its visit, including across midnight, is counted once with that visit",
+      "collection_started": "2026-09-01",
+      "steps": [
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "o1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "received_at": "2026-09-01T10:00:00Z"
+        },
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "o1",
+          "context": "en|84|21|{rev:84}",
+          "received_at": "2026-09-01T10:00:02Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "o2",
+          "context": "en|84|21|{rev:84}",
+          "facet": 171,
+          "received_at": "2026-09-01T23:59:59Z"
+        },
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "o2",
+          "context": "en|84|21|{rev:84}",
+          "received_at": "2026-09-02T00:00:01Z"
+        },
+        {
+          "op": "maintain",
+          "at": "2026-09-04T01:00:00Z"
+        }
+      ],
+      "expect": {
+        "outcomes": [
+          "recorded_pending_visit",
+          "recorded",
+          "recorded_pending_visit",
+          "recorded",
+          "maintain 2026-09-01:complete",
+          "maintain 2026-09-02:complete"
+        ],
+        "aggregates": [
+          {
+            "doc_type": "use",
+            "day": "2026-09-01",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}",
+            "facet_id": 111,
+            "count": 1
+          },
+          {
+            "doc_type": "visit",
+            "day": "2026-09-01",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}",
+            "facet_id": 0,
+            "available_facet_ids": [
+              167,
+              111,
+              169,
+              170,
+              171,
+              172,
+              193,
+              194
+            ],
+            "count": 1
+          },
+          {
+            "doc_type": "use",
+            "day": "2026-09-02",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}",
+            "facet_id": 171,
+            "count": 1
+          },
+          {
+            "doc_type": "visit",
+            "day": "2026-09-02",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}",
+            "facet_id": 0,
+            "available_facet_ids": [
+              167,
+              111,
+              169,
+              170,
+              171,
+              172,
+              193,
+              194
+            ],
+            "count": 1
+          }
+        ],
+        "manifests": [
+          "2026-09-01:complete:1:1",
+          "2026-09-02:complete:1:1"
+        ],
+        "marks_remaining": 0,
+        "invariant": "ok"
+      }
+    },
+    {
+      "id": "G05 interruptions before a write, after a write, and inside a rollup recover without loss or double counting",
+      "collection_started": "2026-09-01",
+      "steps": [
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "p1",
+          "context": "en|84|21|{rev:84}",
+          "received_at": "2026-09-01T10:00:00Z",
+          "fault": "before_write"
+        },
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "p1",
+          "context": "en|84|21|{rev:84}",
+          "received_at": "2026-09-01T10:00:05Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "p1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "received_at": "2026-09-01T10:01:00Z",
+          "fault": "after_write"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "p1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "received_at": "2026-09-01T10:01:05Z"
+        },
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "p2",
+          "context": "en|84|21|{rev:84}",
+          "received_at": "2026-09-01T10:02:00Z"
+        },
+        {
+          "op": "maintain",
+          "at": "2026-09-02T01:00:00Z"
+        },
+        {
+          "op": "maintain",
+          "at": "2026-09-03T01:00:00Z",
+          "fault": {
+            "after_aggregate_writes": 1
+          }
+        },
+        {
+          "op": "maintain",
+          "at": "2026-09-03T02:00:00Z"
+        }
+      ],
+      "expect": {
+        "outcomes": [
+          "dropped",
+          "recorded",
+          "recorded_unacked",
+          "duplicate",
+          "recorded",
+          "maintain 2026-09-01:interrupted_after_1",
+          "maintain 2026-09-01:complete"
+        ],
+        "aggregates": [
+          {
+            "doc_type": "use",
+            "day": "2026-09-01",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}",
+            "facet_id": 111,
+            "count": 1
+          },
+          {
+            "doc_type": "visit",
+            "day": "2026-09-01",
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}",
+            "facet_id": 0,
+            "available_facet_ids": [
+              167,
+              111,
+              169,
+              170,
+              171,
+              172,
+              193,
+              194
+            ],
+            "count": 2
+          }
+        ],
+        "manifests": [
+          "2026-09-01:complete:2:1"
+        ],
+        "marks_remaining": 1,
+        "invariant": "ok"
+      }
+    },
+    {
+      "id": "G06 marks of a day not rolled up within 14 days are deleted and the day becomes a gap",
+      "collection_started": "2026-09-01",
+      "steps": [
+        {
+          "op": "deliver",
+          "type": "visit",
+          "vk": "q1",
+          "context": "en|84|21|{rev:84}",
+          "received_at": "2026-09-01T10:00:00Z"
+        },
+        {
+          "op": "deliver",
+          "type": "use",
+          "vk": "q1",
+          "context": "en|84|21|{rev:84}",
+          "facet": 111,
+          "received_at": "2026-09-01T10:01:00Z"
+        },
+        {
+          "op": "maintain",
+          "at": "2026-09-17T01:00:00Z"
+        }
+      ],
+      "expect": {
+        "outcomes": [
+          "recorded",
+          "recorded",
+          "maintain 2026-09-01:gap",
+          "maintain 2026-09-02:complete",
+          "maintain 2026-09-03:complete",
+          "maintain 2026-09-04:complete",
+          "maintain 2026-09-05:complete",
+          "maintain 2026-09-06:complete",
+          "maintain 2026-09-07:complete",
+          "maintain 2026-09-08:complete",
+          "maintain 2026-09-09:complete",
+          "maintain 2026-09-10:complete",
+          "maintain 2026-09-11:complete",
+          "maintain 2026-09-12:complete",
+          "maintain 2026-09-13:complete",
+          "maintain 2026-09-14:complete",
+          "maintain 2026-09-15:complete"
+        ],
+        "aggregates": [],
+        "manifests": [
+          "2026-09-01:gap:0:0",
+          "2026-09-02:complete:0:0",
+          "2026-09-03:complete:0:0",
+          "2026-09-04:complete:0:0",
+          "2026-09-05:complete:0:0",
+          "2026-09-06:complete:0:0",
+          "2026-09-07:complete:0:0",
+          "2026-09-08:complete:0:0",
+          "2026-09-09:complete:0:0",
+          "2026-09-10:complete:0:0",
+          "2026-09-11:complete:0:0",
+          "2026-09-12:complete:0:0",
+          "2026-09-13:complete:0:0",
+          "2026-09-14:complete:0:0",
+          "2026-09-15:complete:0:0"
+        ],
+        "marks_remaining": 0,
+        "invariant": "ok"
+      }
+    }
+  ],
+  "report": [
+    {
+      "id": "R01 rates over finalized days only, whole-percent ties keep configured order, Search keeps its slot",
+      "today": "2026-09-27",
+      "range": 30,
+      "lang": "en",
+      "form_id": 84,
+      "category_id": 21,
+      "manifests": {
+        "complete_from": "2026-08-01",
+        "complete_through": "2026-09-25",
+        "incomplete_days": []
+      },
+      "aggregates": [
+        {
+          "doc_type": "visit",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 0,
+          "available_facet_ids": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ],
+          "count": 120
+        },
+        {
+          "doc_type": "visit",
+          "day": "2026-09-20",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 0,
+          "available_facet_ids": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ],
+          "count": 80
+        },
+        {
+          "doc_type": "visit",
+          "day": "2026-09-26",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 0,
+          "available_facet_ids": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ],
+          "count": 50
+        },
+        {
+          "doc_type": "visit",
+          "day": "2026-08-26",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 0,
+          "available_facet_ids": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ],
+          "count": 30
+        },
+        {
+          "doc_type": "visit",
+          "day": "2026-09-10",
+          "lang": "de",
+          "form_id": 84,
+          "category_id": 88,
+          "revision": "{rev:84}",
+          "facet_id": 0,
+          "available_facet_ids": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ],
+          "count": 500
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-26",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 170,
+          "count": 40
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-08-26",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 170,
+          "count": 25
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 111,
+          "count": 60
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 167,
+          "count": 59
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 171,
+          "count": 61
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 169,
+          "count": 10
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 172,
+          "count": 20
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 193,
+          "count": 20
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 194,
+          "count": 5
+        }
+      ],
+      "expect": {
+        "report": {
+          "through": "2026-09-25",
+          "missing_days": 0,
+          "stale": false,
+          "status": "ok",
+          "revisions": 1,
+          "eligible_sessions": 200,
+          "suggest": true,
+          "rows": {
+            "111": {
+              "used_sessions": 60,
+              "eligible_sessions": 200,
+              "rate_bp": 3000,
+              "sufficient": true,
+              "consistent": true
+            },
+            "167": {
+              "used_sessions": 59,
+              "eligible_sessions": 200,
+              "rate_bp": 2950,
+              "sufficient": true,
+              "consistent": true
+            },
+            "169": {
+              "used_sessions": 10,
+              "eligible_sessions": 200,
+              "rate_bp": 500,
+              "sufficient": true,
+              "consistent": true
+            },
+            "170": {
+              "used_sessions": 0,
+              "eligible_sessions": 200,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "171": {
+              "used_sessions": 61,
+              "eligible_sessions": 200,
+              "rate_bp": 3050,
+              "sufficient": true,
+              "consistent": true
+            },
+            "172": {
+              "used_sessions": 20,
+              "eligible_sessions": 200,
+              "rate_bp": 1000,
+              "sufficient": true,
+              "consistent": true
+            },
+            "193": {
+              "used_sessions": 20,
+              "eligible_sessions": 200,
+              "rate_bp": 1000,
+              "sufficient": true,
+              "consistent": true
+            },
+            "194": {
+              "used_sessions": 5,
+              "eligible_sessions": 200,
+              "rate_bp": 250,
+              "sufficient": true,
+              "consistent": true
+            }
+          }
+        },
+        "suggestion": [
+          168,
+          111,
+          171,
+          167,
+          172,
+          193,
+          169,
+          194,
+          170
+        ]
+      }
+    },
+    {
+      "id": "R01b same data with on-sale pinned to position 2",
+      "today": "2026-09-27",
+      "range": 30,
+      "lang": "en",
+      "form_id": 84,
+      "category_id": 21,
+      "pins": {
+        "194": 2
+      },
+      "manifests": {
+        "complete_from": "2026-08-01",
+        "complete_through": "2026-09-25",
+        "incomplete_days": []
+      },
+      "aggregates": [
+        {
+          "doc_type": "visit",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 0,
+          "available_facet_ids": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ],
+          "count": 200
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 111,
+          "count": 60
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 167,
+          "count": 59
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 171,
+          "count": 61
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 169,
+          "count": 10
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 172,
+          "count": 20
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 193,
+          "count": 20
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 194,
+          "count": 5
+        }
+      ],
+      "expect": {
+        "report": {
+          "through": "2026-09-25",
+          "missing_days": 0,
+          "stale": false,
+          "status": "ok",
+          "revisions": 1,
+          "eligible_sessions": 200,
+          "suggest": true,
+          "rows": {
+            "111": {
+              "used_sessions": 60,
+              "eligible_sessions": 200,
+              "rate_bp": 3000,
+              "sufficient": true,
+              "consistent": true
+            },
+            "167": {
+              "used_sessions": 59,
+              "eligible_sessions": 200,
+              "rate_bp": 2950,
+              "sufficient": true,
+              "consistent": true
+            },
+            "169": {
+              "used_sessions": 10,
+              "eligible_sessions": 200,
+              "rate_bp": 500,
+              "sufficient": true,
+              "consistent": true
+            },
+            "170": {
+              "used_sessions": 0,
+              "eligible_sessions": 200,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "171": {
+              "used_sessions": 61,
+              "eligible_sessions": 200,
+              "rate_bp": 3050,
+              "sufficient": true,
+              "consistent": true
+            },
+            "172": {
+              "used_sessions": 20,
+              "eligible_sessions": 200,
+              "rate_bp": 1000,
+              "sufficient": true,
+              "consistent": true
+            },
+            "193": {
+              "used_sessions": 20,
+              "eligible_sessions": 200,
+              "rate_bp": 1000,
+              "sufficient": true,
+              "consistent": true
+            },
+            "194": {
+              "used_sessions": 5,
+              "eligible_sessions": 200,
+              "rate_bp": 250,
+              "sufficient": true,
+              "consistent": true
+            }
+          }
+        },
+        "suggestion": [
+          168,
+          194,
+          111,
+          171,
+          167,
+          172,
+          193,
+          169,
+          170
+        ]
+      }
+    },
+    {
+      "id": "R01c explicit pin to position 1 outranks the implicit Search slot",
+      "today": "2026-09-27",
+      "range": 30,
+      "lang": "en",
+      "form_id": 84,
+      "category_id": 21,
+      "pins": {
+        "172": 1
+      },
+      "manifests": {
+        "complete_from": "2026-08-01",
+        "complete_through": "2026-09-25",
+        "incomplete_days": []
+      },
+      "aggregates": [
+        {
+          "doc_type": "visit",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 0,
+          "available_facet_ids": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ],
+          "count": 200
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 111,
+          "count": 60
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 167,
+          "count": 59
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 171,
+          "count": 61
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 169,
+          "count": 10
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 172,
+          "count": 20
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 193,
+          "count": 20
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 194,
+          "count": 5
+        }
+      ],
+      "expect": {
+        "report": {
+          "through": "2026-09-25",
+          "missing_days": 0,
+          "stale": false,
+          "status": "ok",
+          "revisions": 1,
+          "eligible_sessions": 200,
+          "suggest": true,
+          "rows": {
+            "111": {
+              "used_sessions": 60,
+              "eligible_sessions": 200,
+              "rate_bp": 3000,
+              "sufficient": true,
+              "consistent": true
+            },
+            "167": {
+              "used_sessions": 59,
+              "eligible_sessions": 200,
+              "rate_bp": 2950,
+              "sufficient": true,
+              "consistent": true
+            },
+            "169": {
+              "used_sessions": 10,
+              "eligible_sessions": 200,
+              "rate_bp": 500,
+              "sufficient": true,
+              "consistent": true
+            },
+            "170": {
+              "used_sessions": 0,
+              "eligible_sessions": 200,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "171": {
+              "used_sessions": 61,
+              "eligible_sessions": 200,
+              "rate_bp": 3050,
+              "sufficient": true,
+              "consistent": true
+            },
+            "172": {
+              "used_sessions": 20,
+              "eligible_sessions": 200,
+              "rate_bp": 1000,
+              "sufficient": true,
+              "consistent": true
+            },
+            "193": {
+              "used_sessions": 20,
+              "eligible_sessions": 200,
+              "rate_bp": 1000,
+              "sufficient": true,
+              "consistent": true
+            },
+            "194": {
+              "used_sessions": 5,
+              "eligible_sessions": 200,
+              "rate_bp": 250,
+              "sufficient": true,
+              "consistent": true
+            }
+          }
+        },
+        "suggestion": [
+          172,
+          168,
+          111,
+          171,
+          167,
+          193,
+          169,
+          194,
+          170
+        ]
+      }
+    },
+    {
+      "id": "R02 low volume: 99 eligible sessions report measures but suggest nothing",
+      "today": "2026-09-27",
+      "range": 30,
+      "lang": "en",
+      "form_id": 84,
+      "category_id": 21,
+      "manifests": {
+        "complete_from": "2026-08-01",
+        "complete_through": "2026-09-25",
+        "incomplete_days": []
+      },
+      "aggregates": [
+        {
+          "doc_type": "visit",
+          "day": "2026-09-20",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 0,
+          "available_facet_ids": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ],
+          "count": 99
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-20",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 111,
+          "count": 50
+        }
+      ],
+      "expect": {
+        "report": {
+          "through": "2026-09-25",
+          "missing_days": 0,
+          "stale": false,
+          "status": "ok",
+          "revisions": 1,
+          "eligible_sessions": 99,
+          "suggest": false,
+          "rows": {
+            "111": {
+              "used_sessions": 50,
+              "eligible_sessions": 99,
+              "rate_bp": 5050,
+              "sufficient": false,
+              "consistent": true
+            },
+            "167": {
+              "used_sessions": 0,
+              "eligible_sessions": 99,
+              "rate_bp": 0,
+              "sufficient": false,
+              "consistent": true
+            },
+            "169": {
+              "used_sessions": 0,
+              "eligible_sessions": 99,
+              "rate_bp": 0,
+              "sufficient": false,
+              "consistent": true
+            },
+            "170": {
+              "used_sessions": 0,
+              "eligible_sessions": 99,
+              "rate_bp": 0,
+              "sufficient": false,
+              "consistent": true
+            },
+            "171": {
+              "used_sessions": 0,
+              "eligible_sessions": 99,
+              "rate_bp": 0,
+              "sufficient": false,
+              "consistent": true
+            },
+            "172": {
+              "used_sessions": 0,
+              "eligible_sessions": 99,
+              "rate_bp": 0,
+              "sufficient": false,
+              "consistent": true
+            },
+            "193": {
+              "used_sessions": 0,
+              "eligible_sessions": 99,
+              "rate_bp": 0,
+              "sufficient": false,
+              "consistent": true
+            },
+            "194": {
+              "used_sessions": 0,
+              "eligible_sessions": 99,
+              "rate_bp": 0,
+              "sufficient": false,
+              "consistent": true
+            }
+          }
+        },
+        "suggestion": null
+      }
+    },
+    {
+      "id": "R03 a facet added in a new revision is measured only over visits where it was available and stays unranked until sufficient",
+      "today": "2026-09-27",
+      "range": 30,
+      "lang": "en",
+      "form_id": 84,
+      "category_id": 21,
+      "facets_override": "85",
+      "manifests": {
+        "complete_from": "2026-08-01",
+        "complete_through": "2026-09-25",
+        "incomplete_days": []
+      },
+      "aggregates": [
+        {
+          "doc_type": "visit",
+          "day": "2026-09-05",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 0,
+          "available_facet_ids": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ],
+          "count": 150
+        },
+        {
+          "doc_type": "visit",
+          "day": "2026-09-20",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:85}",
+          "facet_id": 0,
+          "available_facet_ids": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194,
+            195
+          ],
+          "count": 60
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-05",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 111,
+          "count": 40
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-20",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:85}",
+          "facet_id": 111,
+          "count": 20
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-20",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:85}",
+          "facet_id": 195,
+          "count": 30
+        }
+      ],
+      "expect": {
+        "report": {
+          "through": "2026-09-25",
+          "missing_days": 0,
+          "stale": false,
+          "status": "ok",
+          "revisions": 2,
+          "eligible_sessions": 210,
+          "suggest": true,
+          "rows": {
+            "111": {
+              "used_sessions": 60,
+              "eligible_sessions": 210,
+              "rate_bp": 2857,
+              "sufficient": true,
+              "consistent": true
+            },
+            "167": {
+              "used_sessions": 0,
+              "eligible_sessions": 210,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "169": {
+              "used_sessions": 0,
+              "eligible_sessions": 210,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "170": {
+              "used_sessions": 0,
+              "eligible_sessions": 210,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "171": {
+              "used_sessions": 0,
+              "eligible_sessions": 210,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "172": {
+              "used_sessions": 0,
+              "eligible_sessions": 210,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "193": {
+              "used_sessions": 0,
+              "eligible_sessions": 210,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "194": {
+              "used_sessions": 0,
+              "eligible_sessions": 210,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "195": {
+              "used_sessions": 30,
+              "eligible_sessions": 60,
+              "rate_bp": 5000,
+              "sufficient": false,
+              "consistent": true
+            }
+          }
+        },
+        "suggestion": [
+          168,
+          111,
+          167,
+          169,
+          170,
+          171,
+          172,
+          193,
+          194,
+          195
+        ]
+      }
+    },
+    {
+      "id": "R04 uses above eligible visits are reported as inconsistent with raw values and no suggestion (no clamping)",
+      "today": "2026-09-27",
+      "range": 30,
+      "lang": "en",
+      "form_id": 84,
+      "category_id": 21,
+      "manifests": {
+        "complete_from": "2026-08-01",
+        "complete_through": "2026-09-25",
+        "incomplete_days": []
+      },
+      "aggregates": [
+        {
+          "doc_type": "visit",
+          "day": "2026-09-20",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 0,
+          "available_facet_ids": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ],
+          "count": 150
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-20",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 111,
+          "count": 160
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-20",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 171,
+          "count": 30
+        }
+      ],
+      "expect": {
+        "report": {
+          "through": "2026-09-25",
+          "missing_days": 0,
+          "stale": false,
+          "status": "inconsistent",
+          "revisions": 1,
+          "eligible_sessions": 150,
+          "suggest": false,
+          "rows": {
+            "111": {
+              "used_sessions": 160,
+              "eligible_sessions": 150,
+              "rate_bp": 10666,
+              "sufficient": true,
+              "consistent": false
+            },
+            "167": {
+              "used_sessions": 0,
+              "eligible_sessions": 150,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "169": {
+              "used_sessions": 0,
+              "eligible_sessions": 150,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "170": {
+              "used_sessions": 0,
+              "eligible_sessions": 150,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "171": {
+              "used_sessions": 30,
+              "eligible_sessions": 150,
+              "rate_bp": 2000,
+              "sufficient": true,
+              "consistent": true
+            },
+            "172": {
+              "used_sessions": 0,
+              "eligible_sessions": 150,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "193": {
+              "used_sessions": 0,
+              "eligible_sessions": 150,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "194": {
+              "used_sessions": 0,
+              "eligible_sessions": 150,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            }
+          }
+        },
+        "suggestion": null
+      }
+    },
+    {
+      "id": "R05 rollup more than one day behind is stale: measures shown, no suggestion",
+      "today": "2026-09-27",
+      "range": 30,
+      "lang": "en",
+      "form_id": 84,
+      "category_id": 21,
+      "manifests": {
+        "complete_from": "2026-08-01",
+        "complete_through": "2026-09-22",
+        "incomplete_days": []
+      },
+      "aggregates": [
+        {
+          "doc_type": "visit",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 0,
+          "available_facet_ids": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ],
+          "count": 200
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 111,
+          "count": 60
+        }
+      ],
+      "expect": {
+        "report": {
+          "through": "2026-09-22",
+          "missing_days": 3,
+          "stale": true,
+          "status": "ok",
+          "revisions": 1,
+          "eligible_sessions": 200,
+          "suggest": false,
+          "rows": {
+            "111": {
+              "used_sessions": 60,
+              "eligible_sessions": 200,
+              "rate_bp": 3000,
+              "sufficient": true,
+              "consistent": true
+            },
+            "167": {
+              "used_sessions": 0,
+              "eligible_sessions": 200,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "169": {
+              "used_sessions": 0,
+              "eligible_sessions": 200,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "170": {
+              "used_sessions": 0,
+              "eligible_sessions": 200,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "171": {
+              "used_sessions": 0,
+              "eligible_sessions": 200,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "172": {
+              "used_sessions": 0,
+              "eligible_sessions": 200,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "193": {
+              "used_sessions": 0,
+              "eligible_sessions": 200,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "194": {
+              "used_sessions": 0,
+              "eligible_sessions": 200,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            }
+          }
+        },
+        "suggestion": null
+      }
+    },
+    {
+      "id": "R06 aggregates of a day without a complete manifest (interrupted rollup or gap) are ignored",
+      "today": "2026-09-27",
+      "range": 30,
+      "lang": "en",
+      "form_id": 84,
+      "category_id": 21,
+      "manifests": {
+        "complete_from": "2026-08-01",
+        "complete_through": "2026-09-25",
+        "incomplete_days": [
+          "2026-09-12"
+        ]
+      },
+      "aggregates": [
+        {
+          "doc_type": "visit",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 0,
+          "available_facet_ids": [
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ],
+          "count": 150
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-10",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 111,
+          "count": 30
+        },
+        {
+          "doc_type": "use",
+          "day": "2026-09-12",
+          "lang": "en",
+          "form_id": 84,
+          "category_id": 21,
+          "revision": "{rev:84}",
+          "facet_id": 111,
+          "count": 40
+        }
+      ],
+      "expect": {
+        "report": {
+          "through": "2026-09-25",
+          "missing_days": 1,
+          "stale": false,
+          "status": "ok",
+          "revisions": 1,
+          "eligible_sessions": 150,
+          "suggest": true,
+          "rows": {
+            "111": {
+              "used_sessions": 30,
+              "eligible_sessions": 150,
+              "rate_bp": 2000,
+              "sufficient": true,
+              "consistent": true
+            },
+            "167": {
+              "used_sessions": 0,
+              "eligible_sessions": 150,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "169": {
+              "used_sessions": 0,
+              "eligible_sessions": 150,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "170": {
+              "used_sessions": 0,
+              "eligible_sessions": 150,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "171": {
+              "used_sessions": 0,
+              "eligible_sessions": 150,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "172": {
+              "used_sessions": 0,
+              "eligible_sessions": 150,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "193": {
+              "used_sessions": 0,
+              "eligible_sessions": 150,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            },
+            "194": {
+              "used_sessions": 0,
+              "eligible_sessions": 150,
+              "rate_bp": 0,
+              "sufficient": true,
+              "consistent": true
+            }
+          }
+        },
+        "suggestion": [
+          168,
+          111,
+          167,
+          169,
+          170,
+          171,
+          172,
+          193,
+          194
+        ]
+      }
+    }
+  ],
+  "ordering": [
+    {
+      "id": "O01 no eligible context renders configured order",
+      "form": "84",
+      "today": "2026-09-27",
+      "stores": {},
+      "expect": {
+        "source": "configured",
+        "order": [
+          168,
+          167,
+          111,
+          169,
+          170,
+          171,
+          172,
+          193,
+          194
+        ]
+      },
+      "scoped": false
+    },
+    {
+      "id": "O02 manual override drops a deleted facet, appends a new one, keeps its pin",
+      "form": "85",
+      "today": "2026-09-27",
+      "stores": {
+        "manual": {
+          "mode": "manual",
+          "order": [
+            168,
+            111,
+            171,
+            150,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ],
+          "pins": {
+            "194": 2
+          }
+        }
+      },
+      "expect": {
+        "source": "manual",
+        "order": [
+          168,
+          194,
+          111,
+          171,
+          167,
+          172,
+          193,
+          169,
+          170,
+          195
+        ]
+      },
+      "scoped": true
+    },
+    {
+      "id": "O03 fresh automatic snapshot for the current revision applies",
+      "form": "84",
+      "today": "2026-09-27",
+      "stores": {
+        "auto_enabled": true,
+        "auto": {
+          "revision": "{rev:84}",
+          "computed_for_day": "2026-09-26",
+          "order": [
+            168,
+            111,
+            171,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ]
+        }
+      },
+      "expect": {
+        "source": "automatic",
+        "order": [
+          168,
+          111,
+          171,
+          167,
+          172,
+          193,
+          169,
+          194,
+          170
+        ]
+      },
+      "scoped": true
+    },
+    {
+      "id": "O04 stale automatic snapshot falls back to configured",
+      "form": "84",
+      "today": "2026-09-27",
+      "stores": {
+        "auto_enabled": true,
+        "auto": {
+          "revision": "{rev:84}",
+          "computed_for_day": "2026-09-24",
+          "order": [
+            168,
+            111,
+            171,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ]
+        }
+      },
+      "expect": {
+        "source": "configured",
+        "order": [
+          168,
+          167,
+          111,
+          169,
+          170,
+          171,
+          172,
+          193,
+          194
+        ]
+      },
+      "scoped": true
+    },
+    {
+      "id": "O05 snapshot from another revision falls back to configured",
+      "form": "85",
+      "today": "2026-09-27",
+      "stores": {
+        "auto_enabled": true,
+        "auto": {
+          "revision": "{rev:84}",
+          "computed_for_day": "2026-09-26",
+          "order": [
+            168,
+            111,
+            171,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ]
+        }
+      },
+      "expect": {
+        "source": "configured",
+        "order": [
+          168,
+          167,
+          111,
+          169,
+          170,
+          171,
+          172,
+          193,
+          194,
+          195
+        ]
+      },
+      "scoped": true
+    },
+    {
+      "id": "O06 an explicit restore-configured marker beats automation",
+      "form": "84",
+      "today": "2026-09-27",
+      "stores": {
+        "manual": {
+          "mode": "configured"
+        },
+        "auto_enabled": true,
+        "auto": {
+          "revision": "{rev:84}",
+          "computed_for_day": "2026-09-26",
+          "order": [
+            168,
+            111,
+            171,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ]
+        }
+      },
+      "expect": {
+        "source": "configured",
+        "order": [
+          168,
+          167,
+          111,
+          169,
+          170,
+          171,
+          172,
+          193,
+          194
+        ]
+      },
+      "scoped": true
+    },
+    {
+      "id": "O07 a fresh snapshot is ignored while automation is disabled",
+      "form": "84",
+      "today": "2026-09-27",
+      "stores": {
+        "auto_enabled": false,
+        "auto": {
+          "revision": "{rev:84}",
+          "computed_for_day": "2026-09-26",
+          "order": [
+            168,
+            111,
+            171,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ]
+        }
+      },
+      "expect": {
+        "source": "configured",
+        "order": [
+          168,
+          167,
+          111,
+          169,
+          170,
+          171,
+          172,
+          193,
+          194
+        ]
+      },
+      "scoped": true
+    },
+    {
+      "id": "O08 a fresh snapshot is ignored while collection is disabled",
+      "form": "84",
+      "scoped": true,
+      "today": "2026-09-27",
+      "stores": {
+        "auto_enabled": true,
+        "collection_enabled": false,
+        "auto": {
+          "revision": "{rev:84}",
+          "computed_for_day": "2026-09-26",
+          "order": [
+            168,
+            111,
+            171,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ]
+        }
+      },
+      "expect": {
+        "source": "configured",
+        "order": [
+          168,
+          167,
+          111,
+          169,
+          170,
+          171,
+          172,
+          193,
+          194
+        ]
+      }
+    },
+    {
+      "id": "O09 a manual order applies while collection is disabled",
+      "form": "84",
+      "scoped": true,
+      "today": "2026-09-27",
+      "stores": {
+        "collection_enabled": false,
+        "manual": {
+          "mode": "manual",
+          "order": [
+            168,
+            111,
+            171,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ],
+          "pins": {}
+        }
+      },
+      "expect": {
+        "source": "manual",
+        "order": [
+          168,
+          111,
+          171,
+          167,
+          172,
+          193,
+          169,
+          194,
+          170
+        ]
+      }
+    }
+  ],
+  "composite": [
+    {
+      "id": "K01 Free: manual order applies, collection never runs",
+      "today": "2026-09-27",
+      "site": {
+        "managed_main": false,
+        "collection_enabled": false
+      },
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "order_store": {
+        "21:84": {
+          "manual": {
+            "mode": "manual",
+            "order": [
+              168,
+              111,
+              171,
+              167,
+              172,
+              193,
+              169,
+              194,
+              170
+            ],
+            "pins": {}
+          }
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "ineligible": "not_managed_main"
+        },
+        "order": {
+          "source": "manual",
+          "order": [
+            168,
+            111,
+            171,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ]
+        }
+      }
+    },
+    {
+      "id": "K02 managed Main with collection disabled: manual order applies",
+      "today": "2026-09-27",
+      "site": {
+        "collection_enabled": false
+      },
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "order_store": {
+        "21:84": {
+          "manual": {
+            "mode": "manual",
+            "order": [
+              168,
+              111,
+              171,
+              167,
+              172,
+              193,
+              169,
+              194,
+              170
+            ],
+            "pins": {}
+          }
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "ineligible": "disabled"
+        },
+        "order": {
+          "source": "manual",
+          "order": [
+            168,
+            111,
+            171,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ]
+        }
+      }
+    },
+    {
+      "id": "K03 collection disabled: a fresh automatic snapshot is not used",
+      "today": "2026-09-27",
+      "site": {
+        "collection_enabled": false
+      },
+      "automation_enabled": true,
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "order_store": {
+        "21:84": {
+          "auto": {
+            "revision": "{rev:84}",
+            "computed_for_day": "2026-09-26",
+            "order": [
+              168,
+              111,
+              171,
+              167,
+              172,
+              193,
+              169,
+              194,
+              170
+            ]
+          }
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "ineligible": "disabled"
+        },
+        "order": {
+          "source": "configured",
+          "order": [
+            168,
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        }
+      }
+    },
+    {
+      "id": "K04 a shop manager sees the same manual order and is not collected",
+      "today": "2026-09-27",
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        },
+        "user_can_manage_woocommerce": true
+      },
+      "order_store": {
+        "21:84": {
+          "manual": {
+            "mode": "manual",
+            "order": [
+              168,
+              111,
+              171,
+              167,
+              172,
+              193,
+              169,
+              194,
+              170
+            ],
+            "pins": {}
+          }
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "ineligible": "excluded_manager"
+        },
+        "order": {
+          "source": "manual",
+          "order": [
+            168,
+            111,
+            171,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ]
+        }
+      }
+    },
+    {
+      "id": "K05 a non-default shortcode form keeps its own manual order; collection waits for the bug fix",
+      "today": "2026-09-27",
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        },
+        "form_ids": [
+          85
+        ]
+      },
+      "order_store": {
+        "21:84": {
+          "manual": {
+            "mode": "manual",
+            "order": [
+              168,
+              111,
+              171,
+              167,
+              172,
+              193,
+              169,
+              194,
+              170
+            ],
+            "pins": {}
+          }
+        },
+        "21:85": {
+          "manual": {
+            "mode": "manual",
+            "order": [
+              168,
+              195,
+              111,
+              167,
+              169,
+              170,
+              171,
+              172,
+              193,
+              194
+            ],
+            "pins": {}
+          }
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 85,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "ineligible": "refinement_form_unresolved"
+        },
+        "order": {
+          "source": "manual",
+          "order": [
+            168,
+            195,
+            111,
+            167,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        }
+      }
+    },
+    {
+      "id": "K06 an eligible shopper gets the manual order and a collection context",
+      "today": "2026-09-27",
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "order_store": {
+        "21:84": {
+          "manual": {
+            "mode": "manual",
+            "order": [
+              168,
+              111,
+              171,
+              167,
+              172,
+              193,
+              169,
+              194,
+              170
+            ],
+            "pins": {}
+          }
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "context": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}"
+          }
+        },
+        "order": {
+          "source": "manual",
+          "order": [
+            168,
+            111,
+            171,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ]
+        }
+      }
+    },
+    {
+      "id": "K07 an eligible shopper with automation gets the fresh snapshot",
+      "today": "2026-09-27",
+      "automation_enabled": true,
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        }
+      },
+      "order_store": {
+        "21:84": {
+          "auto": {
+            "revision": "{rev:84}",
+            "computed_for_day": "2026-09-26",
+            "order": [
+              168,
+              111,
+              171,
+              167,
+              172,
+              193,
+              169,
+              194,
+              170
+            ]
+          }
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "context": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21,
+            "revision": "{rev:84}"
+          }
+        },
+        "order": {
+          "source": "automatic",
+          "order": [
+            168,
+            111,
+            171,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ]
+        }
+      }
+    },
+    {
+      "id": "K08 identifiable automation sees the manual order and is not collected",
+      "today": "2026-09-27",
+      "request": {
+        "language": "en",
+        "selected": {
+          "cat": [
+            "phones"
+          ]
+        },
+        "user_agent": "Googlebot/2.1"
+      },
+      "order_store": {
+        "21:84": {
+          "manual": {
+            "mode": "manual",
+            "order": [
+              168,
+              111,
+              171,
+              167,
+              172,
+              193,
+              169,
+              194,
+              170
+            ],
+            "pins": {}
+          }
+        }
+      },
+      "expect": {
+        "scope": {
+          "scope": {
+            "lang": "en",
+            "form_id": 84,
+            "category_id": 21
+          }
+        },
+        "collection": {
+          "ineligible": "excluded_synthetic"
+        },
+        "order": {
+          "source": "manual",
+          "order": [
+            168,
+            111,
+            171,
+            167,
+            172,
+            193,
+            169,
+            194,
+            170
+          ]
+        }
+      }
+    },
+    {
+      "id": "K09 Free without a category pin has no scope and renders configured order",
+      "today": "2026-09-27",
+      "site": {
+        "managed_main": false,
+        "collection_enabled": false
+      },
+      "request": {
+        "language": "en"
+      },
+      "order_store": {
+        "21:84": {
+          "manual": {
+            "mode": "manual",
+            "order": [
+              168,
+              111,
+              171,
+              167,
+              172,
+              193,
+              169,
+              194,
+              170
+            ],
+            "pins": {}
+          }
+        }
+      },
+      "expect": {
+        "scope": {
+          "unscoped": "no_category"
+        },
+        "collection": {
+          "ineligible": "not_managed_main"
+        },
+        "order": {
+          "source": "configured",
+          "order": [
+            168,
+            167,
+            111,
+            169,
+            170,
+            171,
+            172,
+            193,
+            194
+          ]
+        }
+      }
+    }
+  ]
+}

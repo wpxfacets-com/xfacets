@@ -1,0 +1,102 @@
+*** XFacets — Advanced Product Filters for WooCommerce ***
+
+2026-12-07 - version 0.2.0
+
+* Add opt-in Semantic Search (AI Search) for paid managed Elasticsearch environments under Elastic Server → Search Bar. Submitted storefront searches combine exact SKU protection, lexical matching and managed vector similarity while keeping facet-only and filtered browsing 100% exact lexical, with automatic lexical fallback whenever the AI service is unavailable or disabled.
+* Show live Semantic Search embedding coverage (X / Y products, percentage progress bar and per-language status, including background incremental updates) next to the enable toggle, with quiet 1-minute auto-refresh while the tab is open and a manual refresh action.
+* Add a clear notice on the Sync screen and Full Re-index confirmation when Semantic Search is enabled, explaining that cached embeddings are reused for unchanged products while new or modified products are embedded in the background.
+* Fix cleared search input array selections and harden range facet request parsing.
+
+2026-11-19 - version 0.1.30
+
+* Add optional search within long checkbox and radio filter lists. Enable "Search within values" alongside the visible-value limit to let shoppers find values after opening "Show more".
+* Suggest a relevant category in the Search Bar when a shopper types an exact SKU or a complete product model and the matching products point to a clear category.
+
+2026-11-18 - version 0.1.29
+
+* Make automatic taxonomy suggestions easier to scan with category/tag icons, stronger wrapping names, localized browse captions and group separators. Keep group headings, count-free labels, matching and fresh destinations unchanged.
+* Use the plugin release version consistently for frontend and admin CSS/JavaScript caching, so a plugin update refreshes assets while preserving stable CDN cache URLs between releases.
+* Keep facet text, borders and controls visible when the theme does not define the expected color variables.
+
+2026-11-16 - version 0.1.28
+
+* Show automatic category and brand suggestions as names and fresh destination links, without product counts. Rank matching terms by name instead of product totals and check only whether a candidate has an eligible product, avoiding full-catalogue count rebuilding. Product/result totals and existing search fields are unchanged. No reindex is required for this presentation and lookup change.
+
+2026-11-11 - version 0.1.27
+
+* Add automatic taxonomy destination groups to the Search Bar, with configurable Categories/Brands, eligible product counts, translated fresh browse destinations and accessible grouped navigation. The admin uses collapsible groups, responsive columns and inline validation; test saved settings on the storefront.
+
+2026-10-30 - version 0.1.26
+
+* Improve German compound matching for intermediate words such as Laufschuhe and keep Handschuh compounds separate from shoe matches. The managed improvement requires the compatible analyzer rollout and a full catalogue rebuild; updating this plugin alone does not activate it. Fuzzy matching is unchanged.
+
+2026-10-28 - version 0.1.25
+
+* Add an optional button layout for checkbox and radio filters. "Show values as buttons" in the facet editor shows a filter's existing value labels as compact text buttons that wrap, for example clothing sizes, shoe sizes or capacities, without swatches or per-value mappings. Checkbox still selects several values and radio one; counts, URL state, filtering and the order of values are unchanged. The button layout shows text labels only: switching a facet that uses color/image swatches or value exclusion asks for confirmation and turns both off for that facet, keeping the shared swatch library. Exclusions already in the URL still apply and stay removable from the active filters. Existing facets and import files without the setting keep the list layout. The site MCP filter configuration reports each facet's value layout.
+
+* Fix Search Bar suggestions on multilingual catalogues by sending the catalogue provider's language slug instead of the site locale. German pages now request German suggestions and product links, consistently with the listing.
+
+2026-10-27 - version 0.1.24
+
+* Add an optional read-only MCP server for the merchant's own desktop or command-line AI client. It runs inside the separately installed MCP Adapter plugin (version 0.7.x; copies bundled in other plugins are not used), only on paid plans with a managed environment, on single sites, and only after "Enable agent access" is switched on under Settings → General. Eight tools read the site overview, filters, category filter order, synonym state, Popular Facets aggregates, live facet counts, facet candidates and one product's indexed values; gateway failures are reported as unavailable, never as zero counts. Access needs the new xfacets_read_site_config capability (administrators) or the new "xFacets agent (read-only)" role, authenticated with an Application Password. Index-backed calls are limited to 20 per user per minute.
+
+2026-10-14 - version 0.1.23
+
+* Improve contextual subcategory filtering and query-budget handling, while keeping product synchronization bound to the site's assigned language.
+
+2026-10-14 - version 0.1.22
+Use the current Search configuration and explicit language-partition assignment and status contract. Refuse retired synchronization sessions before writes. Remove obsolete direct-Elasticsearch connection keys once during the DB5 upgrade while preserving other settings. Keep synchronization locks, quota checks, per-language synonym state and environment ownership safeguards.
+
+2026-10-14 - version 0.1.21
+Use one shared Filters configuration for Shop, shortcodes, blocks and PHP helpers. Multiple placements use the same filters; category, language and page-defined selections remain page context. Legacy form-id references to another or invalid form are refused rather than silently substituted. Historical configurations remain stored.
+Add the storefront Query Debugger with exact initial/refinement request capture, Generated/Final query inspection, a temporary Playground and bounded product diagnostics by ID/SKU. Access requires an authorized developer and explicit enablement; experiments do not change the storefront listing or save queries. Report fallback, failed, expired and partial evidence honestly. Include English/German UI, responsive keyboard controls and the late-rendered listing toolbar correction. Guide: https://www.wpxfacets.com/docs/how-to-debug-xfacets/
+
+2026-10-12 - version 0.1.20
+Require language partitions for managed product indexing, deletion, search and suggestions. A stored legacy assignment requires a full product sync; legacy status remains available for that remedy. Remove the unsupported per-product Elasticsearch status box and retired direct-index and mapping helpers. The gateway remains the mapping producer. Preserve partition synchronization, retained reads and Disconnect recovery safeguards.
+
+2026-10-10 - version 0.1.19
+Add Disconnect environment for this site's own managed environment slot. After an explicit confirmation the slot is released so another installation can claim it; this site switches to WordPress filtering and Search Analytics collection stops. Indexed product data and the index mode are retained, and connecting this site again requires its own full product sync. If the answer to a disconnect is lost, the environment shows "Disconnect not confirmed" and offers an explicit Retry that resends the same request; nothing is retried or reclaimed automatically, and a database copy cannot release the original site's environment.
+Synonym deployment now uses only the language-partition contract. A site still on a legacy assignment is asked to run a full sync before deploying synonyms.
+
+2026-10-09 - version 0.1.18
+Add documented extension contracts. The xfacets_facet_values filter can relabel, reorder or hide refinement-list values on managed search and the WordPress fallback while counts, slugs, swatches and selected values stay protected. The observational xfacets_after_product_search action fires once after each successful storefront listing with a query-free summary. The native xfacets:results-updated and xfacets:search-failed browser events fire on each results container. A xfacets_page_request callback that returns another type now keeps the original request and warns once. The facets script declares the WordPress wp-hooks dependency. The package includes hooks.json, the machine-readable hook manifest; existing hook names, arguments and timing are unchanged.
+Managed connections now require entitlement contract 3 and the current control-plane and gateway response shapes; outdated response contracts are rejected. Full synchronization consistently uses catalog-language partitions. Search Bar field editing opens in a side panel. Align the plugin metadata with WPXFacets branding.
+
+2026-10-08 - version 0.1.17
+Keep mapped swatch rows transparent and expose each color value through data-value for child-theme styling. Borders for light colors belong to the site theme. Refresh the frontend asset version so cached 0.1.16 styles and scripts are replaced.
+
+2026-10-07 - version 0.1.16
+Add a shared library of color and image swatches with exact attribute/meta value mappings and per-facet opt-in. Mapped values replace the decorative checkbox/radio icon with a borderless swatch, a separate selection ring and visible keyboard focus. Labels, counts, filtering and unmapped values retain their existing behavior. Swatch presentation changes require no reindex.
+
+2026-10-02 - version 0.1.14
+The "No cat" report now suggests an order with the same rules as a category report (at least 100 eligible sessions, fresh and consistent data) and can apply it to the default order of the filter form with "Apply to default order". That order is shared by all languages: pages without a fixed category and categories without their own order use it, and saved category orders and pins are kept. The default order is written as one database transaction and only when the form is still what the report was made from; the editor's drag and drop uses the same write and accepts only the exact facets of the form.
+
+2026-10-01 - version 0.1.13
+Popular Facets now starts collecting as soon as the merchant enables it: no consent tool, hook or consent cookie is required, and the merchant manages cookie consent on the site. Consent integrations remain optional vetoes: the WP Consent API's own statistics policy, a site hook and a server filter each stop collection for a visitor and end the session. The settings panel keeps one short help line. An activation given under the earlier notice must be enabled again. Store pages without a fixed category are now counted too, under a separate "No cat" context per language; it is reporting only and has no category order. The report is now chosen with Category and Language selectors and opens on "No cat" in the catalogue's default language; the selected report stays in the page URL. The filter form editor has one facet list: "All categories" orders the shared form, and a selected category is ordered by drag and drop, move, pin and restore for that category only, with categories offered in the admin's current language.
+
+2026-10-01 - version 0.1.11
+Popular Facets is now local on every plan: an off-by-default Settings switch collects consented category filter usage with a first-party session cookie into this site's own database, and the managed Facet Usage path and its DPA gate are retired. The per-category order editor and suggestion preview now count positions over the filters a category actually shows, and the WordPress engine applies category and attribute selections to facet counts, so filters without values in a category are no longer shown. The results shortcode no longer renders inside itself when a WooCommerce product archive's shop page contains it.
+
+2026-09-30 - version 0.1.10
+Require a current DPA version covering Facet Usage before enabling collection, while preserving Search Analytics grace for earlier agreements.
+
+2026-09-18 - version 0.1.9
+Validate facet URL values before querying and counting, and preserve zero-valued selections in managed and WordPress filters.
+
+2026-09-16 - version 0.1.8
+Keep Sync and Settings product totals independent of the selected admin language and avoid loading the whole catalogue just to count it.
+
+2026-09-16 - version 0.1.7
+Validate canonical language echoes in managed search and suggestions, and complete the local bilingual storefront and sync corrections.
+
+2026-09-16 - version 0.1.6
+Preserve the language cursor across multi-batch full sync so each product is indexed once and the bilingual manifest can commit.
+
+2026-09-15 - version 0.1.5
+Add negotiated English/German index partitions and Polylang storefront translations, while preserving WordPress fallback and safe bootstrap before language setup is complete.
+
+2026-09-15 - version 0.1.4
+Defer catalogue-language resolution until a search operation needs it, so an installed but not yet configured language provider cannot break WordPress bootstrap.
+
+2026-07-20 - version 0.1.0
+Initial Phase 1 pilot release under the XFacets brand and `xfacets` slug.

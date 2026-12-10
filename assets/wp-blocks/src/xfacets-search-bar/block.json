@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "xfacets/search-bar",
+	"version": "0.1.0",
+	"title": "XFacets Search Bar",
+	"category": "widgets",
+	"icon": "search",
+	"description": "Displays the global XFacets product Search Bar with autosuggest.",
+	"supports": {
+		"html": false,
+		"className": true
+	},
+	"textdomain": "xfacets",
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

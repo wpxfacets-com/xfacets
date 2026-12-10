@@ -1,0 +1,48 @@
+{
+    "name": "wpxfacets/xfacets",
+    "description": "Advanced product filters and managed Elasticsearch search for WooCommerce.",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": "^8.2"
+    },
+    "scripts": {
+        "test": "@php tests/run.php",
+        "test:php": "@php tests/run.php php",
+        "test:admin": "@php tests/run.php admin",
+        "test:lib": "@php tests/run.php lib",
+        "test:mcp": "@php tests/run.php mcp",
+        "test:analytics": "@php tests/run.php analytics",
+        "test:analyzer": "@php tests/run.php analyzer",
+        "test:cli": "@php tests/run.php cli",
+        "test:contract": "@php tests/run.php contract",
+        "test:diagnostics": "@php tests/run.php diagnostics",
+        "test:gateway": "@php tests/run.php gateway",
+        "test:index": "@php tests/run.php index",
+        "test:search": "@php tests/run.php search",
+        "test:sync": "@php tests/run.php sync",
+        "test:synonyms": "@php tests/run.php synonyms",
+        "test:usage": "@php tests/run.php usage",
+        "test:updater": "@php tests/run.php updater",
+        "test:canary": "@php tests/run.php canary",
+        "analyse": "phpstan analyse --memory-limit=2G",
+        "lint": "phpcs",
+        "lint:summary": "phpcs --report=summary",
+        "lint:wporg": "phpcs --sniffs=WordPress.Security.EscapeOutput,WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput,WordPress.DB.PreparedSQL,WordPress.DB.PreparedSQLPlaceholders,WordPress.DB.DirectDatabaseQuery,WordPress.WP.I18n,WordPress.WP.AlternativeFunctions,WordPress.NamingConventions.PrefixAllGlobals,WordPress.DateTime.RestrictedFunctions --report=source",
+        "lint:fix": "phpcbf",
+        "hooks:generate": "@php tests/tools/hook-manifest.php generate",
+        "hooks:check": "@php tests/tools/hook-manifest.php check"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.2",
+        "szepeviktor/phpstan-wordpress": "^2.0",
+        "php-stubs/woocommerce-stubs": "^11.1",
+        "php-stubs/wp-cli-stubs": "^2.12",
+        "wp-coding-standards/wpcs": "^3.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

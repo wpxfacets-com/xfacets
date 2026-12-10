@@ -1,0 +1,42 @@
+.xkit-pagehead {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  h1 {
+    color: var(--xkit-contrast);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.3;
+  }
+
+  &__text { margin-right: auto; }
+
+  &__meta {
+    margin-top: 4px;
+    padding-left: 1px;
+    color: var(--xkit-contrast-3);
+    font-size: 12.5px;
+
+    code {
+      padding: 0;
+      color: var(--xkit-contrast-2);
+      background: transparent;
+      font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+    }
+
+    strong { color: var(--xkit-contrast-2); }
+  }
+}
+
+@media (max-width: 782px) {
+  .xkit-pagehead {
+    align-items: center;
+
+    &__text { flex-basis: 100%; }
+  }
+}

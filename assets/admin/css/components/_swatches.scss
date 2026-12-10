@@ -1,0 +1,293 @@
+// Filter forms → Swatches (XFT-188): the shared library table and the swatch editor.
+
+.xkit-swatch {
+  box-sizing: border-box;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, .55);
+  border-radius: 50%;
+  background: var(--xkit-base-2);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &--large {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+.xkit-swatches {
+  &__scope {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: 0 0 16px;
+    color: var(--xkit-contrast-2);
+    font-size: 13px;
+
+    strong { color: var(--xkit-contrast); }
+  }
+
+  &__table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--xkit-border-light);
+    border-radius: 12px;
+    background: var(--xkit-base-3);
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--xkit-border-light);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--xkit-contrast-3);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+  }
+
+  &__name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    small {
+      display: block;
+      color: var(--xkit-contrast-3);
+      font-size: 12px;
+    }
+  }
+
+  &__warn { color: #a5341b !important; }
+
+  &__maps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    li.is-missing code { color: #a5341b; }
+  }
+
+  &__source { color: var(--xkit-contrast-3); }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  &__footnote {
+    margin: 10px 0 0;
+    color: var(--xkit-contrast-3);
+    font-size: 12px;
+  }
+}
+
+.xkit-swatch-editor {
+  container-type: inline-size;
+  container-name: swatch-editor;
+
+  &__details {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+
+    .xkit-field { flex: 1; min-width: 0; }
+  }
+
+  &__types {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__color {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    input[type="color"] {
+      width: 44px;
+      height: 36px;
+      padding: 2px;
+    }
+
+    input[type="text"] { width: 120px; font-family: monospace; }
+  }
+
+  &__image {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__pending {
+    color: #a5341b;
+    font-size: 12px;
+
+    code { word-break: break-all; }
+  }
+
+  &__mapping-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 18px 0 8px;
+
+    h3 { margin: 0; }
+    p { margin: 2px 0 0; color: var(--xkit-contrast-3); font-size: 12px; }
+  }
+
+  &__mapping {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 32px;
+    align-items: start;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 12px;
+    border: 1px solid var(--xkit-border-light);
+    border-radius: 10px;
+
+    .xkit-field { min-width: 0; margin-bottom: 0; }
+
+    > .xkit-icon-btn {
+      grid-column: 3;
+      grid-row: 1;
+      align-self: end;
+      margin-bottom: 4px;
+    }
+  }
+
+  &__value {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__chosen { font-size: 13px; overflow-wrap: anywhere; }
+
+  .xkit-icon-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--xkit-border-medium);
+    border-radius: 8px;
+    background: var(--xkit-base-3);
+    color: var(--xkit-contrast-2);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--xkit-contrast);
+      outline-offset: 1px;
+    }
+  }
+
+  &__search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    input { flex: 1 1 150px; min-width: 0; }
+    .xkit-btn { max-width: 100%; white-space: normal; }
+  }
+
+  &__results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-height: 180px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+
+    li { max-width: 100%; }
+
+    button {
+      max-width: 100%;
+      min-height: 28px;
+      padding: 2px 8px;
+      border: 1px solid var(--xkit-border-medium);
+      border-radius: 6px;
+      background: var(--xkit-base-3);
+      color: var(--xkit-contrast);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+
+      &[aria-pressed="true"] {
+        border-color: var(--xkit-contrast);
+        font-weight: 600;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--xkit-contrast);
+        outline-offset: 1px;
+      }
+    }
+  }
+
+  &__footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+
+    .xkit-panel__scope {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      color: var(--xkit-contrast-3);
+      font-size: 12px;
+    }
+
+    .xkit-delete-link {
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: start;
+      text-align: left;
+    }
+
+    .xkit-btn { grid-column: 2; grid-row: 2; white-space: normal; }
+    .xkit-btn--primary { grid-column: 3; }
+  }
+}
+
+// Respond to the editor's width, including the fixed-width panel on desktop.
+@container swatch-editor (max-width: 360px) {
+  .xkit-swatch-editor__mapping > label { grid-column: 1 / 3; }
+}

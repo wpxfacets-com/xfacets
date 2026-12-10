@@ -1,0 +1,108 @@
+.xkit-appbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 58px;
+  padding: 0 28px;
+  background: var(--xkit-base-3);
+  border-bottom: 1px solid var(--xkit-border-light);
+
+  nav {
+    display: flex;
+    gap: 4px;
+    margin-left: 12px;
+
+    a {
+      padding: 7px 13px;
+      color: var(--xkit-contrast-2);
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .12s, background .12s;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--xkit-contrast);
+        background: var(--xkit-base-2);
+        box-shadow: none;
+        outline: none;
+      }
+
+      &.is-active {
+        color: var(--xkit-contrast);
+        background: var(--xkit-base);
+      }
+    }
+  }
+}
+
+.xkit-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--xkit-contrast);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  text-decoration: none;
+
+  &:hover,
+  &:focus { color: var(--xkit-contrast); box-shadow: none; outline: none; }
+}
+
+.xkit-logo__mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--xkit-accent), var(--xkit-accent-purple));
+}
+
+.xkit-appbar__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.xkit-plan {
+  padding: 3px 10px;
+  color: #1a7fbd;
+  border-radius: 20px;
+  background: rgba(86, 194, 255, .14);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.xkit-version {
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.xkit-version { color: var(--xkit-contrast-3); font-size: 11px; }
+
+.xkit-app {
+  width: min(100%, 1208px);
+  min-height: calc(100vh - 90px);
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+.xkit-app--narrow { width: min(100%, 920px); }
+
+@media (max-width: 782px) {
+  .xkit-appbar {
+    overflow-x: auto;
+    gap: 12px;
+    padding: 0 16px;
+    nav { margin-left: 0; }
+  }
+
+  .xkit-version { display: none; }
+  .xkit-app { padding: 26px 16px 60px; }
+}
+
+@media (max-width: 600px) {
+  .xkit-appbar__right,
+  .xkit-logo { display: none; }
+  .xkit-appbar nav { margin: 0 auto; }
+}
