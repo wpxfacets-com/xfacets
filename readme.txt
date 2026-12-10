@@ -1,6 +1,6 @@
-=== XFacets - Advanced Product Filters for WooCommerce ===
+=== XFacets ===
 Contributors: wpxfacets
-Tags: woocommerce, product filters, facets, search, ecommerce
+Tags: woocommerce, product filters, faceted search, elasticsearch, ajax filter
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.2
@@ -8,7 +8,7 @@ Stable tag: 0.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Fast, flexible product filters and facets for WooCommerce. Works out of the box with WordPress, with optional managed Elasticsearch acceleration.
+Fast WooCommerce product filters, faceted search, and swatches. Works locally on WordPress, with optional managed Elasticsearch acceleration.
 
 == Description ==
 

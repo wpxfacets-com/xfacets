@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: XFacets - Advanced Product Filters for WooCommerce
+ * Plugin Name: XFacets
  * Plugin URI: https://www.wpxfacets.com
- * Description: Product filters, facets, and search for WooCommerce. Works out of the box on WordPress with optional managed Elasticsearch acceleration.
+ * Description: Fast WooCommerce product filters, faceted search, and swatches. Works locally on WordPress, with optional managed Elasticsearch acceleration.
  * Author: wpxfacets.com
  * Author URI: https://www.wpxfacets.com
  * Version: 0.2.0
