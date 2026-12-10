@@ -4,7 +4,6 @@
  * Plugin URI: https://www.wpxfacets.com
  * Description: Fast WooCommerce product filters, faceted search, and swatches. Works locally on WordPress, with optional managed Elasticsearch acceleration.
  * Author: wpxfacets.com
- * Author URI: https://www.wpxfacets.com
  * Version: 0.2.0
  * Requires at least: 6.9
  * Requires PHP: 8.2
