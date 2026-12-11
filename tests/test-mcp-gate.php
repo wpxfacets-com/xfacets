@@ -107,7 +107,7 @@ $tests['the_server_hooks_are_cheap_and_registered_once'] = static function (): v
 	xfacets_same( array( 'wp_abilities_api_categories_init', 'wp_abilities_api_init', 'mcp_adapter_init', 'admin_notices' ), array_keys( $GLOBALS['xf_hooks'] ), 'The server hooks changed.' );
 };
 
-$tests['setting_multisite_and_plan_come_first'] = static function (): void {
+$tests['setting_and_multisite_come_first_and_free_sites_are_not_blocked'] = static function (): void {
 	xfacets_same( 'disabled', XFacets_MCP_Gate::evaluate(), 'The default is not disabled.' );
 	xfacets_same( '', xf_notice(), 'A notice was shown while agent access is off.' );
 	xf_enable( false );
@@ -119,7 +119,7 @@ $tests['setting_multisite_and_plan_come_first'] = static function (): void {
 	xfacets_same( 'multisite', XFacets_MCP_Gate::evaluate(), 'Multisite is not refused.' );
 	$GLOBALS['xf_multisite'] = false;
 	XFacets_Index_Slot_Assignment::$assigned = false;
-	xfacets_same( 'free', XFacets_MCP_Gate::evaluate(), 'A site without a managed assignment is not refused.' );
+	xfacets_same( 'abilities_missing', XFacets_MCP_Gate::evaluate(), 'A Free site without a managed assignment must not be blocked behind a plan gate.' );
 	XFacets_Index_Slot_Assignment::$assigned = true;
 	xfacets_same( 'abilities_missing', XFacets_MCP_Gate::evaluate(), 'A WordPress without the Abilities API is not refused.' );
 	xfacets_same( array(), xf_bootstrap()->calls, 'A server was created while the gate is closed.' );
@@ -198,7 +198,7 @@ $tests['the_canonical_adapter_opens_the_gate_and_gets_one_pinned_server'] = stat
 };
 
 $tests['every_code_has_a_fixed_sentence'] = static function (): void {
-	foreach ( array( 'ok', 'disabled', 'multisite', 'free', 'abilities_missing', 'adapter_missing', 'adapter_bundled_only', 'adapter_version_unsupported' ) as $code ) {
+	foreach ( array( 'ok', 'disabled', 'multisite', 'abilities_missing', 'adapter_missing', 'adapter_bundled_only', 'adapter_version_unsupported' ) as $code ) {
 		xfacets_true( '' !== XFacets_MCP_Gate::message( $code ), $code . ' has no sentence.' );
 	}
 };

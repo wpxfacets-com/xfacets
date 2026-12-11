@@ -67,7 +67,7 @@ return array(
 	'Agent access (MCP)'                            => __( 'Agent access (MCP)', 'xfacets' ),
 	'Let a desktop or command-line AI client read this site’s xFacets configuration and index state through a read-only MCP server.' => __( 'Let a desktop or command-line AI client read this site’s xFacets configuration and index state through a read-only MCP server.', 'xfacets' ),
 	'Enable agent access'                           => __( 'Enable agent access', 'xfacets' ),
-	'Needs the MCP Adapter plugin and a managed xFacets environment. Connect the client as a dedicated WordPress user with the xFacets agent (read-only) role.' => __( 'Needs the MCP Adapter plugin and a managed xFacets environment. Connect the client as a dedicated WordPress user with the xFacets agent (read-only) role.', 'xfacets' ),
+	'Needs the MCP Adapter plugin. Connect the client as a dedicated WordPress user with the xFacets agent (read-only) role.' => __( 'Needs the MCP Adapter plugin. Connect the client as a dedicated WordPress user with the xFacets agent (read-only) role.', 'xfacets' ),
 	'Deactivating the license stops Search Analytics collection and revokes this installation\'s managed-service access, but it does not delete stored analytics. Delete analytics first if immediate removal is required. Continue?' => __( 'Deactivating the license stops Search Analytics collection and revokes this installation\'s managed-service access, but it does not delete stored analytics. Delete analytics first if immediate removal is required. Continue?', 'xfacets' ),
 	'products'                                      => __( 'products', 'xfacets' ),
 	'Local WordPress engine'                        => __( 'Local WordPress engine', 'xfacets' ),

@@ -35,7 +35,7 @@ function add_action() {}
 function add_filter() {}
 function xfacets_is_on_localhost(): bool { return false; }
 function apply_filters( $hook, $value ) {
-	if ( 'xfs_api_base' === $hook && is_string( $GLOBALS['xfacets_phase_c_api_base'] ) ) {
+	if ( 'xfacets_api_base' === $hook && is_string( $GLOBALS['xfacets_phase_c_api_base'] ) ) {
 		return $GLOBALS['xfacets_phase_c_api_base'];
 	}
 

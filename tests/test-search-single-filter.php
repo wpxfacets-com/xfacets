@@ -46,6 +46,10 @@ function esc_html( $text ) {
 	return htmlspecialchars( (string) $text, ENT_QUOTES );
 }
 
+function esc_html__( $text, $domain = null ) {
+	return esc_html( $text );
+}
+
 function esc_attr( $text ) {
 	return htmlspecialchars( (string) $text, ENT_QUOTES );
 }

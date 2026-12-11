@@ -103,6 +103,14 @@ function sanitize_title( $title ) {
 	return strtolower( trim( preg_replace( '/[^A-Za-z0-9]+/', '-', (string) $title ), '-' ) );
 }
 
+function sanitize_text_field( $value ) {
+	return trim( strip_tags( (string) $value ) );
+}
+
+function sanitize_key( $key ) {
+	return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) );
+}
+
 function wp_unique_post_slug( $slug, $id, $status, $type, $parent ) {
 	return $slug;
 }

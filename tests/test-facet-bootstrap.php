@@ -13,6 +13,26 @@ function apply_filters( $hook, $value ) {
 
 function add_action() {}
 
+$GLOBALS['xf_inline_scripts']    = array();
+$GLOBALS['xf_registered_utils']  = true;
+
+function wp_register_script( $handle, $src, $deps = array(), $ver = false, $in_footer = false ) {
+	return true;
+}
+
+function wp_script_is( $handle, $status = 'enqueued' ) {
+	return 'xfacets-utils' === $handle ? (bool) $GLOBALS['xf_registered_utils'] : true;
+}
+
+function wp_enqueue_script( $handle ) {
+	return true;
+}
+
+function wp_add_inline_script( $handle, $data, $position = 'after' ) {
+	$GLOBALS['xf_inline_scripts'][ $handle ] = $data;
+	return true;
+}
+
 function wp_unslash( $value ) {
 	return stripslashes( $value );
 }
@@ -78,17 +98,17 @@ foreach (
 		array( array( 'price-desc' ), 'relevance' ),
 	) as $case
 ) {
-	$_REQUEST = array( 'f_sort' => $case[0] );
-	ob_start();
+	$_REQUEST                     = array( 'f_sort' => $case[0] );
+	$GLOBALS['xf_inline_scripts'] = array();
 	XFacets_Search_Page_Controller::instance()->print_search_data_json();
-	$html = ob_get_clean();
-	if ( ! preg_match( '/xfacets_search_data = (\{[^\n]*\});/', $html, $matches ) ) {
+	$script = $GLOBALS['xf_inline_scripts']['xfacets-search-bootstrap'] ?? '';
+	if ( ! preg_match( '/xfacets_search_data = (\{[^\n]*\});/', $script, $matches ) ) {
 		throw new RuntimeException( 'Bootstrap object was not emitted.' );
 	}
 	$data = json_decode( $matches[1], true, 512, JSON_THROW_ON_ERROR );
 	assert_bootstrap_equal( $case[1], $data['sort'], 'Unexpected normalized bootstrap sort' );
-	assert_bootstrap_equal( 1, substr_count( $html, '</script>' ), 'A dynamic value closed the script' );
-	if ( ! str_contains( $html, '\\u003C' ) ) {
+	assert_bootstrap_equal( 0, substr_count( $script, '</script>' ), 'A dynamic value contained a closing script tag' );
+	if ( ! str_contains( $script, '\\u003C' ) ) {
 		throw new RuntimeException( 'Script-delimiter data was not hex-encoded.' );
 	}
 }
@@ -100,18 +120,30 @@ assert_bootstrap_equal( 'price-asc', $method->invoke( $page_facets, true ), 'A v
 $_REQUEST = array( 'f_sort' => 'a\'b' );
 assert_bootstrap_equal( 'relevance-desc', $method->invoke( $page_facets, true ), 'Invalid sort reached the query' );
 
-$result = (object) array( 'count' => 4 );
+$result = (object) array( 'count' => 4, 'submitted_search' => null );
 $facets = new class() {
 	public function get_facets() {
 		return array();
 	}
 };
-ob_start();
+$GLOBALS['xf_inline_scripts'] = array();
 XFacets_Search_Page_Controller::instance()->xfacets_after_display_results( $result, $facets );
-$html = ob_get_clean();
-assert_bootstrap_equal( 1, substr_count( $html, '</script>' ), 'A facet label closed the results script' );
-if ( ! str_contains( $html, '\\u003C' ) ) {
+$script = $GLOBALS['xf_inline_scripts']['xfacets-utils'] ?? '';
+assert_bootstrap_equal( 0, substr_count( $script, '</script>' ), 'A facet label contained a closing script tag' );
+if ( ! str_contains( $script, '\\u003C' ) ) {
 	throw new RuntimeException( 'Facet label was not hex-encoded.' );
+}
+
+// Block-theme order: results block renders BEFORE wp_enqueue_scripts registers xfacets-utils.
+$GLOBALS['xf_inline_scripts']   = array();
+$GLOBALS['xf_registered_utils'] = false;
+XFacets_Search_Page_Controller::instance()->xfacets_after_display_results( $result, $facets );
+assert_bootstrap_equal( '', $GLOBALS['xf_inline_scripts']['xfacets-utils'] ?? '', 'Unregistered handle should buffer hydration script instead of dropping it' );
+$GLOBALS['xf_registered_utils'] = true;
+XFacets_Search_Page_Controller::instance()->print_search_data_json();
+$flushed = $GLOBALS['xf_inline_scripts']['xfacets-utils'] ?? '';
+if ( ! str_contains( $flushed, 'xfacets_search_data.count = 4;' ) || ! str_contains( $flushed, 'xfacets_initial_load_data_from_server' ) ) {
+	throw new RuntimeException( 'Buffered block-theme hydration script was not flushed on wp_enqueue_scripts.' );
 }
 
 echo "PASS facet bootstrap sorts and script boundaries\n";

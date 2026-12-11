@@ -123,7 +123,7 @@
 			<div class="xkit-switch-row">
 				<div>
 					<div class="xkit-switch-row__label">{{ t( 'Enable agent access' ) }}</div>
-					<div class="xkit-switch-row__description">{{ t( 'Needs the MCP Adapter plugin and a managed xFacets environment. Connect the client as a dedicated WordPress user with the xFacets agent (read-only) role.' ) }}</div>
+					<div class="xkit-switch-row__description">{{ t( 'Needs the MCP Adapter plugin. Connect the client as a dedicated WordPress user with the xFacets agent (read-only) role.' ) }}</div>
 				</div>
 				<label class="xkit-switch">
 					<!-- Always posted, so saving General with the box unticked turns access off. -->

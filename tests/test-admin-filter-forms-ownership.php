@@ -64,6 +64,14 @@ namespace {
 		return (string) $value;
 	}
 
+	function sanitize_key( $key ) {
+		return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) );
+	}
+
+	function absint( $value ) {
+		return abs( (int) $value );
+	}
+
 	function sanitize_title( $value ) {
 		return strtolower( (string) $value );
 	}
@@ -81,6 +89,10 @@ namespace {
 	}
 
 	function wp_send_json_success( $data ) {
+		throw new XF_Exit( $data );
+	}
+
+	function wp_send_json_error( $data = null, $status_code = null ) {
 		throw new XF_Exit( $data );
 	}
 

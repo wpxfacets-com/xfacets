@@ -32,7 +32,7 @@ function wp_remote_retrieve_response_code( $response ): int { return (int) ( $re
 function wp_remote_retrieve_body( $response ): string { return (string) ( $response['body'] ?? '' ); }
 function untrailingslashit( $value ) { return rtrim( (string) $value, '/\\' ); }
 function apply_filters( $hook, $value ) {
-	if ( 'xfs_api_base' !== $hook ) {
+	if ( 'xfacets_api_base' !== $hook ) {
 		return $value;
 	}
 	++$GLOBALS['xf_co_base_reads'];

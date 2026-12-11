@@ -13,6 +13,8 @@
 
 declare(strict_types=1);
 
+define( 'XFACETS_ALLOW_CLI_IMPORT_FILES', true );
+
 require_once __DIR__ . '/fixtures/swatches-wp.php';
 
 // --- What the filter form import handler needs around it ---------------------------------------
@@ -41,6 +43,14 @@ function wp_verify_nonce( $nonce, $action ) {
 
 function sanitize_title( $title ) {
 	return strtolower( trim( preg_replace( '/[^A-Za-z0-9]+/', '-', (string) $title ), '-' ) );
+}
+
+function sanitize_key( $key ) {
+	return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) );
+}
+
+function absint( $value ) {
+	return abs( (int) $value );
 }
 
 function wp_unique_post_slug( $slug, ...$args ) {

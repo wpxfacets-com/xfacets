@@ -234,7 +234,7 @@ function xfacets_filter_form_shortcode( $atts ) {
 	}
 
 	if ( is_wp_error( $form_id ) ) {
-		return __( 'shortcode filter form not found', 'xfacets' );
+		return esc_html__( 'shortcode filter form not found', 'xfacets' );
 	}
 	$filter_form = xfacets_get_filter_form( $form_id );
 

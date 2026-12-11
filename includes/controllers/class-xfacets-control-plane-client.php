@@ -37,37 +37,36 @@ class XFacets_Control_Plane_Client {
 	 *
 	 * @var string
 	 */
-	private const SUBSCRIPTION_CACHE_KEY = '_xfacet_helper_subscription';
+	private const SUBSCRIPTION_CACHE_KEY = 'xfacets_subscription_cache';
 
 	/**
-	 * Get the wpxfacets.com API base URL, filterable via `xfs_api_base`.
+	 * Get the wpxfacets.com API base URL, filterable via `xfacets_api_base`.
 	 *
 	 * @return string
 	 */
 	public static function get_api_base() {
 		// Precedence: `XFACETS_API_BASE` wp-config constant (per-environment override, e.g. pointing
-		// a local test site at a local wpxfacets.com) -> `xfs_api_base` filter -> production default.
+		// a local test site at a local wpxfacets.com) -> `xfacets_api_base` filter -> production default.
 		$base = defined( 'XFACETS_API_BASE' ) ? XFACETS_API_BASE : self::$api_base;
 
 		/**
-		 * Filters the control-plane API origin used for updates, licensing and managed slot calls.
+		 * Filters the control-plane API origin used for licensing and managed slot calls.
 		 *
 		 * Read whenever the plugin calls the wpxfacets.com control plane. The `XFACETS_API_BASE`
-		 * constant, when defined, replaces the production default before the filter runs. The value is not
-		 * validated, and the requests it addresses carry site credentials. The name keeps the
-		 * control-plane `xfs_` prefix.
+		 * constant, when defined, replaces the production default before the filter runs. The value is
+		 * validated by `is_valid_api_base()` before any request is sent.
 		 *
-		 * @since Unknown
+		 * @since 0.2.0
 		 * @xfacets-stability internal
 		 * @xfacets-backend none
 		 * @xfacets-surface any
-		 * @xfacets-source-since 1.0.0 b3661452
+		 * @xfacets-source-since 0.2.0 897d997e
 		 * @internal Operator/deployment override; never an integration point.
 		 *
 		 * @param string $base API base URL.
 		 * @return string API base URL.
 		 */
-		return apply_filters( 'xfs_api_base', $base ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Retained internal control-plane prefix documented in hooks.json.
+		return apply_filters( 'xfacets_api_base', $base );
 	}
 
 	/**

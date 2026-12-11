@@ -7,12 +7,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-use XFacets\Indexables\XFacets_Index_Slot_Assignment;
-
 /**
- * Cheap, network-free checks in a fixed order: the merchant's opt-in, single site, a managed
- * environment assignment, the WordPress Abilities API, and the canonical MCP Adapter plugin in the
- * tested version range. Only `ok` registers the ability category, the abilities and the server.
+ * Cheap, network-free checks in a fixed order: the merchant's opt-in, single site,
+ * the WordPress Abilities API, and the canonical MCP Adapter plugin in the tested version range.
+ * Only `ok` registers the ability category, the abilities and the server.
+ *
+ * Local tools work on every single-site WordPress installation without a managed environment;
+ * Elasticsearch-specific tools report `unavailable` cleanly when no managed index is assigned.
  *
  * A copy of the adapter bundled inside another plugin (WooCommerce ships 0.1.0) is not accepted:
  * its version and lifecycle belong to that plugin. Provenance follows the adapter's own
@@ -31,7 +32,7 @@ final class XFacets_MCP_Gate {
 	const ADAPTER_CLASS = 'WP\\MCP\\Core\\McpAdapter';
 
 	/**
-	 * @return string ok, disabled, multisite, free, abilities_missing, adapter_missing,
+	 * @return string ok, disabled, multisite, abilities_missing, adapter_missing,
 	 *                adapter_bundled_only or adapter_version_unsupported.
 	 */
 	public static function evaluate(): string {
@@ -40,11 +41,6 @@ final class XFacets_MCP_Gate {
 		}
 		if ( is_multisite() ) {
 			return 'multisite';
-		}
-		// Any slot 1/2/3. No licence call: an expired subscription that still has a stored
-		// assignment shows up as `unavailable` from the gateway, not here.
-		if ( null === XFacets_Index_Slot_Assignment::current() ) {
-			return 'free';
 		}
 		if ( ! function_exists( 'wp_register_ability' ) || ! class_exists( 'WP_Ability' ) ) {
 			return 'abilities_missing';
@@ -95,8 +91,6 @@ final class XFacets_MCP_Gate {
 				return __( 'Agent access is off.', 'xfacets' );
 			case 'multisite':
 				return __( 'Agent access is not available on a multisite network.', 'xfacets' );
-			case 'free':
-				return __( 'Agent access needs a managed xFacets environment assigned to this site.', 'xfacets' );
 			case 'abilities_missing':
 				return __( 'Agent access needs the WordPress Abilities API (WordPress 6.9 or later).', 'xfacets' );
 			case 'adapter_missing':

@@ -446,6 +446,27 @@ namespace {
 		xfacets_event_same( 0, substr_count( $builder, 'cache_server->query(' ), 'The query builder still contains a direct Elasticsearch search.' );
 	};
 
+	$tests['search_analytics_policy_honors_wp_consent_api_and_visitor_consent_filter'] = static function (): void {
+		xfacets_event_true( XFacets_Search_Analytics_Policy::integration_allows( false, null ), 'Without WP Consent API installed, integration_allows must not refuse.' );
+		xfacets_event_true( XFacets_Search_Analytics_Policy::integration_allows( true, true ), 'Granted WP Consent API statistics consent must be allowed.' );
+		xfacets_event_true( ! XFacets_Search_Analytics_Policy::integration_allows( true, false ), 'Denied WP Consent API statistics consent must be refused.' );
+		xfacets_event_true( ! XFacets_Search_Analytics_Policy::integration_allows( true, null ), 'Null WP Consent API statistics answer must be refused.' );
+
+		xfacets_event_enable();
+		$policy    = new XFacets_Search_Analytics_Policy();
+		$candidate = new XFacets_Search_Analytics_Candidate( 'boots', 'en_US', '550e8400-e29b-41d4-a716-446655440099', 1, 0 );
+
+		$GLOBALS['xfacets_test_filters']['xfacets_search_analytics_visitor_consent'] = array(
+			static fn() => false,
+		);
+		$refused = $policy->check( $candidate );
+		xfacets_event_true( is_wp_error( $refused ), 'Visitor consent veto did not block recording.' );
+		xfacets_event_same( 'xfacets_search_analytics_no_consent', $refused->get_error_code(), 'Visitor consent veto returned the wrong error code.' );
+
+		$GLOBALS['xfacets_test_filters'] = array();
+		xfacets_event_same( true, $policy->check( $candidate ), 'Policy did not allow recording after removing visitor consent veto.' );
+	};
+
 	$failures = 0;
 	foreach ( $tests as $name => $test ) {
 		try {

@@ -32,6 +32,15 @@ class XFacets_Search_Page_Controller {
 	protected static $_instance = null;
 
 	/**
+	 * Hydration scripts emitted before `wp_enqueue_scripts` (for example in WordPress block
+	 * themes where block templates render before `wp_head()`). Flushed once `xfacets-utils`
+	 * is registered.
+	 *
+	 * @var string[]
+	 */
+	protected array $pending_hydration_scripts = array();
+
+	/**
 	 * Main XFacets_Search_Page_Controller Instance.
 	 *
 	 * Ensures only one instance of XFacets_Search_Page_Controller is loaded or can be loaded.
@@ -61,7 +70,7 @@ class XFacets_Search_Page_Controller {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ), 10 );
 
 		add_action( 'wp', array( $this, 'loaded' ), 10, 1 );
-		add_action( 'wp_head', array( $this, 'print_search_data_json' ), 999 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'print_search_data_json' ), 20 );
 
 		add_action( 'xfacets_after_display_results', array( $this, 'xfacets_after_display_results' ), 10, 2 );
 	}
@@ -195,20 +204,31 @@ class XFacets_Search_Page_Controller {
 		if ( false === $bootstrap_json ) {
 			$bootstrap_json = '{}';
 		}
-		?>
-		<script type="text/javascript" id="xfacets_data">
-			// Consume the browser-visible commit marker before Vue hydration/history listeners can
-			// propagate it into filtering, sorting, pagination, refresh, or back/forward requests.
-			try {
-				const xfacetsUrl = new URL(window.location.href);
-				if (xfacetsUrl.searchParams.has(<?php echo wp_json_encode( $analytics_marker ); ?>)) {
-					xfacetsUrl.searchParams.delete(<?php echo wp_json_encode( $analytics_marker ); ?>);
-					window.history.replaceState(window.history.state, '', xfacetsUrl.toString());
-				}
-			} catch (xfacetsMarkerError) {}
-			xfacets_search_data = <?php echo $bootstrap_json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() with JSON_HEX_* flags. ?>;
-		</script>
-		<?php
+		$marker_json = wp_json_encode( $analytics_marker, $script_flags );
+		if ( false === $marker_json ) {
+			$marker_json = '""';
+		}
+
+		// Consume the browser-visible commit marker before Vue hydration/history listeners can
+		// propagate it into filtering, sorting, pagination, refresh, or back/forward requests.
+		$inline_script = sprintf(
+			"try {\n\tconst xfacetsUrl = new URL(window.location.href);\n\tif (xfacetsUrl.searchParams.has(%1\$s)) {\n\t\txfacetsUrl.searchParams.delete(%1\$s);\n\t\twindow.history.replaceState(window.history.state, '', xfacetsUrl.toString());\n\t}\n} catch (xfacetsMarkerError) {}\nvar xfacets_search_data = %2\$s;",
+			$marker_json,
+			$bootstrap_json
+		);
+
+		$version = defined( 'XFacets_VERSION' ) ? XFacets_VERSION : false;
+		wp_register_script( 'xfacets-search-bootstrap', false, array(), $version, false );
+		wp_enqueue_script( 'xfacets-search-bootstrap' );
+		wp_add_inline_script( 'xfacets-search-bootstrap', $inline_script );
+
+		if ( ! empty( $this->pending_hydration_scripts ) ) {
+			wp_enqueue_script( 'xfacets-utils' );
+			foreach ( $this->pending_hydration_scripts as $pending_script ) {
+				wp_add_inline_script( 'xfacets-utils', $pending_script, 'after' );
+			}
+			$this->pending_hydration_scripts = array();
+		}
 	}
 
 
@@ -237,25 +257,31 @@ class XFacets_Search_Page_Controller {
 			: null;
 		$facet_usage_json = null === $facet_usage ? false : wp_json_encode( $facet_usage, $script_flags );
 		$submitted_json   = null === $result->submitted_search ? false : wp_json_encode( $result->submitted_search, $script_flags );
-		?>
-		<script type="text/javascript" id="xfacets_search_data">
-			xfacets_search_data.count = <?php echo $result instanceof \XFacets\Models\XFacets_Submitted_Listing ? 'null' : absint( $result->count ); ?>;
-			xfacets_search_data.initial_facets = <?php echo $facets_json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() with JSON_HEX_* flags. ?>;
-		<?php if ( false !== $submitted_json ) : ?>
-			xfacets_search_data.search = <?php echo $submitted_json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() with JSON_HEX_* flags. ?>;
-			xfacets_search_data.offset = <?php echo absint( $result->submitted_search_offset ); ?>;
-			<?php if ( $result instanceof \XFacets\Models\XFacets_Submitted_Listing ) : ?>
-			xfacets_search_data.facet_scope = 'lexical';
-	<?php endif; ?>
-		<?php endif; ?>
-		<?php if ( false !== $facet_usage_json ) : ?>
-			xfacets_search_data.facet_usage = <?php echo $facet_usage_json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() with JSON_HEX_* flags. ?>;
-		<?php endif; ?>
-			jQuery(document).ready(function() {
-				jQuery(window).trigger('xfacets_initial_load_data_from_server')
-			})
-		</script>
-		<?php
+
+		$lines   = array();
+		$lines[] = 'window.xfacets_search_data = window.xfacets_search_data || {};';
+		$lines[] = 'xfacets_search_data.count = ' . ( $result instanceof \XFacets\Models\XFacets_Submitted_Listing ? 'null' : absint( $result->count ) ) . ';';
+		$lines[] = 'xfacets_search_data.initial_facets = ' . $facets_json . ';';
+		if ( false !== $submitted_json ) {
+			$lines[] = 'xfacets_search_data.search = ' . $submitted_json . ';';
+			$lines[] = 'xfacets_search_data.offset = ' . absint( $result->submitted_search_offset ) . ';';
+			if ( $result instanceof \XFacets\Models\XFacets_Submitted_Listing ) {
+				$lines[] = "xfacets_search_data.facet_scope = 'lexical';";
+			}
+		}
+		if ( false !== $facet_usage_json ) {
+			$lines[] = 'xfacets_search_data.facet_usage = ' . $facet_usage_json . ';';
+		}
+		$lines[] = "jQuery(document).ready(function() {\n\tjQuery(window).trigger('xfacets_initial_load_data_from_server');\n});";
+		$script  = implode( "\n", $lines );
+
+		if ( function_exists( 'wp_script_is' ) && ! wp_script_is( 'xfacets-utils', 'registered' ) ) {
+			$this->pending_hydration_scripts[] = $script;
+			return;
+		}
+
+		wp_enqueue_script( 'xfacets-utils' );
+		wp_add_inline_script( 'xfacets-utils', $script, 'after' );
 	}
 }
 return XFacets_Search_Page_Controller::instance();

@@ -244,7 +244,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------------
-noUiSlider (assets/vendor/noUiSlider/licence.md)
+noUiSlider 15.8.1 (assets/vendor/noUiSlider/licence.md)
 ------------------------------------------------------------------------------
 MIT License
 
@@ -273,9 +273,3 @@ Inter Font (assets/admin/fonts/inter-*.woff2)
 ------------------------------------------------------------------------------
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 Licensed under the SIL Open Font License, Version 1.1. Full text in assets/admin/fonts/OFL.txt.
-
-------------------------------------------------------------------------------
-jQuery UI CSS v1.13.2 (assets/admin/css/jquery-ui.css)
-------------------------------------------------------------------------------
-Copyright OpenJS Foundation and other contributors; Licensed MIT.
-Full MIT license text is included in the header of assets/admin/css/jquery-ui.css.

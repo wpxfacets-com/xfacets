@@ -87,6 +87,8 @@ final class XFacets {
 		$this->version = get_file_data( XFacets_PLUGIN_FILE, array( 'Version' => 'Version' ) )['Version'] ?: $this->version;
 		$this->define_constants();
 		register_deactivation_hook( XFacets_PLUGIN_FILE, array( __CLASS__, 'deactivate_ai_search' ) );
+		// Declare WP Consent API support (both Popular Facets and optional Search Analytics honor `statistics` consent).
+		add_filter( 'wp_consent_api_registered_' . XFacets_PLUGIN_BASENAME, '__return_true' );
 
 		add_action(
 			'plugins_loaded',

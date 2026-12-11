@@ -25,7 +25,6 @@ export const ENTRIES = {
   'elastic-server-admin': '/src/apps/admin/elastic-server-admin.js',
   'sync-admin': '/src/apps/admin/sync-admin.js',
   'sync-status-admin': '/src/apps/admin/sync-status-admin.js',
-  'edit-product-admin': '/src/apps/admin/edit-product.js',
 }
 
 export default defineConfig( ({ command, mode }) => {

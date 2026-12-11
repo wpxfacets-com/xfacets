@@ -30,7 +30,7 @@ class XFacets_Admin_Menus {
 	 * reachable before a connection exists and while the managed service is unavailable.
 	 */
 	public static function admin_menu() {
-		add_menu_page( __( 'XFacets', 'xfacets' ), __( 'XFacets', 'xfacets' ), 'manage_options', 'xfacets', '', '', 1 );
+		add_menu_page( __( 'XFacets', 'xfacets' ), __( 'XFacets', 'xfacets' ), 'manage_options', 'xfacets', '', '', 58 );
 
 		add_submenu_page( 'xfacets', __( 'Filters', 'xfacets' ), __( 'Filters', 'xfacets' ), 'manage_options', 'xfacets-filter-forms', array( XFacets_Admin_Filter_Forms::class, 'filter_forms_page' ) );
 		add_submenu_page( 'xfacets', __( 'Elastic Server', 'xfacets' ), __( 'Elastic Server', 'xfacets' ), 'manage_options', 'xfacets-elastic-server', array( XFacets_Admin_Elastic_Server::class, 'render_page' ) );

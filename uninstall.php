@@ -51,6 +51,7 @@ function xfacets_uninstall_site() {
 	delete_option( 'xfacets_taxonomy_revision' );
 	delete_option( 'xfacets_mcp_settings' );
 
+	delete_transient( 'xfacets_subscription_cache' );
 	delete_transient( '_xfacet_helper_subscription' );
 	delete_transient( 'xfacets_mcp_status_v1' );
 	delete_transient( 'xfacets_gateway_entitlement_v1' );

@@ -106,21 +106,31 @@ class XFacets_Admin_Filter_Forms_Portability {
 				array( 'back_link' => true )
 			);
 		}
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Validated server-generated PHP upload array; only tmp_name and size are used.
-		$file = $_FILES['file'];
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Server-generated temporary upload path validated below via is_uploaded_file(); never displayed or used as a filename.
+		$tmp_name     = (string) $_FILES['file']['tmp_name'];
+		$file_size    = isset( $_FILES['file']['size'] ) ? absint( $_FILES['file']['size'] ) : 0;
+		$upload_error = isset( $_FILES['file']['error'] ) ? (int) $_FILES['file']['error'] : UPLOAD_ERR_OK;
+		$valid_upload = is_uploaded_file( $tmp_name ) || ( 'cli' === PHP_SAPI && defined( 'XFACETS_ALLOW_CLI_IMPORT_FILES' ) && true === XFACETS_ALLOW_CLI_IMPORT_FILES );
+		if ( UPLOAD_ERR_OK !== $upload_error || ! $valid_upload || ! is_file( $tmp_name ) || ! is_readable( $tmp_name ) ) {
+			wp_die(
+				esc_html__( 'The uploaded import file could not be read. Nothing was changed.', 'xfacets' ),
+				esc_html__( 'XFacets import', 'xfacets' ),
+				array( 'back_link' => true )
+			);
+		}
 		// `init` runs before `admin_init`, where missing Filters are restored: refuse rather than
 		// let the save below create a form that is not the site's Filters.
 		$form_id = xfacets_get_site_filter_form_id();
 		if ( 0 === $form_id ) {
-			wp_delete_file( $file['tmp_name'] );
+			wp_delete_file( $tmp_name );
 			wp_die(
 				esc_html__( 'There are no Filters to import into. Reload the Filters page and try again. Nothing was changed.', 'xfacets' ),
 				esc_html__( 'XFacets import', 'xfacets' ),
 				array( 'back_link' => true )
 			);
 		}
-		if ( ! empty( $file['size'] ) && (int) $file['size'] > XFacets_Admin_Filter_Forms::MAX_IMPORT_BYTES ) {
-			wp_delete_file( $file['tmp_name'] );
+		if ( $file_size > XFacets_Admin_Filter_Forms::MAX_IMPORT_BYTES ) {
+			wp_delete_file( $tmp_name );
 			wp_die(
 				esc_html__( 'That file is larger than the 2 MB import limit. Nothing was changed.', 'xfacets' ),
 				esc_html__( 'XFacets import', 'xfacets' ),
@@ -128,7 +138,7 @@ class XFacets_Admin_Filter_Forms_Portability {
 			);
 		}
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading local PHP uploaded temp file.
-		$data = json_decode( file_get_contents( $file['tmp_name'] ), true );
+		$data = json_decode( (string) file_get_contents( $tmp_name ), true );
 
 		$form = is_array( $data ) ? current( $data ) : false;
 
@@ -138,7 +148,7 @@ class XFacets_Admin_Filter_Forms_Portability {
 		// default form was set produces exactly such a file: `[{"id":0,"name":"","facets":[]}]`,
 		// 32 bytes, valid JSON, right shape, and silently destructive.
 		if ( ! is_array( $form ) || empty( $form['facets'] ) || ! is_array( $form['facets'] ) || count( array_filter( $form['facets'], 'is_array' ) ) !== count( $form['facets'] ) ) {
-			wp_delete_file( $file['tmp_name'] );
+			wp_delete_file( $tmp_name );
 			wp_die(
 				esc_html__( 'That file contains no facets, so importing it would delete the ones you have. Nothing was changed.', 'xfacets' ),
 				esc_html__( 'XFacets import', 'xfacets' ),
@@ -151,7 +161,7 @@ class XFacets_Admin_Filter_Forms_Portability {
 		foreach ( $form['facets'] as $facet ) {
 			$fields = is_array( $facet ) ? XFacets_Admin_Filter_Forms::canonicalize_posted_search_fields( $facet ) : null;
 			if ( is_wp_error( $fields ) ) {
-				wp_delete_file( $file['tmp_name'] );
+				wp_delete_file( $tmp_name );
 				wp_die(
 					esc_html(
 						sprintf(
@@ -171,7 +181,7 @@ class XFacets_Admin_Filter_Forms_Portability {
 		// of the file and follow the link rules on this site before anything is changed.
 		$links = self::validate_import_links( $form['facets'] );
 		if ( is_wp_error( $links ) ) {
-			wp_delete_file( $file['tmp_name'] );
+			wp_delete_file( $tmp_name );
 			wp_die(
 				esc_html( $links->get_error_message() ),
 				esc_html__( 'XFacets import', 'xfacets' ),
@@ -185,7 +195,7 @@ class XFacets_Admin_Filter_Forms_Portability {
 		if ( array_key_exists( 'swatch_library', $form ) ) {
 			$report = self::import_swatch_library( $form['swatch_library'] );
 			if ( is_wp_error( $report ) ) {
-				wp_delete_file( $file['tmp_name'] );
+				wp_delete_file( $tmp_name );
 				wp_die(
 					esc_html( $report->get_error_message() ),
 					esc_html__( 'XFacets import', 'xfacets' ),
@@ -197,7 +207,7 @@ class XFacets_Admin_Filter_Forms_Portability {
 
 		$filter_form = xfacets_get_filter_form( $form_id );
 
-		$filter_form->set_name( $form['name'] ?? '' );
+		$filter_form->set_name( isset( $form['name'] ) && is_scalar( $form['name'] ) ? sanitize_text_field( (string) $form['name'] ) : '' );
 		$filter_form->save();
 
 		foreach ( $filter_form->get_facets() as $facet ) {
@@ -239,7 +249,7 @@ class XFacets_Admin_Filter_Forms_Portability {
 			}
 		}
 
-		wp_delete_file( $file['tmp_name'] );
+		wp_delete_file( $tmp_name );
 	}
 
 	/**

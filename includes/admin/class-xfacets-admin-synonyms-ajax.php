@@ -279,14 +279,36 @@ class XFacets_Admin_Synonyms_Ajax {
 	 * @return array
 	 */
 	private static function read_submitted_ids() {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified by caller; values are cast to integers below.
-		$ids = isset( $_POST['ids'] ) ? wp_unslash( $_POST['ids'] ) : array();
-		if ( is_string( $ids ) ) {
-			$decoded = json_decode( $ids, true );
-			$ids     = is_array( $decoded ) ? $decoded : explode( ',', $ids );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by caller via verify_ajax_request().
+		if ( ! isset( $_POST['ids'] ) ) {
+			return array();
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by caller via verify_ajax_request().
+		if ( is_array( $_POST['ids'] ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified by caller; only scalar entries are cast to positive integers below.
+			$raw_list = wp_unslash( $_POST['ids'] );
+			return array_values(
+				array_filter(
+					array_map(
+						static fn( $id ) => is_scalar( $id ) ? absint( $id ) : 0,
+						$raw_list
+					)
+				)
+			);
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by caller via verify_ajax_request().
+		$raw_ids = sanitize_text_field( wp_unslash( (string) $_POST['ids'] ) );
+		$decoded = json_decode( $raw_ids, true );
+		$ids     = is_array( $decoded ) ? $decoded : explode( ',', $raw_ids );
 
-		return is_array( $ids ) ? array_values( array_filter( array_map( 'intval', $ids ) ) ) : array();
+		return array_values(
+			array_filter(
+				array_map(
+					static fn( $id ) => is_scalar( $id ) ? absint( $id ) : 0,
+					$ids
+				)
+			)
+		);
 	}
 
 	/**

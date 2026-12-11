@@ -237,6 +237,7 @@ class XFacets_Admin_Settings {
 			$settings = self::normalize_settings( $settings );
 			update_option( 'xfacets_settings', $settings );
 		}
+		delete_transient( 'xfacets_subscription_cache' );
 		delete_transient( '_xfacet_helper_subscription' );
 		xfacets()->product_transport->flush_connection_cache();
 	}

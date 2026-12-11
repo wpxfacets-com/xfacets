@@ -6,6 +6,7 @@ define( 'XFacets_PLUGIN_FILE', dirname( __DIR__ ) . '/xfacets.php' );
 function get_file_data( $path, $headers ): array { return array( 'Version' => 'synthetic' ); }
 function plugin_basename( $path ): string { return basename( $path ); }
 function add_action( $hook, $callback, ...$args ): void { $GLOBALS['ai_bootstrap_hooks'][ $hook ][] = $callback; }
+function add_filter( $hook, $callback, ...$args ): void { $GLOBALS['ai_bootstrap_filters'][ $hook ][] = $callback; }
 function register_deactivation_hook( $file, $callback ): void { $GLOBALS['ai_bootstrap_deactivation'][] = $callback; }
 function esc_html__( $message, $domain = '' ): string { return $message; }
 function wp_die( $message ): void { throw new RuntimeException( $message ); }

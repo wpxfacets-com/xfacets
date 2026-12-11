@@ -14,15 +14,16 @@ Fast WooCommerce product filters, faceted search, and swatches. Works locally on
 
 XFacets adds fast, accurate faceted product filtering and search to your WooCommerce store. It works immediately on WordPress using native WooCommerce queries — no account, license key, or external server is required.
 
-When your catalogue grows and you want sub-second managed search, synonyms, instant Search Bar suggestions, zero-result search analytics, or opt-in Semantic Search, you can optionally connect a managed Elasticsearch subscription from [WPXFacets](https://www.wpxfacets.com/managed-elasticsearch/).
+When your catalogue grows and you want sub-second managed search, synonym deployment, instant Search Bar suggestions, zero-result search analytics, or opt-in Semantic Search, you can optionally connect a managed Elasticsearch subscription from [WPXFacets](https://www.wpxfacets.com/#pricing).
 
 ### Included free (local WordPress engine)
 
-* **Full faceted filtering for WooCommerce** — Build facets from product categories, tags, custom taxonomies, WooCommerce attributes, custom meta fields, price, rating, stock status, on-sale status, search input, and scoped Product Specifications.
+* **Full faceted filtering for WooCommerce** — Build facets from product categories, tags, custom taxonomies, WooCommerce attributes, custom meta fields, price, rating, stock status, on-sale status, and search input.
 * **Flexible display styles** — Checkboxes, radio lists, dropdowns, range sliders and min/max inputs, compact button layouts, color and image swatches (with a shared swatch library), "Show more" lists with optional search-within-values, and optional per-value exclusion controls.
 * **One shared Filters configuration** — Manage a single set of filters for your Shop page, category archives, shortcodes (`[xfacets_filter_form]`, `[xfacets_search_results]`), and Gutenberg blocks (`xfacets/filter-form`, `xfacets/search-results`), including a local Search facet inside your filter form.
 * **Contextual subcategory filtering** — Automatically show child terms of the active category or taxonomy context.
 * **Local Popular Facets insights & per-category filter ordering** — Optionally collect first-party filter usage in your own WordPress database (off by default, with WP Consent API support) and order or pin filters per category.
+* **Optional read-only local MCP tools** — Integrates with the separately installed WordPress MCP Adapter plugin (opt-in under Settings → General) to expose local configuration, filter ordering, synonym state, and Popular Facets insights; Elasticsearch-backed index inspection tools report unavailable until a managed environment is connected.
 * **JSON export & import** — Back up or migrate your Filters configuration and shared swatch library between sites.
 * **Mobile filter drawer & URL state** — Accessible mobile drawer, bookmarkable filter URLs, and native WooCommerce sorting and pagination.
 * **Multilingual ready** — Works with Polylang / Polylang for WooCommerce.
@@ -30,20 +31,19 @@ When your catalogue grows and you want sub-second managed search, synonyms, inst
 
 ### Optional Managed Elasticsearch service (paid add-on at wpxfacets.com)
 
-Connecting an optional [WPXFacets Managed Elasticsearch](https://www.wpxfacets.com/managed-elasticsearch/) subscription unlocks:
+Connecting an optional [WPXFacets Managed Elasticsearch](https://www.wpxfacets.com/#pricing) subscription unlocks:
 
 * **Dedicated managed Elasticsearch acceleration** — Fast full-catalogue indexing and Query DSL filtering with automatic WordPress fallback if the managed service is unreachable or disconnected.
 * **Instant Search Bar (`[xfacets_search_bar]` / `xfacets/search-bar`)** — Live product previews, query completions, typo correction candidates, trending queries, and category/brand destination groups. *(Requires Managed Elasticsearch; in Free mode, use the Search facet inside your filter form.)*
-* **Per-language synonyms & analyzers** — Manage, import/export (CSV), and deploy synonym rules per catalogue language.
-* **Zero-result Search Analytics** — Privacy-minimized daily aggregates of zero-result searches (requires explicit DPA acceptance and runs only on the Main environment).
+* **Elasticsearch synonym deployment & analyzers** — Deploy per-language synonym rules to your managed Elasticsearch analyzers.
+* **Zero-result Search Analytics** — Privacy-minimized daily aggregates of zero-result searches (off by default, requires explicit DPA acceptance and visitor consent via WP Consent API / consent hook, and runs only on the Main environment).
 * **Opt-in Semantic Search (AI Search)** — Hybrid lexical + vector ranking for submitted storefront searches with automatic lexical fallback.
-* **Optional read-only MCP tools** — Integrates with the separately installed WordPress MCP Adapter plugin when explicitly enabled.
 
 == Installation ==
 
 1. Make sure **WooCommerce** is installed and active (WordPress 6.9+ and PHP 8.2+ required).
 2. Upload the `xfacets` folder to `/wp-content/plugins/` or install the plugin directly from **Plugins → Add New**.
-3. Activate **XFacets - Advanced Product Filters for WooCommerce**.
+3. Activate **XFacets**.
 4. Open **XFacets → Filters** in wp-admin to configure your product facets.
 5. Place the **XFacets Filter Form** block (or `[xfacets_filter_form]` shortcode) in your shop sidebar or template. Filtering works immediately using the local WordPress engine.
 6. *(Optional)* To enable Managed Elasticsearch, enter your subscription credentials under **XFacets → Settings → License**, claim an environment under **XFacets → Elastic Server → Connection**, and run your initial product sync under **XFacets → Sync**.
@@ -88,7 +88,7 @@ If a site administrator enters and saves WPXFacets subscription credentials unde
 2. **WPXFacets Managed Search Gateway (`https://<node>.wpxfacets.com/api/v1/*`)**
    * **Purpose:** Check gateway health/status, prepare index partitions and analyzer mappings, index and delete published non-password-protected WooCommerce product documents, execute managed product filtering and search queries, serve Search Bar autocomplete suggestions, deploy per-language synonym rules, and (only when explicitly enabled on Main after DPA acceptance) record, read, and delete aggregated Search Analytics (which secondary environments on the same subscription can also read).
    * **When data is sent:** Once an administrator has saved valid credentials and assigned an environment slot — including during initial sync before the slot is marked fully connected/synced — for status checks, partition/sync preparation, product sync/deletion, synonym deployment, and Search Analytics lifecycle/reports (including read-only analytics reports on secondary environments), or when shoppers run storefront filtering, search, or Search Bar suggestion requests against a connected environment.
-   * **Data sent:** Short-lived bearer entitlement token; during sync and partition preparation, catalogue languages, product-indexing quota metadata, analyzer settings, facet definitions, and published non-password-protected product data (product ID, title, excerpt, content, SKU, price, stock/sale status, taxonomies, attributes, author ID and display name, non-protected product meta fields, variation data, and URLs); during storefront queries, search query text, active facet selections, sort/pagination, and catalogue language; synonym rules; and — only when Search Analytics is explicitly activated on Main after DPA acceptance — per-search deltas containing normalized search query text and aggregate daily result counts (covering both zero-result and successful searches, with common sensitive patterns rejected and no IP addresses, user IDs, or visitor identifiers stored).
+   * **Data sent:** Short-lived bearer entitlement token; during sync and partition preparation, catalogue languages, product-indexing quota metadata, analyzer settings, facet definitions, and published non-password-protected product data (product ID, title, excerpt, content, SKU, price, stock/sale status, taxonomies, attributes, author ID and display name, non-protected product meta fields, variation data, and URLs); during storefront queries, search query text, active facet selections, sort/pagination, and catalogue language; synonym rules; and — only when Search Analytics is explicitly activated on Main after DPA acceptance and permitted by visitor consent (honoring WP Consent API `statistics` consent and the `xfacets_search_analytics_visitor_consent` filter) — per-search deltas containing normalized search query text and aggregate daily result counts (covering both zero-result and successful searches, with common sensitive patterns rejected and no IP addresses, user IDs, or visitor identifiers stored).
 
 * **Service provider:** WPXFacets (`https://wpxfacets.com/`)
 * **Terms of Service:** [https://wpxfacets.com/terms/](https://wpxfacets.com/terms/)
@@ -118,7 +118,6 @@ Full third-party license notices are shipped in `THIRD-PARTY-NOTICES.txt`, inclu
 * **Vue 3, Pinia, vue-i18n, vuedraggable, SortableJS, Lodash, lz-string, uuid, vue-awesome-paginate** (bundled into `assets/vue/dist/*.min.js`) — MIT License (`THIRD-PARTY-NOTICES.txt`).
 * **noUiSlider** (`assets/vendor/noUiSlider/`) — MIT License (`assets/vendor/noUiSlider/licence.md`).
 * **Inter font** (`assets/admin/fonts/inter-*.woff2`) — SIL Open Font License 1.1 (`assets/admin/fonts/OFL.txt`).
-* **jQuery UI CSS** (`assets/admin/css/jquery-ui.css`, v1.13.2) — MIT License.
 
 == Screenshots ==
 
@@ -131,7 +130,7 @@ Full third-party license notices are shipped in `THIRD-PARTY-NOTICES.txt`, inclu
 == Changelog ==
 
 = 0.2.0 =
-* Prepare plugin for WordPress.org release: remove private updater and external CDN scripts, harden Free-mode local WordPress sorting/hooks/uninstall, align GPLv3+ licensing, and complete WPCS security and escaping audit.
+* Prepare plugin for WordPress.org release: remove private updater and external CDN scripts, harden Free-mode local WordPress sorting/hooks/uninstall, unlock local site MCP tools without requiring a paid environment, add WP Consent API `statistics` support to optional Search Analytics, upgrade noUiSlider, align GPLv3+ licensing, and complete WPCS security and escaping audit.
 * Add opt-in Semantic Search (AI Search) for paid managed Elasticsearch environments under Elastic Server → Search Bar, combining exact SKU protection, lexical matching, and managed vector similarity with automatic lexical fallback.
 * Show live Semantic Search embedding coverage (X / Y products, percentage progress bar, and per-language status) next to the enable toggle.
 * Add a notice on the Sync screen and Full Re-index confirmation when Semantic Search is enabled explaining cached embedding reuse.
@@ -160,7 +159,7 @@ Full third-party license notices are shipped in `THIRD-PARTY-NOTICES.txt`, inclu
 * Fix Search Bar suggestions on multilingual catalogues by sending the catalogue provider's language slug.
 
 = 0.1.24 =
-* Add optional read-only MCP tools for the separately installed WordPress MCP Adapter plugin (paid managed environments, opt-in under Settings → General).
+* Add optional read-only MCP tools for the separately installed WordPress MCP Adapter plugin (opt-in under Settings → General).
 
 = 0.1.23 =
 * Improve contextual subcategory filtering and query-budget handling.

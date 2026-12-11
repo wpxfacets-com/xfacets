@@ -24,7 +24,7 @@
 			<template #action>
 				<template v-if="isFreeMode">
 					<a class="xkit-btn xkit-btn--small" :href="config.urls.license">{{ t( 'Go to License' ) }}</a>
-					<a class="xkit-btn xkit-btn--ghost xkit-btn--small" :href="config.urls?.pricing || 'https://www.wpxfacets.com/managed-elasticsearch/'" target="_blank" rel="noopener noreferrer">{{ t( 'Read more about benefits' ) }}</a>
+					<a class="xkit-btn xkit-btn--ghost xkit-btn--small" :href="config.urls?.pricing || 'https://www.wpxfacets.com/#pricing'" target="_blank" rel="noopener noreferrer">{{ t( 'Read more about benefits' ) }}</a>
 				</template>
 				<span v-else-if="connection.state === 'connected'" class="xkit-live">LIVE</span>
 				<button
@@ -40,7 +40,6 @@
 			</template>
 		</XkitMessage>
 
-		<template v-if="! isFreeMode">
 		<Tabs
 			:model-value="activeTab"
 			:tabs="translatedTabs"
@@ -74,7 +73,7 @@
 			/>
 		</TabPanel>
 
-		<TabPanel name="zero-results" :active="activeTab" id-prefix="xfacets-es">
+		<TabPanel v-if="! isFreeMode" name="zero-results" :active="activeTab" id-prefix="xfacets-es">
 			<ZeroResultsTab
 				:key="`zero-results-${ dpaRevision }`"
 				:initial="shared.analytics"
@@ -87,7 +86,7 @@
 			/>
 		</TabPanel>
 
-		<TabPanel name="dpa" :active="activeTab" id-prefix="xfacets-es">
+		<TabPanel v-if="! isFreeMode" name="dpa" :active="activeTab" id-prefix="xfacets-es">
 			<DpaTab :dpa="shared.dpa" :admin-config="config" :t="t" @refreshed="applyDpaRefresh" />
 		</TabPanel>
 
@@ -109,7 +108,6 @@
 				/>
 			</form>
 		</TabPanel>
-		</template>
 	</main>
 </template>
 
@@ -137,8 +135,11 @@ const props = defineProps( {
 // The former Fields tab is the Search fields section of Search Bar; `tab=fields` resolves there.
 // Connection is the managed connection that used to be the Elastic Server tab of Settings; it is
 // opened by name only, so the default stays Search Bar.
-const allowedTabs = [ 'search-bar', 'synonyms', 'analyzer', 'zero-results', 'dpa', 'connection' ]
-const activeTab = ref( allowedTabs.includes( props.state.active_tab ) ? props.state.active_tab : 'search-bar' )
+const isFreeMode = computed( () => props.config.navigation?.plan === 'free' )
+const allowedTabs = computed( () => isFreeMode.value
+	? [ 'search-bar', 'synonyms', 'analyzer', 'connection' ]
+	: [ 'search-bar', 'synonyms', 'analyzer', 'zero-results', 'dpa', 'connection' ] )
+const activeTab = ref( allowedTabs.value.includes( props.state.active_tab ) ? props.state.active_tab : 'search-bar' )
 const connection = reactive( { ...( props.state.connection || { state: 'checking' } ) } )
 // The Connection tab's own state; its status is the page's one connection status.
 const es = reactive( { ...( props.state.es || {} ), status: connection } )
@@ -151,7 +152,9 @@ const tabs = [
 	{ id: 'dpa', label: 'DPA' },
 	{ id: 'connection', label: 'Connection' },
 ]
-const translatedTabs = computed( () => tabs.map( ( tab ) => ( { ...tab, label: t( tab.label ) } ) ) )
+const translatedTabs = computed( () => tabs
+	.filter( ( tab ) => allowedTabs.value.includes( tab.id ) )
+	.map( ( tab ) => ( { ...tab, label: t( tab.label ) } ) ) )
 
 // Zero Results → Synonyms. Both panels stay mounted, so the report keeps its filters and page and
 // the editor opens on the Synonyms tab's own state.
@@ -195,13 +198,11 @@ function t( key ) {
 }
 
 function setTab( tab ) {
-	activeTab.value = allowedTabs.includes( tab ) ? tab : 'search-bar'
+	activeTab.value = allowedTabs.value.includes( tab ) ? tab : 'search-bar'
 	const url = new URL( window.location.href )
 	url.searchParams.set( 'tab', activeTab.value )
 	window.history.replaceState( {}, '', url )
 }
-
-const isFreeMode = computed( () => props.config.navigation?.plan === 'free' )
 
 const connectionBanner = computed( () => {
 	if ( isFreeMode.value ) {

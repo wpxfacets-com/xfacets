@@ -62,6 +62,18 @@ namespace {
 		return strtolower( (string) $value );
 	}
 
+	function sanitize_text_field( $value ) {
+		return trim( strip_tags( (string) $value ) );
+	}
+
+	function sanitize_key( $key ) {
+		return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) );
+	}
+
+	function absint( $value ) {
+		return abs( (int) $value );
+	}
+
 	function wp_unique_post_slug( $slug ) {
 		return $slug;
 	}

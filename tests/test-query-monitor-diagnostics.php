@@ -61,6 +61,14 @@ namespace {
 		return number_format( (float) $number, (int) $decimals );
 	}
 
+	function wp_print_inline_script_tag( $data, $attributes = array() ) {
+		$attrs = '';
+		foreach ( $attributes as $name => $value ) {
+			$attrs .= ' ' . $name . '="' . esc_attr( $value ) . '"';
+		}
+		echo '<script' . $attrs . '>' . $data . '</script>';
+	}
+
 	function wp_json_encode( $data, $options = 0, $depth = 512 ) {
 		return json_encode( $data, $options, $depth );
 	}

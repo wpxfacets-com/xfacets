@@ -12,9 +12,8 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Bootstraps the wp-admin side of the plugin: loads menus/assets/metaboxes, mounts the global
- * sync status bar while a reindex is running, and handles the "get global product specifications"
- * AJAX action used by the product edit metabox.
+ * Bootstraps the wp-admin side of the plugin: loads menus/assets and mounts admin notices
+ * and the global sync status bar while a reindex is running.
  */
 class XFacets_Admin {
 
@@ -33,8 +32,6 @@ class XFacets_Admin {
 	 */
 	public function __construct() {
 		$this->includes();
-
-		add_action( 'wp_ajax_xfacets_get_global_product_specifications', array( $this, 'ajax_get_global_product_specifications' ), 10 );
 
 		// The indexer used to be booted here so its constructor would register the sync-on-save
 		// hooks. Both sync drivers are now wired in `XFacets::includes()` on every request, so
@@ -259,76 +256,6 @@ class XFacets_Admin {
 		include_once __DIR__ . '/class-xfacets-admin-elastic-server.php';
 		include_once __DIR__ . '/class-xfacets-admin-menus.php';
 		include_once __DIR__ . '/class-xfacets-admin-assets.php';
-		include_once __DIR__ . '/metaboxes/class-xfacets-meta-box-product-specifications.php';
-	}
-
-	/**
-	 * Ajax call to get all global product specifications.
-	 *
-	 * @return void
-	 */
-	public function ajax_get_global_product_specifications() {
-		if ( ! current_user_can( 'edit_products' ) || ! isset( $_POST['_xfacets_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_xfacets_nonce'] ) ), 'xfacets-product-meta' ) ) {
-			wp_send_json_success(
-				array(
-					'error' => 'The request is not valid anymore. Please reload the page and try again.',
-				)
-			);
-		}
-		$product_cats = isset( $_POST['product_cats'] )
-			? array_map( 'absint', (array) wp_unslash( $_POST['product_cats'] ) )
-			: array();
-
-		$parent_product_cats = array();
-
-		foreach ( $product_cats as $product_cat_id ) {
-			$product_cat = get_term( $product_cat_id, 'product_cat' );
-			if ( is_wp_error( $product_cat ) || $product_cat->parent ) {
-				continue;
-			}
-			$parent_product_cats[] = $product_cat;
-		}
-
-		$global_product_specs = array();
-		foreach ( $parent_product_cats as $product_cat ) {
-			// $spec_slug = get_term_meta( $product_cat->term_id, 'spec_slug', true );
-			$spec_product_parent = get_term_by( 'slug', $product_cat->slug, 'product_specifications' );
-			if ( $spec_product_parent ) {
-				$specs = get_terms(
-					array(
-						'parent'     => $spec_product_parent->term_id,
-						'taxonomy'   => 'product_specifications',
-						'hide_empty' => false,
-					)
-				);
-
-				foreach ( $specs as $spec ) {
-					$spec_terms           = get_terms(
-						array(
-							'parent'     => $spec->term_id,
-							'taxonomy'   => 'product_specifications',
-							'hide_empty' => false,
-						)
-					);
-					$formatted_spec_terms = array();
-					foreach ( $spec_terms as $spec_term ) {
-						$formatted_spec_terms[ $spec_term->slug ] = $spec_term;
-					}
-
-					$global_product_specs[ $spec->slug ] = array(
-						'slug'  => $spec->slug,
-						'name'  => $spec->name,
-						'terms' => $formatted_spec_terms,
-					);
-				}
-			}
-		}
-
-		wp_send_json_success(
-			array(
-				'specs' => $global_product_specs,
-			)
-		);
 	}
 }
 

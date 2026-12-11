@@ -56,6 +56,10 @@ final class XFacets_Search_Analytics_Policy {
 			return $this->error( 'invalid_marker' );
 		}
 
+		if ( ! self::visitor_consent() ) {
+			return $this->error( 'no_consent' );
+		}
+
 		// The suppression seam is intentionally query-free. A site may disable collection for
 		// maintenance/tests, but the privacy boundary does not hand raw terms to callbacks.
 		/**
@@ -102,6 +106,55 @@ final class XFacets_Search_Analytics_Policy {
 		$this->consumed_markers[ $marker ] = true;
 
 		return true;
+	}
+
+	/**
+	 * Whether visitor consent allows recording the current storefront search request.
+	 *
+	 * When the WP Consent API plugin is active, its `statistics` category decides via
+	 * `wp_has_consent( 'statistics' )`. Sites using another consent tool may refuse collection
+	 * for a visitor by returning false from `xfacets_search_analytics_visitor_consent`.
+	 * Both checks are vetoes: either one refuses, and the filter cannot override an API refusal.
+	 *
+	 * @return bool
+	 */
+	public static function visitor_consent(): bool {
+		$api     = function_exists( 'wp_has_consent' );
+		$consent = self::integration_allows( $api, $api ? wp_has_consent( 'statistics' ) : null );
+
+		/**
+		 * Filters whether the current storefront visitor may be included in Search Analytics.
+		 *
+		 * Runs on an otherwise eligible first-paint storefront search before any term leaves the
+		 * site. Deliberately receives no search terms. Return false to refuse a visitor your
+		 * consent tool has not cleared; the filter cannot override a WP Consent API refusal.
+		 *
+		 * @since 0.2.0
+		 * @xfacets-stability public
+		 * @xfacets-backend none
+		 * @xfacets-surface page
+		 * @xfacets-source-since 0.2.0 897d997e
+		 *
+		 * @param bool $consent The WP Consent API's statistics answer, or true when it is absent.
+		 * @return bool False to refuse.
+		 */
+		$filtered = function_exists( 'apply_filters' )
+			? apply_filters( 'xfacets_search_analytics_visitor_consent', $consent )
+			: $consent;
+
+		return $consent && false !== $filtered;
+	}
+
+	/**
+	 * Pure WP Consent API decision: without the API nothing refuses; with it, `statistics`
+	 * consent must be explicitly granted (`true`).
+	 *
+	 * @param bool  $api_present Whether `wp_has_consent()` exists.
+	 * @param mixed $native      Result of `wp_has_consent( 'statistics' )` when present.
+	 * @return bool
+	 */
+	public static function integration_allows( bool $api_present, $native ): bool {
+		return ! $api_present || true === $native;
 	}
 
 	private function is_valid_marker( string $marker ): bool {

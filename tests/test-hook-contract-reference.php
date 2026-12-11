@@ -68,8 +68,8 @@ $tests['every_public_and_advanced_entry_is_rendered_and_only_there'] = static fu
 	$public   = xfr_tier( $xfr_manifest['hooks'], 'public' );
 	$advanced = xfr_tier( $xfr_manifest['hooks'], 'advanced' );
 	$browser  = xfr_tier( $xfr_manifest['browser'], 'public' );
-	// 23 public PHP hooks including taxonomy browse destination URLs (XFT-277).
-	xfacets_same( array( 23, 30, 6 ), array( count( $public ), count( $advanced ), count( $browser ) ), 'The accepted manifest tiers changed; review the reference structure.' );
+	// 24 public PHP hooks including taxonomy browse destination URLs (XFT-277) and Search Analytics visitor consent.
+	xfacets_same( array( 24, 30, 6 ), array( count( $public ), count( $advanced ), count( $browser ) ), 'The accepted manifest tiers changed; review the reference structure.' );
 	xfacets_same( array_merge( $public, $advanced ), $entries['php'], 'The PHP entries are not exactly the public then advanced hooks.' );
 	xfacets_same( $browser, $entries['js'], 'The browser entries are not exactly the public browser contracts.' );
 
@@ -96,7 +96,7 @@ $tests['every_public_and_advanced_entry_is_rendered_and_only_there'] = static fu
 	foreach ( array_unique( array_column( $xfr_manifest['third_party_invocations'], 'name' ) ) as $name ) {
 		xfacets_contains( '<code>' . htmlspecialchars( $name ) . '</code>', $unsupported, $name . ' is missing from the third-party list.' );
 	}
-	xfacets_same( 0, preg_match( '/class="xkit-docs__subheading" id="recipe-[^"]*"[\s\S]*?(xfacets_initial_load_data_from_server|xfacets-filter-drawer-open|xfacets_i18n|xfs_api_base)[\s\S]*?id="php-hooks"/', $html ), 'A recipe uses an internal name.' );
+	xfacets_same( 0, preg_match( '/class="xkit-docs__subheading" id="recipe-[^"]*"[\s\S]*?(xfacets_initial_load_data_from_server|xfacets-filter-drawer-open|xfacets_i18n|xfacets_api_base)[\s\S]*?id="php-hooks"/', $html ), 'A recipe uses an internal name.' );
 };
 
 $tests['anchors_are_unique_and_every_link_resolves'] = static function () use ( $rendered ): void {

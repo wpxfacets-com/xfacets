@@ -23,7 +23,12 @@ export function post( data ) {
 				return
 			}
 			resolve( res )
-		} ).fail( function () {
+		} ).fail( function ( jqXHR ) {
+			const payload = jqXHR && jqXHR.responseJSON
+			if ( payload && payload.data ) {
+				resolve( payload )
+				return
+			}
 			resolve( { data: { err: 'true', error_message: 'Something went wrong' } } )
 		} )
 	} )

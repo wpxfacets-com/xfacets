@@ -15,8 +15,7 @@ use XFacets\Models\XFacets_Filter_Form;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Handles plugin activation/setup: registering the `product_specifications` taxonomy and
- * ensuring a default filter form exists.
+ * Handles plugin activation/setup: ensuring a default filter form exists and running schema upgrades.
  */
 class XFacets_Install {
 
@@ -40,7 +39,6 @@ class XFacets_Install {
 	 * Hooks that run every time.
 	 */
 	public static function init() {
-		add_action( 'init', array( __CLASS__, 'register_taxonomies' ), 5 );
 		add_action( 'admin_init', array( __CLASS__, 'setup_default_filter_form' ) );
 		add_action( 'admin_init', array( __CLASS__, 'maybe_upgrade' ) );
 	}
@@ -49,7 +47,6 @@ class XFacets_Install {
 	 * Install Xfacets.
 	 */
 	public static function install() {
-		self::setup_environment();
 		self::setup_search_config();
 		self::create_tables();
 		self::maybe_upgrade();
@@ -347,66 +344,6 @@ class XFacets_Install {
 		update_option( 'xfacets_db_version', self::DB_VERSION, false );
 	}
 
-
-	/**
-	 * Setup Xfacets environment - post types, taxonomies, endpoints.
-	 *
-	 * @since 3.2.0
-	 */
-	private static function setup_environment() {
-		self::register_taxonomies();
-		// self::setup_default_filter_form();
-	}
-	/**
-	 * Register core taxonomies.
-	 */
-	public static function register_taxonomies() {
-
-		if ( taxonomy_exists( 'product_specifications' ) ) {
-			return;
-		}
-
-		register_taxonomy(
-			'product_specifications',
-			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core WooCommerce hook.
-			apply_filters( 'woocommerce_taxonomy_objects_product_cat', array( 'product' ) ),
-			array(
-				'hierarchical'          => true,
-				'update_count_callback' => '_wc_term_recount',
-				'label'                 => __( 'Specifications', 'xfacets' ),
-				'labels'                => array(
-					'name'                  => __( 'Product specifications', 'xfacets' ),
-					'singular_name'         => __( 'Specification', 'xfacets' ),
-					'menu_name'             => _x( 'Specifications', 'Admin menu name', 'xfacets' ),
-					'search_items'          => __( 'Search specifications', 'xfacets' ),
-					'all_items'             => __( 'All specifications', 'xfacets' ),
-					'parent_item'           => __( 'Parent specification', 'xfacets' ),
-					'parent_item_colon'     => __( 'Parent specification:', 'xfacets' ),
-					'edit_item'             => __( 'Edit specification', 'xfacets' ),
-					'update_item'           => __( 'Update specification', 'xfacets' ),
-					'add_new_item'          => __( 'Add new specification', 'xfacets' ),
-					'new_item_name'         => __( 'New specification name', 'xfacets' ),
-					'not_found'             => __( 'No specifications found', 'xfacets' ),
-					'item_link'             => __( 'Product specification Link', 'xfacets' ),
-					'item_link_description' => __( 'A link to a product specification.', 'xfacets' ),
-				),
-				'show_in_rest'          => true,
-				'show_ui'               => true,
-				'query_var'             => false,
-				'capabilities'          => array(
-					'manage_terms' => 'manage_product_terms',
-					'edit_terms'   => 'edit_product_terms',
-					'delete_terms' => 'delete_product_terms',
-					'assign_terms' => 'assign_product_terms',
-				),
-			// 'rewrite'               => array(
-			// 'slug'         => $permalinks['category_rewrite_slug'],
-			// 'with_front'   => false,
-			// 'hierarchical' => true,
-			// ),
-			)
-		);
-	}
 
 	/**
 	 * Ensure `xfacets_default_filter_form_id` points at a real filter form: reuses an

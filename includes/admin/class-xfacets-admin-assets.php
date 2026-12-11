@@ -40,11 +40,6 @@ class XFacets_Admin_Assets {
 			wp_enqueue_style( 'xfacets-admin', xfacets()->plugin_url() . '/assets/admin/css/xfacets-admin.css', array(), XFacets_VERSION );
 		}
 
-		if ( 'product' === $screen_id ) {
-			wp_enqueue_style( 'xfacets-jquery-ui', xfacets()->plugin_url() . '/assets/admin/css/jquery-ui.css', array(), XFacets_VERSION );
-			wp_enqueue_style( 'xfacets-style', xfacets()->plugin_url() . '/assets/admin/css/admin-style.css', array(), XFacets_VERSION );
-		}
-
 		$current_sync = XFacets_Admin_Sync_Page::get_sync_state();
 		if ( current_user_can( 'manage_options' ) && $current_sync['running'] && 'xfacets_page_xfacets-sync' !== $screen_id ) {
 			wp_enqueue_style( 'xfacets-sync-status-admin', xfacets()->plugin_url() . '/assets/admin/css/sync-status-admin.css', array(), XFacets_VERSION );
@@ -65,13 +60,11 @@ class XFacets_Admin_Assets {
 		$screen_id             = $current_screen->id;
 		$current_sync          = XFacets_Admin_Sync_Page::get_sync_state();
 		$show_global_sync      = current_user_can( 'manage_options' ) && $current_sync['running'] && $sync_screen !== $screen_id;
-		$plugin_screens        = array( $filter_forms_screen, $elastic_server_screen, $sync_screen, $settings_screen, 'product' );
+		$plugin_screens        = array( $filter_forms_screen, $elastic_server_screen, $sync_screen, $settings_screen );
 
 		if ( ! in_array( $screen_id, $plugin_screens, true ) && ! $show_global_sync ) {
 			return;
 		}
-
-		wp_register_script( 'xfacets_admin_scripts', xfacets()->plugin_url() . '/assets/admin/js/admin-scripts.min.js', array( 'xfacets-utils', 'jquery-ui-core', 'jquery-ui-tabs', 'jquery-ui-progressbar', 'jquery-ui-checkboxradio', 'jquery-ui-controlgroup', 'jquery-ui-dialog', 'jquery-ui-sortable' ), XFacets_VERSION, true );
 
 		// Filter-form editor: the Vite-built SFC app (bundles its own Vue) — see assets/vue.
 		// Loaded in the footer so the `#xfacets-admin-filter-form` mount point exists when it runs.
@@ -82,31 +75,6 @@ class XFacets_Admin_Assets {
 		wp_register_script( 'xfacets-elastic-server-admin', xfacets()->plugin_url() . '/assets/vue/dist/elastic-server-admin.min.js', array(), XFacets_VERSION, true );
 		wp_register_script( 'xfacets-sync-admin', xfacets()->plugin_url() . '/assets/vue/dist/sync-admin.min.js', array(), XFacets_VERSION, true );
 		wp_register_script( 'xfacets-sync-status-admin', xfacets()->plugin_url() . '/assets/vue/dist/sync-status-admin.min.js', array(), XFacets_VERSION, true );
-		wp_register_script( 'xfacets-edit-product', xfacets()->plugin_url() . '/assets/vue/dist/edit-product-admin.min.js', array( 'jquery', 'xfacets-utils' ), XFacets_VERSION, true );
-
-		if ( 'product' === $current_screen->id ) {
-			wp_enqueue_script( 'jquery-ui-core' );
-			wp_enqueue_script( 'jquery-ui-tabs' );
-			wp_enqueue_script( 'jquery-ui-tooltip' );
-			wp_enqueue_script( 'jquery-ui-progressbar' );
-			wp_enqueue_script( 'jquery-ui-checkboxradio' );
-			wp_enqueue_script( 'jquery-ui-controlgroup' );
-			wp_enqueue_script( 'jquery-ui-dialog' );
-			wp_enqueue_script( 'jquery-ui-sortable' );
-		}
-
-		if ( 'product' === $screen_id ) {
-			$settings = get_option( 'xfacets_settings' );
-			wp_localize_script(
-				'xfacets_admin_scripts',
-				'xfacets_params',
-				array(
-					'admin_url'  => admin_url( 'admin.php' ),
-					'sync_batch' => $settings['es']['sync_batch_size'] ?? XFacets_Indexer_Controller::DEFAULT_BATCH_SIZE,
-					'nonce'      => wp_create_nonce( 'xfacets' ),
-				)
-			);
-		}
 
 		add_filter(
 			'xfacets_i18n',
@@ -128,21 +96,10 @@ class XFacets_Admin_Assets {
 			1
 		);
 
-		if ( 'product' === $screen_id ) {
-			wp_enqueue_script( 'jquery-blockui' );
-		}
-
-		if ( 'product' === $screen_id ) {
-			wp_enqueue_script( 'xfacets_admin_scripts' );
-		}
-
 		if ( $screen_id === $filter_forms_screen ) {
 			// The Swatches tab picks and uploads swatch images through the WordPress media modal.
 			wp_enqueue_media();
 			wp_enqueue_script( 'xfacets-filter-forms' );
-		}
-		if ( 'product' === $screen_id ) {
-			wp_enqueue_script( 'xfacets-edit-product' );
 		}
 		if ( $sync_screen === $screen_id ) {
 			wp_enqueue_script( 'xfacets-sync-admin' );

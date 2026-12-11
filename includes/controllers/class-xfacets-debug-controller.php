@@ -410,25 +410,30 @@ class QueryMonitorOutput extends \QM_Output_Html {
 			'xfacets'
 		) . '</small></p>';
 
-		echo '<script type="application/json" id="xfacets-qm-report">' . $json . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode() with JSON_HEX_* flags.
-
-		printf(
-			'<script>%s</script>',
-			sprintf(
-				'(function(){var c=document.getElementById(%s);if(!c||c.dataset.xfacetsBound)return;'
-				. 'c.dataset.xfacetsBound="1";c.addEventListener("click",function(e){'
-				. 'var b=e.target.closest(".xfacets-copy-report");if(!b)return;'
-				. 'var d=c.querySelector("#xfacets-qm-report"),o=c.querySelector(".xfacets-copy-result");'
-				. 'if(!d)return;var t=d.textContent;'
-				. 'var done=function(ok){if(o)o.textContent=ok?%s:%s;};'
-				. 'if(navigator.clipboard&&navigator.clipboard.writeText){'
-				. 'navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});'
-				. '}else{done(false);}});})();',
-				wp_json_encode( $container_id ),
-				wp_json_encode( __( 'Copied.', 'xfacets' ) ),
-				wp_json_encode( __( 'Copy failed — select the report manually.', 'xfacets' ) )
+		wp_print_inline_script_tag(
+			$json,
+			array(
+				'type' => 'application/json',
+				'id'   => 'xfacets-qm-report',
 			)
 		);
+
+		$copy_script = sprintf(
+			'(function(){var c=document.getElementById(%s);if(!c||c.dataset.xfacetsBound)return;'
+			. 'c.dataset.xfacetsBound="1";c.addEventListener("click",function(e){'
+			. 'var b=e.target.closest(".xfacets-copy-report");if(!b)return;'
+			. 'var d=c.querySelector("#xfacets-qm-report"),o=c.querySelector(".xfacets-copy-result");'
+			. 'if(!d)return;var t=d.textContent;'
+			. 'var done=function(ok){if(o)o.textContent=ok?%s:%s;};'
+			. 'if(navigator.clipboard&&navigator.clipboard.writeText){'
+			. 'navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(false);});'
+			. '}else{done(false);}});})();',
+			wp_json_encode( $container_id ),
+			wp_json_encode( __( 'Copied.', 'xfacets' ) ),
+			wp_json_encode( __( 'Copy failed — select the report manually.', 'xfacets' ) )
+		);
+
+		wp_print_inline_script_tag( $copy_script, array( 'id' => 'xfacets-qm-report-copy' ) );
 	}
 
 	/**

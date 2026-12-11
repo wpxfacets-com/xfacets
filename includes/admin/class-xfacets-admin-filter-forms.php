@@ -473,11 +473,12 @@ class XFacets_Admin_Filter_Forms {
 	 */
 	public static function ajax_clear_query_budget() {
 		if ( ! current_user_can( 'manage_options' ) || ! isset( $_POST['_xfacets_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_xfacets_nonce'] ) ), 'xfacets-filter-forms-edit' ) ) {
-			wp_send_json_success(
+			wp_send_json_error(
 				array(
 					'err'           => true,
 					'error_message' => __( 'Invalid security. Please reload the page and try again.', 'xfacets' ),
-				)
+				),
+				403
 			);
 		}
 
@@ -533,11 +534,12 @@ class XFacets_Admin_Filter_Forms {
 	 */
 	public static function ajax_generate_slug_from_title() {
 		if ( ! current_user_can( 'manage_options' ) || ! isset( $_POST['action'] ) || $_POST['action'] != 'xfacets-generate-slug-from-title' || ! isset( $_POST['_xfacets_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_xfacets_nonce'] ) ), 'xfacets-filter-forms-edit' ) ) {
-			wp_send_json_success(
+			wp_send_json_error(
 				array(
 					'err'           => true,
 					'error_message' => __( 'Invalid security. Please reload the page and try again.', 'xfacets' ),
-				)
+				),
+				403
 			);
 		}
 
@@ -558,11 +560,12 @@ class XFacets_Admin_Filter_Forms {
 	 */
 	public static function ajax_filter_forms_edit_facet() {
 		if ( ! current_user_can( 'manage_options' ) || ! isset( $_POST['action'] ) || $_POST['action'] != 'xfacets-filter-forms-edit-facet' || ! isset( $_POST['_xfacets_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_xfacets_nonce'] ) ), 'xfacets-filter-forms-edit' ) ) {
-			wp_send_json_success(
+			wp_send_json_error(
 				array(
 					'err'           => true,
 					'error_message' => __( 'Invalid security. Please reload the page and try again.', 'xfacets' ),
-				)
+				),
+				403
 			);
 		}
 
@@ -633,12 +636,14 @@ class XFacets_Admin_Filter_Forms {
 			return $search_fields;
 		}
 
-		$facet = xfacets_factory_create_facet( $post_facet['id'] );
+		$facet_id = self::posted_id( $post_facet['id'] ?? 0 );
+		$facet    = xfacets_factory_create_facet( $facet_id );
 		// Read before the posted values replace the stored ones: only a facet that can currently
 		// serve as a contextual source can have dependents an edit would break.
 		$was_source = self::is_link_source_candidate( $facet );
 
-		$posted_slug = sanitize_title( $post_facet['slug'] );
+		$raw_slug    = isset( $post_facet['slug'] ) && is_scalar( $post_facet['slug'] ) ? (string) $post_facet['slug'] : '';
+		$posted_slug = sanitize_title( $raw_slug );
 
 		// check post slug
 
@@ -675,10 +680,12 @@ class XFacets_Admin_Filter_Forms {
 	 * @return void
 	 */
 	public static function apply_posted_props( $facet, $post_facet, $filter_form_id, $search_fields ) {
-		$facet->set_title( $post_facet['title'] );
-		$facet->set_form_id( $filter_form_id );
-		$source       = $post_facet['source'];
-		$display_type = $post_facet['display_type'];
+		$title        = isset( $post_facet['title'] ) && is_scalar( $post_facet['title'] ) ? sanitize_text_field( (string) $post_facet['title'] ) : '';
+		$source       = isset( $post_facet['source'] ) && is_scalar( $post_facet['source'] ) ? sanitize_key( (string) $post_facet['source'] ) : '';
+		$display_type = isset( $post_facet['display_type'] ) && is_scalar( $post_facet['display_type'] ) ? sanitize_key( (string) $post_facet['display_type'] ) : '';
+
+		$facet->set_title( $title );
+		$facet->set_form_id( (int) $filter_form_id );
 
 		// A Search facet owns its field list (validated above) and never a source value. Enforce
 		// that server-side as well as in Vue; every other facet type stores no field list.
@@ -687,37 +694,51 @@ class XFacets_Admin_Filter_Forms {
 			$display_type = XFacets_Enum_Facet_Display_Type::SEARCH;
 			$source_value = '';
 		} else {
-			$source_value = $post_facet['source_value'][ strtolower( $source ) ] ?? '';
+			$source_key   = strtolower( $source );
+			$raw_val      = ( isset( $post_facet['source_value'] ) && is_array( $post_facet['source_value'] ) && isset( $post_facet['source_value'][ $source_key ] ) && is_scalar( $post_facet['source_value'][ $source_key ] ) )
+				? (string) $post_facet['source_value'][ $source_key ]
+				: '';
+			$source_value = sanitize_text_field( $raw_val );
 		}
+
+		$show_when           = isset( $post_facet['show_when'] ) && is_scalar( $post_facet['show_when'] ) ? sanitize_key( (string) $post_facet['show_when'] ) : 'always';
+		$show_see_more       = isset( $post_facet['show_see_more'] ) && in_array( $post_facet['show_see_more'], array( true, 1, '1', 'true' ), true );
+		$raw_limit           = isset( $post_facet['limit_visible_terms'] ) && is_scalar( $post_facet['limit_visible_terms'] ) ? trim( sanitize_text_field( (string) $post_facet['limit_visible_terms'] ) ) : '';
+		$limit_visible_terms = ( '' !== $raw_limit && false !== filter_var( $raw_limit, FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1 ) ) ) )
+			? absint( $raw_limit )
+			: null;
+		$value_layout        = ( isset( $post_facet['value_layout'] ) && 'buttons' === $post_facet['value_layout'] ) ? 'buttons' : '';
+		$enable_exclude      = isset( $post_facet['enable_exclude'] ) && ( true === $post_facet['enable_exclude'] || 1 === $post_facet['enable_exclude'] || ( is_string( $post_facet['enable_exclude'] ) && in_array( strtolower( trim( sanitize_text_field( $post_facet['enable_exclude'] ) ) ), array( '1', 'true', 'yes', 'on' ), true ) ) );
+		$use_swatches        = isset( $post_facet['use_swatches'] ) && ( true === $post_facet['use_swatches'] || 1 === $post_facet['use_swatches'] || ( is_string( $post_facet['use_swatches'] ) && in_array( strtolower( trim( sanitize_text_field( $post_facet['use_swatches'] ) ) ), array( '1', 'true', 'yes', 'on' ), true ) ) );
 
 		$facet->set_source( $source );
 		$facet->set_source_value( $source_value );
 		$facet->set_search_fields( $search_fields ?? array() );
 		$facet->set_display_type( $display_type );
 		$facet->set_type( xfacets_map_display_type_to_ui_facet_type( $display_type ) );
-		$facet->set_show_when( $post_facet['show_when'] ?? 'always' );
-		$facet->set_show_see_more( $post_facet['show_see_more'] == 'true' );
-		$facet->set_limit_visible_terms( $post_facet['limit_visible_terms'] );
+		$facet->set_show_when( '' !== $show_when ? $show_when : 'always' );
+		$facet->set_show_see_more( $show_see_more );
+		$facet->set_limit_visible_terms( $limit_visible_terms );
 		// The layout first: buttons show text labels only, so a facet stored with buttons never
 		// stores the exclusion or swatch opt-in as on, even when a file or request posts both. Only
 		// a facet that supports buttons stores them; older files without the key import as a list.
-		$facet->set_value_layout( $facet->supports_value_layout() ? ( $post_facet['value_layout'] ?? '' ) : '' );
+		$facet->set_value_layout( $facet->supports_value_layout() ? $value_layout : '' );
 		$buttons = $facet->is_button_layout();
 		// After the type is known: a facet that cannot offer exclusion never stores it as on, so a
 		// later display-type change cannot resurrect it. Files exported before the option existed
 		// carry no key and import with it off.
-		$facet->set_enable_exclude( $facet->supports_value_exclusion() && ! $buttons ? ( $post_facet['enable_exclude'] ?? false ) : false );
+		$facet->set_enable_exclude( $facet->supports_value_exclusion() && ! $buttons ? $enable_exclude : false );
 		// The same rule for swatches: only a checkbox or radio list over a product attribute or a
 		// meta field stores the opt-in; older files without the key import with it off. Turning it
 		// off never touches the shared swatch library.
-		$facet->set_use_swatches( $facet->supports_swatches() && ! $buttons ? ( $post_facet['use_swatches'] ?? false ) : false );
+		$facet->set_use_swatches( $facet->supports_swatches() && ! $buttons ? $use_swatches : false );
 
 		// Only when the caller states one. `jsonSerialize()` exports `order`, so an import used to
 		// drop it here and bring every facet back at 0 — the admin then had to redo the whole
 		// drag order by hand. The facet editor's payload carries the facet's current order, so
 		// reading it is also correct for a plain edit; a caller that omits it keeps what is stored
 		// rather than being silently sent to the top of the list.
-		if ( isset( $post_facet['order'] ) ) {
+		if ( isset( $post_facet['order'] ) && is_scalar( $post_facet['order'] ) ) {
 			$facet->set_order( (int) $post_facet['order'] );
 		}
 	}
@@ -1056,15 +1077,16 @@ class XFacets_Admin_Filter_Forms {
 	 */
 	public static function ajax_edit_filter_form() {
 		if ( ! current_user_can( 'manage_options' ) || ! isset( $_POST['_xfacets_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_xfacets_nonce'] ) ), 'xfacets-filter-forms-edit' ) ) {
-			wp_send_json_success(
+			wp_send_json_error(
 				array(
 					'err'           => true,
 					'error_message' => __( 'Invalid security. Please reload the page and try again.', 'xfacets' ),
-				)
+				),
+				403
 			);
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Individual filter_form fields are sanitized below.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Individual filter_form fields are strictly sanitized below.
 		$post_filter_form = isset( $_POST['filter_form'] ) && is_array( $_POST['filter_form'] ) ? wp_unslash( $_POST['filter_form'] ) : array();
 
 		$filter_form = self::posted_site_form( $post_filter_form['id'] ?? null );
@@ -1076,18 +1098,30 @@ class XFacets_Admin_Filter_Forms {
 				)
 			);
 		}
-		$filter_form->set_name( isset( $post_filter_form['name'] ) ? sanitize_text_field( (string) $post_filter_form['name'] ) : '' );
+		$sanitized_name = isset( $post_filter_form['name'] ) && is_scalar( $post_filter_form['name'] )
+			? sanitize_text_field( (string) $post_filter_form['name'] )
+			: '';
+		$filter_form->set_name( $sanitized_name );
 
-		$form_settings = array(
-			'display_filter_collapse' => isset( $post_filter_form['display_filter_collapse'] ) ? sanitize_text_field( (string) $post_filter_form['display_filter_collapse'] ) : '',
+		$display_filter_collapse = isset( $post_filter_form['display_filter_collapse'] ) && is_scalar( $post_filter_form['display_filter_collapse'] )
+			? sanitize_text_field( (string) $post_filter_form['display_filter_collapse'] )
+			: '';
+		$form_settings           = array(
+			'display_filter_collapse' => $display_filter_collapse,
 		);
 
 		$filter_form->set_settings( $form_settings );
 		$filter_form->save();
 
-		$post_filter_form['id'] = $filter_form->get_id();
-
-		wp_send_json_success( array( 'filter_form' => $post_filter_form ) );
+		wp_send_json_success(
+			array(
+				'filter_form' => array(
+					'id'                      => $filter_form->get_id(),
+					'name'                    => $sanitized_name,
+					'display_filter_collapse' => $display_filter_collapse,
+				),
+			)
+		);
 	}
 
 	/**
@@ -1098,11 +1132,12 @@ class XFacets_Admin_Filter_Forms {
 	 */
 	public static function ajax_filter_forms_delete_facet() {
 		if ( ! current_user_can( 'manage_options' ) || ! isset( $_POST['_xfacets_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_xfacets_nonce'] ) ), 'xfacets-filter-forms-edit' ) ) {
-			wp_send_json_success(
+			wp_send_json_error(
 				array(
 					'err'           => true,
 					'error_message' => __( 'Invalid security. Please reload the page and try again.', 'xfacets' ),
-				)
+				),
+				403
 			);
 		}
 
@@ -1141,11 +1176,12 @@ class XFacets_Admin_Filter_Forms {
 	 */
 	public static function ajax_update_facets_order() {
 		if ( ! current_user_can( 'manage_options' ) || ! isset( $_POST['_xfacets_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_xfacets_nonce'] ) ), 'xfacets' ) ) {
-			wp_send_json_success(
+			wp_send_json_error(
 				array(
 					'err'           => true,
 					'error_message' => __( 'Invalid security. Please reload the page and try again.', 'xfacets' ),
-				)
+				),
+				403
 			);
 		}
 
@@ -1231,11 +1267,12 @@ class XFacets_Admin_Filter_Forms {
 	 */
 	public static function ajax_map_facet_source_to_display_type() {
 		if ( ! current_user_can( 'manage_options' ) || ! isset( $_POST['_xfacets_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_xfacets_nonce'] ) ), 'xfacets-filter-forms-edit' ) ) {
-			wp_send_json_success(
+			wp_send_json_error(
 				array(
 					'err'           => true,
 					'error_message' => __( 'Invalid security. Please reload the page and try again.', 'xfacets' ),
-				)
+				),
+				403
 			);
 		}
 

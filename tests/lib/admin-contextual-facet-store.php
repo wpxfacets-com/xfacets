@@ -15,6 +15,7 @@
 declare(strict_types=1);
 
 define( 'ABSPATH', dirname( __DIR__, 2 ) . '/' );
+define( 'XFACETS_ALLOW_CLI_IMPORT_FILES', true );
 define( 'XFacets_VERSION', '9.9.9-test' );
 define( 'WC_VERSION', '9.0.0' );
 
@@ -144,6 +145,10 @@ function sanitize_text_field( $value ) {
 	return trim( (string) $value );
 }
 
+function sanitize_key( $key ) {
+	return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) );
+}
+
 function add_action( ...$args ) {}
 
 function apply_filters( $hook, $value, ...$args ) {
@@ -182,6 +187,11 @@ function wp_die( $message = '', $title = '', $args = array() ) {
 }
 
 function wp_send_json_success( $data ) {
+	$GLOBALS['xft213a_json'] = $data;
+	throw new XFT213A_Exit( 'json' );
+}
+
+function wp_send_json_error( $data = null, $status_code = null ) {
 	$GLOBALS['xft213a_json'] = $data;
 	throw new XFT213A_Exit( 'json' );
 }

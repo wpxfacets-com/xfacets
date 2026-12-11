@@ -273,6 +273,45 @@
             ]
         },
         {
+            "name": "xfacets_api_base",
+            "type": "filter",
+            "stability": "internal",
+            "backend": [
+                "none"
+            ],
+            "surface": [
+                "any"
+            ],
+            "summary": "Filters the control-plane API origin used for licensing and managed slot calls.",
+            "description": "Read whenever the plugin calls the wpxfacets.com control plane. The `XFACETS_API_BASE` constant, when defined, replaces the production default before the filter runs. The value is validated by `is_valid_api_base()` before any request is sent.",
+            "params": [
+                {
+                    "type": "string",
+                    "name": "$base",
+                    "description": "API base URL."
+                }
+            ],
+            "return": {
+                "type": "string",
+                "description": "API base URL."
+            },
+            "since": "0.2.0",
+            "source_since": {
+                "version": "0.2.0",
+                "commit": "897d997e"
+            },
+            "deprecated": null,
+            "sites": [
+                {
+                    "file": "includes/controllers/class-xfacets-control-plane-client.php",
+                    "symbol": "XFacets_Control_Plane_Client::get_api_base",
+                    "arguments": 1,
+                    "documentation": "contract",
+                    "active": true
+                }
+            ]
+        },
+        {
             "name": "xfacets_catalog_language_adapter",
             "type": "filter",
             "stability": "advanced",
@@ -1794,6 +1833,45 @@
             ]
         },
         {
+            "name": "xfacets_search_analytics_visitor_consent",
+            "type": "filter",
+            "stability": "public",
+            "backend": [
+                "none"
+            ],
+            "surface": [
+                "page"
+            ],
+            "summary": "Filters whether the current storefront visitor may be included in Search Analytics.",
+            "description": "Runs on an otherwise eligible first-paint storefront search before any term leaves the site. Deliberately receives no search terms. Return false to refuse a visitor your consent tool has not cleared; the filter cannot override a WP Consent API refusal.",
+            "params": [
+                {
+                    "type": "bool",
+                    "name": "$consent",
+                    "description": "The WP Consent API's statistics answer, or true when it is absent."
+                }
+            ],
+            "return": {
+                "type": "bool",
+                "description": "False to refuse."
+            },
+            "since": "0.2.0",
+            "source_since": {
+                "version": "0.2.0",
+                "commit": "897d997e"
+            },
+            "deprecated": null,
+            "sites": [
+                {
+                    "file": "includes/search-analytics/class-xfacets-search-analytics-policy.php",
+                    "symbol": "XFacets_Search_Analytics_Policy::visitor_consent",
+                    "arguments": 1,
+                    "documentation": "contract",
+                    "active": true
+                }
+            ]
+        },
+        {
             "name": "xfacets_search_bar_is_available",
             "type": "filter",
             "stability": "advanced",
@@ -2901,45 +2979,6 @@
                     "active": true
                 }
             ]
-        },
-        {
-            "name": "xfs_api_base",
-            "type": "filter",
-            "stability": "internal",
-            "backend": [
-                "none"
-            ],
-            "surface": [
-                "any"
-            ],
-            "summary": "Filters the control-plane API origin used for updates, licensing and managed slot calls.",
-            "description": "Read whenever the plugin calls the wpxfacets.com control plane. The `XFACETS_API_BASE` constant, when defined, replaces the production default before the filter runs. The value is not validated, and the requests it addresses carry site credentials. The name keeps the control-plane `xfs_` prefix.",
-            "params": [
-                {
-                    "type": "string",
-                    "name": "$base",
-                    "description": "API base URL."
-                }
-            ],
-            "return": {
-                "type": "string",
-                "description": "API base URL."
-            },
-            "since": "Unknown",
-            "source_since": {
-                "version": "1.0.0",
-                "commit": "b3661452"
-            },
-            "deprecated": null,
-            "sites": [
-                {
-                    "file": "includes/controllers/class-xfacets-control-plane-client.php",
-                    "symbol": "XFacets_Control_Plane_Client::get_api_base",
-                    "arguments": 1,
-                    "documentation": "contract",
-                    "active": true
-                }
-            ]
         }
     ],
     "inherited": [
@@ -3286,12 +3325,6 @@
             "type": "action",
             "file": "templates/shortcodes/search-results.php",
             "symbol": ""
-        },
-        {
-            "name": "woocommerce_taxonomy_objects_product_cat",
-            "type": "filter",
-            "file": "includes/class-xfacets-install.php",
-            "symbol": "XFacets_Install::register_taxonomies"
         },
         {
             "name": "wp_search_stopwords",
