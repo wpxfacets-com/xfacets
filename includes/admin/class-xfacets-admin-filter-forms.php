@@ -1042,8 +1042,8 @@ class XFacets_Admin_Filter_Forms {
 	 * @return array|WP_Error|null Canonical rows for a Search facet, null for any other facet type.
 	 */
 	public static function canonicalize_posted_search_fields( $post_facet ) {
-		$source       = (string) ( $post_facet['source'] ?? '' );
-		$display_type = (string) ( $post_facet['display_type'] ?? '' );
+		$source       = isset( $post_facet['source'] ) && is_scalar( $post_facet['source'] ) ? sanitize_key( (string) $post_facet['source'] ) : '';
+		$display_type = isset( $post_facet['display_type'] ) && is_scalar( $post_facet['display_type'] ) ? sanitize_key( (string) $post_facet['display_type'] ) : '';
 		if ( XFacets_Enum_Facet_Source::SEARCH_FIELDS !== $source && XFacets_Enum_Facet_Display_Type::SEARCH !== $display_type ) {
 			return null;
 		}

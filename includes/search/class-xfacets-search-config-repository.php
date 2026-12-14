@@ -431,10 +431,28 @@ class XFacets_Search_Config_Repository {
 				}
 			}
 
-			$source       = trim( $field['source'] );
-			$source_value = trim( $field['source_value'] );
-			$match        = trim( $field['match'] );
-			$valid        = $this->registry->validate( $source, $source_value );
+			$raw_source = trim( $field['source'] );
+			$source     = sanitize_key( $raw_source );
+			if ( '' === $source || $source !== $raw_source ) {
+				return $this->row_error( 'invalid_search_field_source', __( 'The selected source cannot be used for full-text search.', 'xfacets' ), $index );
+			}
+
+			$raw_source_value = trim( $field['source_value'] );
+			$source_value     = sanitize_text_field( $raw_source_value );
+			if ( '' === $source_value ) {
+				return $this->row_error( 'empty_source_value', __( 'Choose a source value.', 'xfacets' ), $index );
+			}
+			if ( $source_value !== $raw_source_value ) {
+				return $this->row_error( 'invalid_search_field_value', __( 'The search field value contains unsupported characters.', 'xfacets' ), $index );
+			}
+
+			$raw_match = trim( $field['match'] );
+			$match     = sanitize_key( $raw_match );
+			if ( $match !== $raw_match ) {
+				return $this->row_error( 'invalid_search_field_match', __( 'Choose Text, Exact or Prefix matching.', 'xfacets' ), $index );
+			}
+
+			$valid = $this->registry->validate( $source, $source_value );
 			if ( ! is_wp_error( $valid ) ) {
 				$valid = $this->registry->validate_match( $source, $source_value, $match );
 			}

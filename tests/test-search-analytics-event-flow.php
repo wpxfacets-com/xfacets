@@ -196,7 +196,11 @@ namespace {
 			),
 		);
 		$GLOBALS['xfacets_test_transients']   = array();
-		$GLOBALS['xfacets_test_filters']      = array();
+		$GLOBALS['xfacets_test_filters']      = array(
+			'xfacets_search_analytics_visitor_consent' => array(
+				static fn() => true,
+			),
+		);
 		$GLOBALS['xfacets_test_capabilities'] = array();
 		$_SERVER['REMOTE_ADDR']               = '192.0.2.10';
 	}
@@ -447,7 +451,7 @@ namespace {
 	};
 
 	$tests['search_analytics_policy_honors_wp_consent_api_and_visitor_consent_filter'] = static function (): void {
-		xfacets_event_true( XFacets_Search_Analytics_Policy::integration_allows( false, null ), 'Without WP Consent API installed, integration_allows must not refuse.' );
+		xfacets_event_true( ! XFacets_Search_Analytics_Policy::integration_allows( false, null ), 'Without WP Consent API installed, integration_allows must fail closed.' );
 		xfacets_event_true( XFacets_Search_Analytics_Policy::integration_allows( true, true ), 'Granted WP Consent API statistics consent must be allowed.' );
 		xfacets_event_true( ! XFacets_Search_Analytics_Policy::integration_allows( true, false ), 'Denied WP Consent API statistics consent must be refused.' );
 		xfacets_event_true( ! XFacets_Search_Analytics_Policy::integration_allows( true, null ), 'Null WP Consent API statistics answer must be refused.' );
@@ -456,6 +460,21 @@ namespace {
 		$policy    = new XFacets_Search_Analytics_Policy();
 		$candidate = new XFacets_Search_Analytics_Candidate( 'boots', 'en_US', '550e8400-e29b-41d4-a716-446655440099', 1, 0 );
 
+		// Without WP Consent API and without an explicit opt-in filter, recording must fail closed.
+		$GLOBALS['xfacets_test_filters'] = array();
+		$default_refused = $policy->check( $candidate );
+		xfacets_event_true( is_wp_error( $default_refused ), 'Policy must fail closed when WP Consent API is absent and no consent filter grants consent.' );
+		xfacets_event_same( 'xfacets_search_analytics_no_consent', $default_refused->get_error_code(), 'Fail-closed consent returned the wrong error code.' );
+
+		// Non-boolean truthy filter values must still fail closed.
+		$GLOBALS['xfacets_test_filters']['xfacets_search_analytics_visitor_consent'] = array(
+			static fn() => '1',
+		);
+		$truthy_refused = $policy->check( $candidate );
+		xfacets_event_true( is_wp_error( $truthy_refused ), 'Non-boolean truthy visitor consent filter must fail closed.' );
+		xfacets_event_same( 'xfacets_search_analytics_no_consent', $truthy_refused->get_error_code(), 'Non-boolean consent returned the wrong error code.' );
+
+		// Explicit false must refuse.
 		$GLOBALS['xfacets_test_filters']['xfacets_search_analytics_visitor_consent'] = array(
 			static fn() => false,
 		);
@@ -463,8 +482,11 @@ namespace {
 		xfacets_event_true( is_wp_error( $refused ), 'Visitor consent veto did not block recording.' );
 		xfacets_event_same( 'xfacets_search_analytics_no_consent', $refused->get_error_code(), 'Visitor consent veto returned the wrong error code.' );
 
-		$GLOBALS['xfacets_test_filters'] = array();
-		xfacets_event_same( true, $policy->check( $candidate ), 'Policy did not allow recording after removing visitor consent veto.' );
+		// Explicit strict true grants consent.
+		$GLOBALS['xfacets_test_filters']['xfacets_search_analytics_visitor_consent'] = array(
+			static fn() => true,
+		);
+		xfacets_event_same( true, $policy->check( $candidate ), 'Policy did not allow recording when visitor consent filter returned strict true.' );
 	};
 
 	$failures = 0;

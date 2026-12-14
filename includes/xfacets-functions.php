@@ -255,8 +255,11 @@ function xfacets_get_default_filter_form_id() {
  * The ID of the site's Filters: the one saved filter form that every storefront listing, the
  * shortcode, the block, the PHP helper, REST refinements and the admin editor use.
  *
+ * This single shared Filters architecture applies identically to all installations (both Free and
+ * Managed Elasticsearch); there is no license or paid tier that enables multiple filter forms.
  * It is the configured default filter form, and only while that form exists. Other saved forms
- * are historical data: they are kept, but no storefront or admin path selects them.
+ * are historical records from pre-0.1.21 releases: they are kept intact in storage, but no
+ * storefront or admin path selects them.
  *
  * @return int The configured default form's ID, or 0 when none is configured or it was deleted.
  */
@@ -270,9 +273,10 @@ function xfacets_get_site_filter_form_id() {
  * Resolve a legacy `form-id` (shortcode attribute or `xfacets_filter_form()` argument) to the
  * site's Filters.
  *
- * Omitted, empty or `0`, and the configured default form's own ID, name the site's Filters.
- * Anything else — another saved form, a missing or deleted ID, a malformed value — is refused:
- * it never selects that form and never silently stands in for the site's Filters.
+ * All installations use a single shared Filters configuration (no plan or license unlocks
+ * multiple filter forms). Omitted, empty or `0`, and the configured default form's own ID, name
+ * the site's Filters. Anything else — a legacy pre-0.1.21 form ID, a missing or deleted ID, or a
+ * malformed value — is refused so it never silently stands in for the site's Filters.
  *
  * @param mixed $requested Requested form ID.
  * @return int|WP_Error The site's Filters ID; `xfacets_filter_form_unsupported` for a reference to

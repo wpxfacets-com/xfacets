@@ -11,6 +11,7 @@ namespace {
 	define( 'ABSPATH', dirname( __DIR__, 4 ) . '/' );
 
 	$GLOBALS['xfacets_test_created'] = array();
+	$GLOBALS['xfacets_test_filters'] = array();
 
 	class WP_Error {
 		private string $code;
@@ -47,6 +48,10 @@ namespace {
 	}
 
 	function apply_filters( $hook, $value, ...$args ) {
+		foreach ( $GLOBALS['xfacets_test_filters'][ $hook ] ?? array() as $callback ) {
+			$value = $callback( $value, ...$args );
+		}
+
 		return $value;
 	}
 
@@ -154,6 +159,7 @@ namespace XFacets\Tests {
 
 	$tests['valid_search_facet_saves_its_canonical_fields'] = static function (): void {
 		$GLOBALS['xfacets_test_created'] = array();
+	$GLOBALS['xfacets_test_filters'] = array();
 		$facet = \XFacets_Admin_Filter_Forms::save_posted_facet( posted(), 7 );
 
 		xfacets_false( is_wp_error( $facet ), 'A valid Search facet was rejected.' );
@@ -176,6 +182,7 @@ namespace XFacets\Tests {
 		);
 		foreach ( $cases as $label => $overrides ) {
 			$GLOBALS['xfacets_test_created'] = array();
+	$GLOBALS['xfacets_test_filters'] = array();
 			xfacets_true( is_wp_error( \XFacets_Admin_Filter_Forms::save_posted_facet( posted( $overrides ), 7 ) ), "{$label}: the invalid Search facet was accepted." );
 			xfacets_same( array(), $GLOBALS['xfacets_test_created'], "{$label}: nothing may be built or saved." );
 		}
@@ -183,6 +190,7 @@ namespace XFacets\Tests {
 
 	$tests['other_facet_types_store_no_search_fields'] = static function (): void {
 		$GLOBALS['xfacets_test_created'] = array();
+	$GLOBALS['xfacets_test_filters'] = array();
 		$facet = \XFacets_Admin_Filter_Forms::save_posted_facet(
 			posted( array( 'source' => 'taxonomy', 'display_type' => 'checkbox', 'source_value' => array( 'taxonomy' => 'product_cat' ) ) ),
 			7
@@ -190,6 +198,50 @@ namespace XFacets\Tests {
 
 		xfacets_same( array(), $facet->props['search_fields'], 'A non-Search facet clears any field list.' );
 		xfacets_same( 'product_cat', $facet->props['source_value'], 'Its source value is saved as before.' );
+	};
+
+	$tests['unsanitized_search_fields_are_rejected_before_extension_filter'] = static function (): void {
+		$filter_calls = 0;
+		$GLOBALS['xfacets_test_filters']['xfacets_validate_search_field'] = array(
+			static function ( $result, $source, $source_value ) use ( &$filter_calls ) {
+				++$filter_calls;
+
+				return 'custom_source' === $source && 'supplier_code' === $source_value ? true : $result;
+			},
+		);
+
+		$hostile_cases = array(
+			'html source'       => array( 'source' => '<script>x</script>', 'source_value' => 'supplier_code', 'weight' => '2', 'match' => 'text' ),
+			'uppercase source'  => array( 'source' => 'Custom_Source', 'source_value' => 'supplier_code', 'weight' => '2', 'match' => 'text' ),
+			'script value'      => array( 'source' => 'custom_source', 'source_value' => '<script>alert(1)</script>', 'weight' => '2', 'match' => 'text' ),
+			'html in value'     => array( 'source' => 'custom_source', 'source_value' => 'supplier<b>code</b>', 'weight' => '2', 'match' => 'text' ),
+			'uppercase match'   => array( 'source' => 'custom_source', 'source_value' => 'supplier_code', 'weight' => '2', 'match' => 'TEXT' ),
+		);
+		foreach ( $hostile_cases as $label => $row ) {
+			$GLOBALS['xfacets_test_created'] = array();
+			$result                          = \XFacets_Admin_Filter_Forms::save_posted_facet( posted( array( 'search_fields' => array( $row ) ) ), 7 );
+			xfacets_true( is_wp_error( $result ), "{$label}: unsanitized search field was accepted." );
+			xfacets_same( array(), $GLOBALS['xfacets_test_created'], "{$label}: unsanitized search field created a facet." );
+		}
+		xfacets_same( 0, $filter_calls, 'Hostile search field inputs must be rejected before reaching xfacets_validate_search_field.' );
+
+		// A clean extension source/value reaches the filter and saves cleanly.
+		$GLOBALS['xfacets_test_created'] = array();
+		$clean                           = \XFacets_Admin_Filter_Forms::save_posted_facet(
+			posted(
+				array(
+					'search_fields' => array(
+						array( 'source' => 'custom_source', 'source_value' => 'supplier_code', 'weight' => '3', 'match' => 'text' ),
+					),
+				)
+			),
+			7
+		);
+		xfacets_false( is_wp_error( $clean ), 'A clean extension search field was rejected.' );
+		xfacets_same( 1, $filter_calls, 'A clean extension source must invoke xfacets_validate_search_field.' );
+		xfacets_same( 'supplier_code', $clean->props['search_fields'][0]['source_value'], 'The sanitized extension source value must be saved.' );
+
+		$GLOBALS['xfacets_test_filters'] = array();
 	};
 
 	xfacets_run( $tests, 'admin Search facet field tests' );

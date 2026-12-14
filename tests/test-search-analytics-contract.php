@@ -172,6 +172,7 @@ $tests['state_accepts_only_query_free_operational_fields'] = static function ():
 
 $tests['policy_fails_closed_and_consumes_markers_request_locally'] = static function (): void {
 	$GLOBALS['xfacets_test_options'] = array();
+	$GLOBALS['xfacets_test_filters'] = array();
 	$state  = new XFacets_Search_Analytics_State();
 	$policy = new XFacets_Search_Analytics_Policy( $state );
 	$valid  = xfacets_test_candidate();
@@ -179,9 +180,15 @@ $tests['policy_fails_closed_and_consumes_markers_request_locally'] = static func
 	xfacets_error(  $policy->check( $valid ), 'xfacets_search_analytics_disabled', 'Disabled analytics must reject every candidate.' );
 	$state->update( array( 'enabled' => true, 'notice_version' => XFacets_Search_Analytics_State::NOTICE_VERSION ) );
 	xfacets_test_enable_managed_main();
-	xfacets_same(  true, $policy->check( $valid ), 'A valid first-page storefront commit must be eligible.' );
+	xfacets_error(  $policy->check( $valid ), 'xfacets_search_analytics_no_consent', 'Without WP Consent API or explicit opt-in consent, analytics must fail closed.' );
+
+	$GLOBALS['xfacets_test_filters']['xfacets_search_analytics_visitor_consent'] = array(
+		static fn() => true,
+	);
+	xfacets_same(  true, $policy->check( $valid ), 'A valid first-page storefront commit with visitor consent must be eligible.' );
 	xfacets_same(  true, $policy->consume( $valid ), 'The first request-local marker consumption must pass.' );
 	xfacets_error(  $policy->consume( $valid ), 'xfacets_search_analytics_duplicate_marker', 'The same request-local marker must not be consumed twice.' );
+	$GLOBALS['xfacets_test_filters'] = array();
 };
 
 $tests['policy_rejects_non_commit_request_shapes'] = static function (): void {
@@ -207,6 +214,9 @@ $tests['policy_rejects_non_commit_request_shapes'] = static function (): void {
 	xfacets_error(  $policy->check( xfacets_test_candidate() ), 'xfacets_search_analytics_merchant_user', 'Merchant searches must be excluded.' );
 	$GLOBALS['xfacets_test_capabilities'] = array();
 
+	$GLOBALS['xfacets_test_filters']['xfacets_search_analytics_visitor_consent'] = array(
+		static fn() => true,
+	);
 	$GLOBALS['xfacets_test_filters']['xfacets_search_analytics_should_record'] = array(
 		static fn() => false,
 	);

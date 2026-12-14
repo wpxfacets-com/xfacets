@@ -285,6 +285,12 @@ class XFacets_Search_Field_Registry {
 					: new WP_Error( 'invalid_product_attribute', __( 'The product attribute is not available for indexed products.', 'xfacets' ) );
 		}
 
+		$sanitized_source = sanitize_key( $source );
+		$sanitized_value  = sanitize_text_field( $source_value );
+		if ( '' === $sanitized_source || $sanitized_source !== $source || '' === $sanitized_value || $sanitized_value !== $source_value ) {
+			return new WP_Error( 'invalid_search_field_source', __( 'The selected source cannot be used for full-text search.', 'xfacets' ) );
+		}
+
 		/**
 		 * Filters the validation result of a search field whose source is not built in.
 		 *

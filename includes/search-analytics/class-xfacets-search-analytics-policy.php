@@ -111,23 +111,33 @@ final class XFacets_Search_Analytics_Policy {
 	/**
 	 * Whether visitor consent allows recording the current storefront search request.
 	 *
-	 * When the WP Consent API plugin is active, its `statistics` category decides via
-	 * `wp_has_consent( 'statistics' )`. Sites using another consent tool may refuse collection
-	 * for a visitor by returning false from `xfacets_search_analytics_visitor_consent`.
-	 * Both checks are vetoes: either one refuses, and the filter cannot override an API refusal.
+	 * Fails closed by default: no search terms are recorded for analytics without explicit visitor
+	 * consent. When the WP Consent API plugin is active, its `statistics` category decides via
+	 * `wp_has_consent( 'statistics' )` and the filter cannot override an API refusal. When the
+	 * WP Consent API plugin is absent, the default is `false` and recording occurs only when a
+	 * site's consent integration explicitly returns `true` from
+	 * `xfacets_search_analytics_visitor_consent`.
 	 *
 	 * @return bool
 	 */
 	public static function visitor_consent(): bool {
-		$api     = function_exists( 'wp_has_consent' );
-		$consent = self::integration_allows( $api, $api ? wp_has_consent( 'statistics' ) : null );
+		$api = function_exists( 'wp_has_consent' );
+		if ( $api ) {
+			if ( ! self::integration_allows( true, wp_has_consent( 'statistics' ) ) ) {
+				return false;
+			}
+			$default = true;
+		} else {
+			$default = self::integration_allows( false, null );
+		}
 
 		/**
-		 * Filters whether the current storefront visitor may be included in Search Analytics.
+		 * Filters whether the current storefront visitor has consented to Search Analytics.
 		 *
 		 * Runs on an otherwise eligible first-paint storefront search before any term leaves the
-		 * site. Deliberately receives no search terms. Return false to refuse a visitor your
-		 * consent tool has not cleared; the filter cannot override a WP Consent API refusal.
+		 * site. Deliberately receives no search terms. Fails closed when the WP Consent API is
+		 * absent (default `false`); only an exact `true` allows recording, and the filter cannot
+		 * override a WP Consent API refusal.
 		 *
 		 * @since 0.2.0
 		 * @xfacets-stability public
@@ -135,26 +145,26 @@ final class XFacets_Search_Analytics_Policy {
 		 * @xfacets-surface page
 		 * @xfacets-source-since 0.2.0 897d997e
 		 *
-		 * @param bool $consent The WP Consent API's statistics answer, or true when it is absent.
-		 * @return bool False to refuse.
+		 * @param bool $consent `true` when the WP Consent API granted `statistics` consent, or `false` when it is absent.
+		 * @return bool Strictly `true` to allow recording.
 		 */
 		$filtered = function_exists( 'apply_filters' )
-			? apply_filters( 'xfacets_search_analytics_visitor_consent', $consent )
-			: $consent;
+			? apply_filters( 'xfacets_search_analytics_visitor_consent', $default )
+			: $default;
 
-		return $consent && false !== $filtered;
+		return true === $filtered;
 	}
 
 	/**
-	 * Pure WP Consent API decision: without the API nothing refuses; with it, `statistics`
-	 * consent must be explicitly granted (`true`).
+	 * Pure WP Consent API decision: fails closed unless the WP Consent API is active and
+	 * `statistics` consent is explicitly granted (`true`).
 	 *
 	 * @param bool  $api_present Whether `wp_has_consent()` exists.
 	 * @param mixed $native      Result of `wp_has_consent( 'statistics' )` when present.
 	 * @return bool
 	 */
 	public static function integration_allows( bool $api_present, $native ): bool {
-		return ! $api_present || true === $native;
+		return $api_present && true === $native;
 	}
 
 	private function is_valid_marker( string $marker ): bool {

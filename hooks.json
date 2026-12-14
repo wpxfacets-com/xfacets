@@ -1842,18 +1842,18 @@
             "surface": [
                 "page"
             ],
-            "summary": "Filters whether the current storefront visitor may be included in Search Analytics.",
-            "description": "Runs on an otherwise eligible first-paint storefront search before any term leaves the site. Deliberately receives no search terms. Return false to refuse a visitor your consent tool has not cleared; the filter cannot override a WP Consent API refusal.",
+            "summary": "Filters whether the current storefront visitor has consented to Search Analytics.",
+            "description": "Runs on an otherwise eligible first-paint storefront search before any term leaves the site. Deliberately receives no search terms. Fails closed when the WP Consent API is absent (default `false`); only an exact `true` allows recording, and the filter cannot override a WP Consent API refusal.",
             "params": [
                 {
                     "type": "bool",
                     "name": "$consent",
-                    "description": "The WP Consent API's statistics answer, or true when it is absent."
+                    "description": "`true` when the WP Consent API granted `statistics` consent, or `false` when it is absent."
                 }
             ],
             "return": {
                 "type": "bool",
-                "description": "False to refuse."
+                "description": "Strictly `true` to allow recording."
             },
             "since": "0.2.0",
             "source_since": {
