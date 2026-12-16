@@ -105,7 +105,27 @@ return array(
 	'Cancel'                                               => __( 'Cancel', 'xfacets' ),
 	'Save'                                                 => __( 'Save', 'xfacets' ),
 
+	// Quick start.
+	'Quick start'                                          => __( 'Quick start', 'xfacets' ),
+	'Your store filters are ready to try'                  => __( 'Your store filters are ready to try', 'xfacets' ),
+	'Documentation'                                        => __( 'Documentation', 'xfacets' ),
+	'Dismiss'                                              => __( 'Dismiss', 'xfacets' ),
+	'Starter filters created'                              => __( 'Starter filters created', 'xfacets' ),
+	'XFacets added starter filters using standard WooCommerce data. Rename, reorder, or delete any of them below — and explore Swatches or Popular Facets in the tabs above.' => __( 'XFacets added starter filters using standard WooCommerce data. Rename, reorder, or delete any of them below — and explore Swatches or Popular Facets in the tabs above.', 'xfacets' ),
+	'Add filters to a page'                                => __( 'Add filters to a page', 'xfacets' ),
+	'Create a private draft page with the Filter Form and Search Results blocks arranged in two columns, or add them to your existing Shop page.' => __( 'Create a private draft page with the Filter Form and Search Results blocks arranged in two columns, or add them to your existing Shop page.', 'xfacets' ),
+	'Create draft filter page'                             => __( 'Create draft filter page', 'xfacets' ),
+	'Creating…'                                            => __( 'Creating…', 'xfacets' ),
+	'Edit Shop page'                                       => __( 'Edit Shop page', 'xfacets' ),
+	'Safe to try — creates a private Draft and never modifies existing pages.' => __( 'Safe to try — creates a private Draft and never modifies existing pages.', 'xfacets' ),
+	'Could not create the draft page. Please try again.'   => __( 'Could not create the draft page. Please try again.', 'xfacets' ),
+
 	// How to use.
+	'Block Editor'                                         => __( 'Block Editor', 'xfacets' ),
+	'Recommended'                                          => __( 'Recommended', 'xfacets' ),
+	'XFacets Filter Form'                                  => __( 'XFacets Filter Form', 'xfacets' ),
+	'XFacets Search Results'                               => __( 'XFacets Search Results', 'xfacets' ),
+	'Insert both blocks in any page or template with the WordPress Block Editor.' => __( 'Insert both blocks in any page or template with the WordPress Block Editor.', 'xfacets' ),
 	'Shortcode'                                            => __( 'Shortcode', 'xfacets' ),
 	'PHP function'                                         => __( 'PHP function', 'xfacets' ),
 	'Copy'                                                 => __( 'Copy', 'xfacets' ),

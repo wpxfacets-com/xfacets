@@ -87,6 +87,14 @@
 			</Alert>
 			<QueryBudgetNotice v-if="serverState.filter_form.id" :initial="state.query_budget" :form-id="serverState.filter_form.id" />
 
+			<QuickStartCard
+				v-if="quickStartVisible"
+				:quick-start="config.quick_start"
+				:ajax-url="config.ajax_url"
+				:t="t"
+				@dismissed="quickStartVisible = false"
+			/>
+
 			<HowToUse v-if="serverState.filter_form.id" />
 
 			<div class="xkit-facets-head">
@@ -213,6 +221,7 @@ import PageHeader from '@/components/admin/PageHeader.vue'
 import FacetsTable from '@/components/admin/FacetsTable.vue'
 import FacetModal from '@/components/admin/FacetModal.vue'
 import HowToUse from '@/components/admin/HowToUse.vue'
+import QuickStartCard from '@/components/admin/QuickStartCard.vue'
 import TabPanel from '@/components/admin/TabPanel.vue'
 import Tabs from '@/components/admin/Tabs.vue'
 import FacetUsageTab from '@/apps/admin/elastic-server/FacetUsageTab.vue'
@@ -235,6 +244,7 @@ provide( ADMIN_CONFIG_KEY, props.config )
 // The root provides the config and so cannot inject it: it reads its own props.
 const t = ( key ) => props.config.i18n?.[ key ] ?? key
 const isFreeMode = computed( () => props.config.navigation?.plan === 'free' )
+const quickStartVisible = ref( Boolean( props.config.quick_start?.visible ) )
 
 // A blank facet with every source_value key that has an editor control pre-populated, so
 // v-model targets always exist regardless of which source is later chosen. A Search facet has

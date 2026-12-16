@@ -48,9 +48,7 @@ namespace {
 		return $text;
 	}
 
-	function esc_html__( $text, $domain = null ) {
-		return $text;
-	}
+	require_once __DIR__ . '/lib/wp-sanitize-stubs.php';
 
 	function is_wp_error( $value ) {
 		return $value instanceof WP_Error;
@@ -58,14 +56,6 @@ namespace {
 
 	function wp_unslash( $value ) {
 		return is_string( $value ) ? stripslashes( $value ) : $value;
-	}
-
-	function sanitize_text_field( $value ) {
-		return (string) $value;
-	}
-
-	function sanitize_key( $key ) {
-		return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) );
 	}
 
 	function absint( $value ) {

@@ -36,18 +36,13 @@ function __( $value ) { return $value; }
 function is_wp_error( $value ) { return $value instanceof WP_Error; }
 function get_locale() { return $GLOBALS['xfacets_test_determine_locale']; }
 function determine_locale() { return $GLOBALS['xfacets_test_determine_locale']; }
-function sanitize_key( $value ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $value ) ); }
-function esc_attr( $value ) { return htmlspecialchars( (string) $value, ENT_QUOTES ); }
-function esc_html( $value ) { return htmlspecialchars( (string) $value, ENT_QUOTES ); }
-function esc_url( $value ) { return (string) $value; }
-function esc_url_raw( $value ) { return (string) $value; }
+require_once __DIR__ . '/lib/wp-sanitize-stubs.php';
 function wp_json_encode( $value ) { return json_encode( $value ); }
 function wp_parse_url( $url ) { return parse_url( $url ); }
 function wp_unique_id( $prefix ) { return $prefix . '1'; }
 function rest_url( $path ) { return 'https://example.test/wp-json/' . $path; }
 function wp_enqueue_script() {}
 function wp_enqueue_style() {}
-function sanitize_html_class( $value ) { return $value; }
 function current_user_can() { return false; }
 function get_woocommerce_currency() { return 'EUR'; }
 function wc_get_price_decimals() { return 2; }

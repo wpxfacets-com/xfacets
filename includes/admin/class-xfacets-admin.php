@@ -41,9 +41,61 @@ class XFacets_Admin {
 		add_action( 'admin_notices', array( $this, 'render_stale_index_notice' ) );
 
 		add_action( 'admin_init', array( $this, 'maybe_dismiss_default_facets_notice' ) );
-		add_action( 'admin_notices', array( $this, 'render_default_facets_notice' ) );
 
 		add_action( 'admin_notices', array( $this, 'render_search_bar_unavailable_notice' ) );
+
+		if ( defined( 'XFacets_PLUGIN_BASENAME' ) ) {
+			add_filter( 'plugin_action_links_' . XFacets_PLUGIN_BASENAME, array( $this, 'add_plugin_action_links' ) );
+			add_filter( 'plugin_row_meta', array( $this, 'add_plugin_row_meta' ), 10, 2 );
+		}
+	}
+
+	/**
+	 * Add quick Filters and Settings links on the Plugins list screen.
+	 *
+	 * @param array<int|string, string> $links Existing plugin action links.
+	 * @return array<int|string, string>
+	 */
+	public function add_plugin_action_links( $links ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return $links;
+		}
+
+		$action_links = array(
+			'filters'  => sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( admin_url( 'admin.php?page=xfacets-filter-forms' ) ),
+				esc_html__( 'Filters', 'xfacets' )
+			),
+			'settings' => sprintf(
+				'<a href="%s">%s</a>',
+				esc_url( admin_url( 'admin.php?page=xfacets-settings' ) ),
+				esc_html__( 'Settings', 'xfacets' )
+			),
+		);
+
+		return array_merge( $action_links, is_array( $links ) ? $links : array() );
+	}
+
+	/**
+	 * Add a clean Documentation link to the plugin meta row on the Plugins screen.
+	 *
+	 * @param array<int|string, string> $links       Existing plugin row meta links.
+	 * @param string                    $plugin_file Plugin basename for the current row.
+	 * @return array<int|string, string>
+	 */
+	public function add_plugin_row_meta( $links, $plugin_file ) {
+		if ( ! defined( 'XFacets_PLUGIN_BASENAME' ) || XFacets_PLUGIN_BASENAME !== $plugin_file ) {
+			return $links;
+		}
+
+		$links[] = sprintf(
+			'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+			esc_url( XFacets_Admin_Quick_Start::DOCS_URL ),
+			esc_html__( 'Docs', 'xfacets' )
+		);
+
+		return $links;
 	}
 
 	/**
@@ -114,47 +166,6 @@ class XFacets_Admin {
 
 		wp_safe_redirect( remove_query_arg( array( self::DEFAULT_FACETS_DISMISS_ARG, '_wpnonce' ) ) );
 		exit;
-	}
-
-	/**
-	 * Tell the admin where the facets they never created came from.
-	 *
-	 * A fresh install opens the Filter forms screen to six facets it did not add. Without this
-	 * the honest reading is "the plugin decided something for me and I do not know whether it is
-	 * safe to touch" — which is the cost that makes silent seeding a bad trade. Saying it once,
-	 * with explicit permission to delete, buys the empty-screen problem back cheaply.
-	 *
-	 * @return void
-	 */
-	public function render_default_facets_notice() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
-
-		if ( ! get_option( XFacets_Install::DEFAULT_FACETS_OPTION ) || get_option( self::DEFAULT_FACETS_NOTICE_DISMISSED ) ) {
-			return;
-		}
-
-		$screen = get_current_screen();
-		if ( ! $screen || 'xfacets_page_xfacets-filter-forms' !== $screen->id ) {
-			return;
-		}
-
-		$dismiss_url = wp_nonce_url(
-			add_query_arg( self::DEFAULT_FACETS_DISMISS_ARG, '1' ),
-			self::DEFAULT_FACETS_DISMISS_ARG
-		);
-		?>
-		<div class="notice notice-info">
-			<p>
-				<strong><?php esc_html_e( 'XFacets added a few starter filters.', 'xfacets' ); ?></strong>
-				<?php esc_html_e( 'They only use data every WooCommerce store has — categories, price, rating, stock and sale state. Rename them, reorder them, or delete the ones you do not need. A filter with nothing to show is hidden on the front-end automatically.', 'xfacets' ); ?>
-			</p>
-			<p>
-				<a href="<?php echo esc_url( $dismiss_url ); ?>"><?php esc_html_e( 'Got it, hide this', 'xfacets' ); ?></a>
-			</p>
-		</div>
-		<?php
 	}
 
 	/**
@@ -245,6 +256,7 @@ class XFacets_Admin {
 	 */
 	public function includes() {
 		include_once __DIR__ . '/class-xfacets-admin-navigation.php';
+		include_once __DIR__ . '/class-xfacets-admin-quick-start.php';
 		include_once __DIR__ . '/class-xfacets-admin-sync-page.php';
 		include_once __DIR__ . '/class-xfacets-admin-search-analytics.php';
 		include_once __DIR__ . '/class-xfacets-admin-facet-usage.php';

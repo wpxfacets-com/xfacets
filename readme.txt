@@ -4,7 +4,7 @@ Tags: woocommerce, product filters, faceted search, elasticsearch, ajax filter
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -44,8 +44,8 @@ Connecting an optional [WPXFacets Managed Elasticsearch](https://www.wpxfacets.c
 1. Make sure **WooCommerce** is installed and active (WordPress 6.9+ and PHP 8.2+ required).
 2. Upload the `xfacets` folder to `/wp-content/plugins/` or install the plugin directly from **Plugins → Add New**.
 3. Activate **XFacets**.
-4. Open **XFacets → Filters** in wp-admin to configure your product facets.
-5. Place the **XFacets Filter Form** block (or `[xfacets_filter_form]` shortcode) in your shop sidebar or template. Filtering works immediately using the local WordPress engine.
+4. Open **XFacets → Filters** in wp-admin to review or customize the 6 starter product facets.
+5. Click **Create draft filter page** in the Quick Start card to generate a private 2-column draft page with the **XFacets Filter Form** and **XFacets Search Results** blocks ready to preview, or insert both blocks (or `[xfacets_filter_form]` / `[xfacets_search_results]` shortcodes) into your Shop page or template. Filtering works immediately using the local WordPress engine.
 6. *(Optional)* To enable Managed Elasticsearch, enter your subscription credentials under **XFacets → Settings → License**, claim an environment under **XFacets → Elastic Server → Connection**, and run your initial product sync under **XFacets → Sync**.
 
 == Frequently Asked Questions ==
@@ -128,6 +128,12 @@ Full third-party license notices are shipped in `THIRD-PARTY-NOTICES.txt`, inclu
 5. Optional Managed Elasticsearch connection, Search Bar, and Synonyms settings (`XFacets → Elastic Server`).
 
 == Changelog ==
+
+= 0.2.1 =
+* Replace the plain Gutenberg placeholders for `xfacets/filter-form` and `xfacets/search-results` with schematic editor previews, custom block icons, and read-only Inspector panels reflecting the site's configured filters and WooCommerce grid settings (without running live product queries in the editor).
+* Add a dismissible Quick Start card on **XFacets → Filters** for fresh installs with a one-click **Create draft filter page** action that creates a private 2-column Draft page with both Gutenberg blocks pre-arranged.
+* Add **Block Editor** as the first card in **XFacets → Filters → How to use** alongside the Shortcode and PHP function snippets.
+* Add **Filters** and **Settings** quick action links plus a **Docs** meta link on the **Plugins** screen.
 
 = 0.2.0 =
 * Prepare plugin for WordPress.org release: remove private updater and external CDN scripts, harden Free-mode local WordPress sorting/hooks/uninstall, unlock local site MCP tools without requiring a paid environment, add WP Consent API `statistics` support to optional Search Analytics, upgrade noUiSlider, align GPLv3+ licensing, and complete WPCS security and escaping audit.

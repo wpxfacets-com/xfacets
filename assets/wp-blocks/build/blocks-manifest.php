@@ -18,6 +18,7 @@ return array(
 		),
 		'textdomain' => 'xfacets',
 		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
 		'render' => 'file:./render.php'
 	),
 	'xfacets-search-bar' => array(
@@ -54,6 +55,7 @@ return array(
 		),
 		'textdomain' => 'xfacets',
 		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
 		'render' => 'file:./render.php'
 	)
 );

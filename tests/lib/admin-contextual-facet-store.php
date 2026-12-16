@@ -129,24 +129,10 @@ function _n( $single, $plural, $number, $domain = 'default' ) {
 	return 1 === (int) $number ? $single : $plural;
 }
 
-function esc_html( $text ) {
-	return (string) $text;
-}
-
-function esc_html__( $text, $domain = 'default' ) {
-	return (string) $text;
-}
+require_once __DIR__ . '/wp-sanitize-stubs.php';
 
 function sanitize_title( $title ) {
 	return strtolower( trim( preg_replace( '/[^A-Za-z0-9]+/', '-', (string) $title ), '-' ) );
-}
-
-function sanitize_text_field( $value ) {
-	return trim( (string) $value );
-}
-
-function sanitize_key( $key ) {
-	return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) );
 }
 
 function add_action( ...$args ) {}

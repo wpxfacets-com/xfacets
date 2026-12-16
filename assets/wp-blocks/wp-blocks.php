@@ -90,3 +90,107 @@ function xfacets_search_bar_block_editor_state() {
 	);
 }
 add_action( 'enqueue_block_editor_assets', 'xfacets_search_bar_block_editor_state' );
+
+/**
+ * Build the read-only editor preview payload for `xfacets/filter-form`.
+ *
+ * Uses the site's shared Filters configuration without running any live product
+ * or Elasticsearch queries inside the block editor.
+ *
+ * @return array<string, mixed>
+ */
+function xfacets_get_filter_form_block_editor_state() {
+	$facets  = array();
+	$form_id = function_exists( 'xfacets_get_site_filter_form_id' )
+		? xfacets_get_site_filter_form_id()
+		: absint( xfacets_get_default_filter_form_id() );
+
+	if ( $form_id > 0 && function_exists( 'xfacets_get_filter_form' ) ) {
+		$filter_form = xfacets_get_filter_form( $form_id );
+		if ( $filter_form && $filter_form->get_id() ) {
+			foreach ( $filter_form->get_facets() as $facet ) {
+				$source       = (string) $facet->get_source();
+				$source_value = (string) $facet->get_source_value();
+				$facets[]     = array(
+					'id'           => (int) $facet->get_id(),
+					'title'        => (string) $facet->get_title(),
+					'display_type' => (string) $facet->get_display_type(),
+					'show_when'    => (string) $facet->get_show_when(),
+					'value_layout' => method_exists( $facet, 'get_effective_value_layout' )
+						? (string) $facet->get_effective_value_layout()
+						: 'list',
+					'use_swatches' => method_exists( $facet, 'is_swatches_enabled' )
+						&& (bool) $facet->is_swatches_enabled(),
+					'is_toggle'    => 'woocommerce' === $source
+						&& in_array( $source_value, array( 'on-sale', 'stock', 'favorites' ), true ),
+				);
+			}
+		}
+	}
+
+	$filter_mode = 'wp-query';
+	if ( class_exists( 'XFacets_Admin_Settings' ) ) {
+		$settings    = XFacets_Admin_Settings::get_settings();
+		$filter_mode = (string) ( $settings['general']['product']['filter_mode'] ?? 'wp-query' );
+	}
+
+	return array(
+		'facets'      => $facets,
+		'engine'      => 'elastic-search' === $filter_mode ? 'elasticsearch' : 'wordpress',
+		'filters_url' => admin_url( 'admin.php?page=xfacets-filter-forms' ),
+	);
+}
+
+/** Supply the site's configured facets summary to the Filter Form block editor script. */
+function xfacets_filter_form_block_editor_state() {
+	$handle = 'xfacets-filter-form-editor-script';
+	if ( ! wp_script_is( $handle, 'registered' ) ) {
+		return;
+	}
+
+	wp_add_inline_script(
+		$handle,
+		'window.xfacetsFilterFormEditor = ' . wp_json_encode( xfacets_get_filter_form_block_editor_state() ) . ';',
+		'before'
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'xfacets_filter_form_block_editor_state' );
+
+/**
+ * Build the read-only editor preview payload for `xfacets/search-results`.
+ *
+ * Reads the store's WooCommerce archive grid defaults without querying products.
+ *
+ * @return array<string, mixed>
+ */
+function xfacets_get_search_results_block_editor_state() {
+	$columns = function_exists( 'wc_get_default_products_per_row' )
+		? max( 1, (int) wc_get_default_products_per_row() )
+		: 4;
+	$rows    = function_exists( 'wc_get_default_product_rows_per_page' )
+		? max( 1, (int) wc_get_default_product_rows_per_page() )
+		: 4;
+
+	return array(
+		'columns'              => $columns,
+		'rows'                 => $rows,
+		'per_page'             => $columns * $rows,
+		'filters_url'          => admin_url( 'admin.php?page=xfacets-filter-forms' ),
+		'catalog_settings_url' => admin_url( 'customize.php?autofocus[section]=woocommerce_product_catalog' ),
+	);
+}
+
+/** Supply WooCommerce grid defaults and admin links to the Search Results block editor script. */
+function xfacets_search_results_block_editor_state() {
+	$handle = 'xfacets-search-results-editor-script';
+	if ( ! wp_script_is( $handle, 'registered' ) ) {
+		return;
+	}
+
+	wp_add_inline_script(
+		$handle,
+		'window.xfacetsSearchResultsEditor = ' . wp_json_encode( xfacets_get_search_results_block_editor_state() ) . ';',
+		'before'
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'xfacets_search_results_block_editor_state' );

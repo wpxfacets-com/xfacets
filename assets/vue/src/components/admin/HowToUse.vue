@@ -2,6 +2,18 @@
 	<div class="xkit-usage-grid">
 		<div class="xkit-card xkit-card--padded xkit-card--interactive">
 			<div class="xkit-card__top">
+				<h3>{{ t( 'Block Editor' ) }}</h3>
+				<span class="xkit-usage-badge">{{ t( 'Recommended' ) }}</span>
+			</div>
+			<div class="xkit-usage-blocks">
+				<span class="xkit-usage-block">{{ t( 'XFacets Filter Form' ) }}</span>
+				<span class="xkit-usage-block__plus" aria-hidden="true">+</span>
+				<span class="xkit-usage-block">{{ t( 'XFacets Search Results' ) }}</span>
+			</div>
+			<p class="xkit-card__description">{{ t( 'Insert both blocks in any page or template with the WordPress Block Editor.' ) }}</p>
+		</div>
+		<div class="xkit-card xkit-card--padded xkit-card--interactive">
+			<div class="xkit-card__top">
 				<h3>{{ t( 'Shortcode' ) }}</h3>
 				<button type="button" aria-live="polite" @click="copy( shortcode, 'shortcode' )">
 					{{ copied === 'shortcode' ? t( 'Copied' ) : t( 'Copy' ) }}

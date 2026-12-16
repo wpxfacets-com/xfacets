@@ -278,6 +278,7 @@ class XFacets_Admin_Filter_Forms {
 				)
 			),
 			'navigation'     => XFacets_Admin_Navigation::get_state(),
+			'quick_start'    => class_exists( 'XFacets_Admin_Quick_Start' ) ? XFacets_Admin_Quick_Start::get_state() : array( 'visible' => false ),
 			'version'        => XFacets_VERSION,
 			'facet_usage'    => XFacets_Admin_Facet_Usage::get_config(),
 			'swatches'       => XFacets_Admin_Swatches::get_config(),

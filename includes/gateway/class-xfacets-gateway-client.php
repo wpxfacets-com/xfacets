@@ -928,6 +928,7 @@ final class XFacets_Gateway_Client {
 		return is_wp_error( $assignment ) ? null : $assignment->serialized();
 	}
 
+	/** @phpstan-impure */
 	private function remaining_listing_time(): float {
 		return null === $this->listing_deadline ? INF : $this->listing_deadline - ( $this->monotonic_clock )();
 	}
