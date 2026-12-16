@@ -1,4 +1,4 @@
-=== XFacets ===
+=== XFacets – WooCommerce Product Filters & Faceted Search ===
 Contributors: wpxfacets
 Tags: woocommerce, product filters, faceted search, elasticsearch, ajax filter
 Requires at least: 6.9
