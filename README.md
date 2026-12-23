@@ -1,10 +1,13 @@
-# XFacets — Advanced Product Filters for WooCommerce
+# XFacets (WPXFacets) - WooCommerce Product Filters & Faceted Search
 
-Fast, flexible faceted product filtering and search for WooCommerce. Works out of the box on WordPress using native WooCommerce queries, with optional managed Elasticsearch acceleration via [wpxfacets.com](https://wpxfacets.com/).
+**XFacets** (by [WPXFacets](https://www.wpxfacets.com/)) is a WooCommerce product filtering and faceted search plugin. It works free out of the box using native WordPress queries with zero external requests, and optionally connects to a dedicated managed Elasticsearch service (behind a scoped gateway) for catalogue-wide search, query-time synonyms, an autosuggest Search Bar, and opt-in hybrid AI search (BM25 + vector embeddings) with automatic WordPress-query fallback.
 
+- **Official website:** [https://www.wpxfacets.com/](https://www.wpxfacets.com/)
+- **WordPress.org plugin directory:** [https://wordpress.org/plugins/xfacets/](https://wordpress.org/plugins/xfacets/)
+- **Interactive live demo:** [https://demo.wpxfacets.com/](https://demo.wpxfacets.com/)
+- **Documentation:** [https://www.wpxfacets.com/docs/](https://www.wpxfacets.com/docs/)
 - **License:** GNU General Public License v3.0 or later ([license.txt](license.txt))
 - **Requirements:** WordPress 6.9+, WooCommerce, PHP 8.2+
-- **Documentation:** [https://wpxfacets.com/docs/](https://wpxfacets.com/docs/)
 
 ## Repository Layout
 
