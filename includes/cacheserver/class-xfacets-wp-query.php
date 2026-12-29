@@ -9,9 +9,14 @@ use XFacets\Debug\XFacets_Search_Diagnostics;
 use XFacets\Indexables\Builders\XFacets_Facet_Builder_Registry;
 use XFacets\Indexables\Builders\XFacets_Facet_Query_Builder;
 use XFacets\Indexables\Builders\XFacets_Facet_WP_Exclusion_Builder;
+use XFacets\Indexables\XFacets_Variation_Query_Helper;
 use XFacets\Models\Facets\XFacets_Facet;
 
 defined( 'ABSPATH' ) || exit;
+
+if ( ! class_exists( XFacets_Variation_Query_Helper::class ) ) {
+	require_once dirname( __DIR__ ) . '/indexables/class-xfacets-variation-query-helper.php';
+}
 
 /**
  * Fallback used when Elasticsearch querying is disabled or fails. Builds a raw SQL query
@@ -61,11 +66,14 @@ class XFacets_WP_Query {
 		// understate the cost of the fallback by most of its actual runtime.
 		$fallback_started = XFacets_Search_Diagnostics::now();
 
-		$select[]  = 'SELECT DISTINCT p.id';
-		$from[]    = "FROM {$wpdb->posts} p";
-		$from[]    = "LEFT JOIN {$wpdb->wc_product_meta_lookup} p_meta_lookup ON p.id = p_meta_lookup.product_id";
-		$where[]   = "WHERE post_type='product' AND p.post_status = 'publish'";
-		$where_tax = array();
+		$select[]   = 'SELECT DISTINCT p.id';
+		$base_from  = array(
+			"FROM {$wpdb->posts} p",
+			"LEFT JOIN {$wpdb->wc_product_meta_lookup} p_meta_lookup ON p.id = p_meta_lookup.product_id",
+		);
+		$facet_from = array();
+		$where[]    = "WHERE post_type='product' AND p.post_status = 'publish'";
+		$where_tax  = array();
 		// One product-level exclusion per facet slug, kept apart from `$where` because a facet
 		// can have both: a meta facet's include clause is also keyed by its slug there.
 		$where_excluded = array();
@@ -92,8 +100,8 @@ class XFacets_WP_Query {
 			$exclude_term_ids[] = $product_visibility_term_ids['outofstock'];
 		}
 		if ( count( $exclude_term_ids ) ) {
-			$from[]  = "LEFT JOIN ( SELECT object_id FROM {$wpdb->term_relationships} WHERE term_taxonomy_id IN ( " . implode( ',', array_map( 'absint', $exclude_term_ids ) ) . ' ) ) AS exclude_join ON exclude_join.object_id = p.ID';
-			$where[] = 'AND exclude_join.object_id IS NULL';
+			$base_from[] = "LEFT JOIN ( SELECT object_id FROM {$wpdb->term_relationships} WHERE term_taxonomy_id IN ( " . implode( ',', array_map( 'absint', $exclude_term_ids ) ) . ' ) ) AS exclude_join ON exclude_join.object_id = p.ID';
+			$where[]     = 'AND exclude_join.object_id IS NULL';
 		}
 
 		$order = $this->build_order_clause( (string) $req->sort );
@@ -102,7 +110,7 @@ class XFacets_WP_Query {
 			$search_descriptors               = is_array( $req->search_bar_fields ?? null )
 				? $this->to_search_descriptors( $req->search_bar_fields, null )
 				: $this->get_search_descriptors();
-			$search                           = $this->build_search_clauses( '__xfacets_global_search', $req->search, $search_descriptors, $from );
+			$search                           = $this->build_search_clauses( '__xfacets_global_search', $req->search, $search_descriptors, $base_from );
 			$req->search_fields               = $search_descriptors;
 			$where['__xfacets_global_search'] = ' AND ( ' . implode( ' OR ', $search ) . ')';
 		}
@@ -117,7 +125,7 @@ class XFacets_WP_Query {
 				$facet_slug           = $facet->get_slug();
 				$search_term          = $facet->selected_values[0];
 				$descriptors          = $this->get_search_descriptors( $facet );
-				$search               = $this->build_search_clauses( $facet_slug, $search_term, $descriptors, $from );
+				$search               = $this->build_search_clauses( $facet_slug, $search_term, $descriptors, $base_from );
 				$req->search_fields   = $descriptors;
 				$where[ $facet_slug ] = ' AND ( ' . implode( ' OR ', $search ) . ')';
 				continue;
@@ -133,7 +141,9 @@ class XFacets_WP_Query {
 			// excluded-only selection would otherwise apply as an inclusion.
 			if ( ! empty( $facet->selected_values ) ) {
 				$wp_filter = $builder->build_wp_filter( $facet );
-				$from      = array_merge( $from, $wp_filter->from );
+				if ( ! empty( $wp_filter->from ) ) {
+					$facet_from[ $facet->get_slug() ] = $wp_filter->from;
+				}
 				$where     = array_merge( $where, $wp_filter->where );
 				$where_tax = array_merge( $where_tax, $wp_filter->where_tax );
 			}
@@ -146,12 +156,25 @@ class XFacets_WP_Query {
 			}
 		}
 
+		$match_variations = XFacets_Variation_Query_Helper::is_enabled( $req );
+		if ( $match_variations ) {
+			$variation_state  = XFacets_Variation_Query_Helper::collect_active_state( (array) $req->facets );
+			$variation_clause = XFacets_Variation_Query_Helper::build_wp_product_where(
+				$variation_state['attributes'],
+				$variation_state['need_stock']
+			);
+			if ( '' !== $variation_clause ) {
+				$where[ XFacets_Variation_Query_Helper::FILTER_KEY ] = $variation_clause;
+			}
+		}
+
 		// create the aggregation key in the array for each facet based on source
-		$aggs = $this->set_aggs_from_wp_query( $req->facets, $select, $from, $where, $where_tax, $where_excluded );
+		$all_matched_ids = null;
+		$aggs            = $this->set_aggs_from_wp_query( $req->facets, $select, $base_from, $facet_from, $where, $where_tax, $where_excluded, $all_matched_ids, $match_variations );
 
 		$limit    = $wpdb->prepare( ' LIMIT %d OFFSET %d', $req->limit, $req->offset );
 		$select_s = implode( ' ', $select );
-		$from_s   = ' ' . implode( ' ', $from );
+		$from_s   = ' ' . implode( ' ', $this->flatten_from_clauses( $base_from, $facet_from ) );
 		$where_s  = ' ' . implode( ' ', array_merge( $where, array_values( $where_excluded ) ) );
 		if ( ! empty( $where_tax ) ) {
 			$where_s .= ' AND ' . implode( ' AND ', $where_tax ) . ' ';
@@ -161,8 +184,12 @@ class XFacets_WP_Query {
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Dynamic faceted catalog query composed from pre-prepared fragments.
 		$rows = $wpdb->get_results( $sql );
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Dynamic faceted catalog hit count composed from pre-prepared fragments.
-		$total_hits = $wpdb->get_var( 'SELECT COUNT(DISTINCT(ID)) ' . $from_s . $where_s );
+		if ( is_array( $all_matched_ids ) ) {
+			$total_hits = count( $all_matched_ids );
+		} else {
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Dynamic faceted catalog hit count composed from pre-prepared fragments.
+			$total_hits = (int) $wpdb->get_var( 'SELECT COUNT(DISTINCT(ID)) ' . $from_s . $where_s );
+		}
 
 		XFacets_Search_Diagnostics::instance()->record_wordpress_fallback(
 			$diagnostic_id,
@@ -543,26 +570,50 @@ class XFacets_WP_Query {
 	}
 
 	/**
-	 * Create the aggregations we need based on the inputted facets. For each facet, re-runs
-	 * the base query with that facet's own filter excluded (so its aggregation reflects
-	 * every other active filter, but not itself), then asks the matching builder to turn the
-	 * resulting rows into ES-like aggregation buckets.
+	 * Combine base FROM/JOIN fragments with per-facet JOIN fragments, optionally omitting one facet.
 	 *
-	 * @param XFacets_Facet[] $facets
-	 * @param array           $select SQL `SELECT` clause fragments.
-	 * @param array           $from   SQL `FROM`/`JOIN` clause fragments.
-	 * @param array           $where  SQL `WHERE` clause fragments, keyed by facet slug (so a facet's own clause can be excluded).
-	 * @param array           $where_tax Taxonomy-style conditions (category, attribute, rating, …), keyed
-	 *                                by facet slug. They filter the listing, so they must filter every
-	 *                                other facet's counts as well: without them a category page counted
-	 *                                the whole catalogue and no facet could ever be empty for a category.
-	 * @param array           $where_excluded Product-level exclusions keyed by facet slug. Like the managed
-	 *                                per-facet aggregation, a facet's own exclusion does not narrow its own
-	 *                                counts, and every other facet's exclusion does.
+	 * Dropping a facet's own JOINs alongside its WHERE clauses prevents unconstrained LEFT/INNER
+	 * JOINs from creating Cartesian row explosions during per-facet aggregation queries.
+	 *
+	 * @param array<int|string, string>                $base_from    Base FROM and non-facet JOINs.
+	 * @param array<string, array<int|string, string>> $facet_from   Per-facet JOIN fragments keyed by facet slug.
+	 * @param string|null                              $exclude_slug Optional facet slug whose JOINs should be omitted.
+	 *
+	 * @return array<int|string, string>
+	 */
+	private function flatten_from_clauses( array $base_from, array $facet_from, ?string $exclude_slug = null ): array {
+		$from = $base_from;
+		foreach ( $facet_from as $slug => $clauses ) {
+			if ( null !== $exclude_slug && $slug === $exclude_slug ) {
+				continue;
+			}
+			$from = array_merge( $from, $clauses );
+		}
+
+		return $from;
+	}
+
+	/**
+	 * Create the aggregations we need based on the inputted facets. For each facet, re-runs
+	 * the base query with that facet's own filter and JOINs excluded (so its aggregation reflects
+	 * every other active filter, but not itself), then asks the matching builder to turn the
+	 * resulting rows into ES-like aggregation buckets. Unselected facets reuse a single base ID
+	 * query instead of repeating identical catalog scans.
+	 *
+	 * @param XFacets_Facet[]                          $facets          Active filter form facets.
+	 * @param array                                    $select          SQL `SELECT` clause fragments.
+	 * @param array<int|string, string>                $base_from       Base SQL `FROM`/`JOIN` fragments.
+	 * @param array<string, array<int|string, string>> $facet_from      Per-facet SQL `JOIN` fragments keyed by facet slug.
+	 * @param array                                    $where           SQL `WHERE` clause fragments, keyed by facet slug.
+	 * @param array                                    $where_tax       Taxonomy-style conditions, keyed by facet slug.
+	 * @param array                                    $where_excluded  Product-level exclusions keyed by facet slug.
+	 * @param array|null                               $all_matched_ids  Populated with the fully filtered product IDs when computed.
+	 * @param bool                                     $match_variations Whether variation-level attribute/stock matching is active.
+	 * @param-out array|null                           $all_matched_ids
 	 *
 	 * @return array Aggregation buckets shaped like an ES response, keyed by facet slug under `not_filtered`.
 	 */
-	private function set_aggs_from_wp_query( $facets, $select, $from, $where, $where_tax = array(), $where_excluded = array() ) {
+	private function set_aggs_from_wp_query( $facets, $select, $base_from, $facet_from, $where, $where_tax = array(), $where_excluded = array(), &$all_matched_ids = null, $match_variations = false ) {
 		global $wpdb;
 		$aggs = array();
 
@@ -572,28 +623,81 @@ class XFacets_WP_Query {
 				continue;
 			}
 
-			$facet_slug  = $facet->get_slug();
-			$facet_where = $where;
-			unset( $facet_where[ $facet_slug ] );
-			$facet_where_tax = $where_tax;
-			unset( $facet_where_tax[ $facet_slug ] );
-			$facet_where_excluded = $where_excluded;
-			unset( $facet_where_excluded[ $facet_slug ] );
+			$facet_slug             = $facet->get_slug();
+			$is_var_attr            = $match_variations && XFacets_Variation_Query_Helper::is_attribute_facet( $facet );
+			$is_var_stock           = $match_variations && XFacets_Variation_Query_Helper::is_stock_facet( $facet );
+			$sibling_state          = ( $is_var_attr || $is_var_stock )
+				? XFacets_Variation_Query_Helper::collect_active_state( $facets, $facet_slug )
+				: null;
+			$is_constrained_by_self = isset( $facet_from[ $facet_slug ] )
+				|| isset( $where[ $facet_slug ] )
+				|| isset( $where_tax[ $facet_slug ] )
+				|| isset( $where_excluded[ $facet_slug ] );
 
-			// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Dynamic per-facet fallback aggregation query composed from pre-prepared fragments.
-			$rows = $wpdb->get_results(
-				implode( ' ', $select )
-				. ' ' . implode( ' ', $from )
-				. ' ' . implode( ' ', array_merge( $facet_where, array_values( $facet_where_excluded ) ) )
-				. ( empty( $facet_where_tax ) ? '' : ' AND ' . implode( ' AND ', $facet_where_tax ) )
-			);
-			// phpcs:enable
+			if ( ! $is_constrained_by_self ) {
+				if ( null === $all_matched_ids ) {
+					$full_from = $this->flatten_from_clauses( $base_from, $facet_from );
+					// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Dynamic base product ID query composed from pre-prepared fragments.
+					$rows = $wpdb->get_results(
+						implode( ' ', $select )
+						. ' ' . implode( ' ', $full_from )
+						. ' ' . implode( ' ', array_merge( $where, array_values( $where_excluded ) ) )
+						. ( empty( $where_tax ) ? '' : ' AND ' . implode( ' AND ', $where_tax ) )
+					);
+					// phpcs:enable
+					$all_matched_ids = empty( $rows ) ? array() : wp_list_pluck( $rows, 'id' );
+				}
+				$matched_ids = $all_matched_ids;
+			} else {
+				$scoped_from = $this->flatten_from_clauses( $base_from, $facet_from, $facet_slug );
+				$facet_where = $where;
+				unset( $facet_where[ $facet_slug ] );
+				if ( null !== $sibling_state ) {
+					$sibling_clause = XFacets_Variation_Query_Helper::build_wp_product_where(
+						$sibling_state['attributes'],
+						$sibling_state['need_stock']
+					);
+					if ( '' !== $sibling_clause ) {
+						$facet_where[ XFacets_Variation_Query_Helper::FILTER_KEY ] = $sibling_clause;
+					} else {
+						unset( $facet_where[ XFacets_Variation_Query_Helper::FILTER_KEY ] );
+					}
+				}
+				$facet_where_tax = $where_tax;
+				unset( $facet_where_tax[ $facet_slug ] );
+				$facet_where_excluded = $where_excluded;
+				unset( $facet_where_excluded[ $facet_slug ] );
 
-			if ( empty( $rows ) ) {
+				// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Dynamic per-facet fallback aggregation query composed from pre-prepared fragments.
+				$rows = $wpdb->get_results(
+					implode( ' ', $select )
+					. ' ' . implode( ' ', $scoped_from )
+					. ' ' . implode( ' ', array_merge( $facet_where, array_values( $facet_where_excluded ) ) )
+					. ( empty( $facet_where_tax ) ? '' : ' AND ' . implode( ' AND ', $facet_where_tax ) )
+				);
+				// phpcs:enable
+				$matched_ids = empty( $rows ) ? array() : wp_list_pluck( $rows, 'id' );
+			}
+
+			if ( empty( $matched_ids ) ) {
 				continue;
 			}
 
-			$aggs_buckets = $builder->get_wp_agg_buckets( $facet, wp_list_pluck( $rows, 'id' ) );
+			if ( $is_var_attr && null !== $sibling_state && ( ! empty( $sibling_state['attributes'] ) || $sibling_state['need_stock'] ) ) {
+				$aggs_buckets = XFacets_Variation_Query_Helper::get_wp_attribute_buckets(
+					(string) $facet->get_source_value(),
+					$matched_ids,
+					$sibling_state['attributes'],
+					$sibling_state['need_stock']
+				);
+			} elseif ( $is_var_stock && null !== $sibling_state && ! empty( $sibling_state['attributes'] ) ) {
+				$aggs_buckets = XFacets_Variation_Query_Helper::get_wp_stock_buckets(
+					$matched_ids,
+					$sibling_state['attributes']
+				);
+			} else {
+				$aggs_buckets = $builder->get_wp_agg_buckets( $facet, $matched_ids );
+			}
 
 			if ( ! empty( $aggs_buckets ) ) {
 				$aggs['not_filtered'][ $facet_slug ]['buckets'] = $aggs_buckets;

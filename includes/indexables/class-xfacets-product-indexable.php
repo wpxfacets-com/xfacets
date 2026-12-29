@@ -28,6 +28,9 @@ class XFacets_Product_Indexable implements XFacets_Abstract_Indexable {
 	/** @var \XFacets_Search_Config_Repository */
 	private $search_config_repository;
 
+	/** @var array<int, array<string, mixed>>|null Batch-scoped Search Bar fields cache during bulk document preparation. */
+	private $batch_search_bar_fields = null;
+
 	/** @param object|null $search_config_repository Injectable repository for focused tests. */
 	public function __construct( $search_config_repository = null ) {
 		$this->search_config_repository = $search_config_repository;
@@ -202,15 +205,102 @@ class XFacets_Product_Indexable implements XFacets_Abstract_Indexable {
 	 */
 	public function prepare_gateway_documents( $items_ids ) {
 		$items_ids = $this->normalize_item_ids( $items_ids );
+		if ( empty( $items_ids ) ) {
+			return array();
+		}
+
+		$this->prime_batch_caches( $items_ids );
+		if ( null === $this->search_config_repository && class_exists( '\XFacets_Search_Config_Repository' ) ) {
+			$this->search_config_repository = new \XFacets_Search_Config_Repository();
+		}
+		if ( null !== $this->search_config_repository && method_exists( $this->search_config_repository, 'get_search_bar_fields' ) ) {
+			$this->batch_search_bar_fields = $this->search_config_repository->get_search_bar_fields();
+		}
+
 		$documents = array();
-		foreach ( $items_ids as $item_id ) {
-			$documents[] = array(
-				'id'       => (int) $item_id,
-				'document' => $this->prepare_document( $item_id ),
-			);
+		try {
+			foreach ( $items_ids as $item_id ) {
+				$documents[] = array(
+					'id'       => (int) $item_id,
+					'document' => $this->prepare_document( $item_id ),
+				);
+			}
+		} finally {
+			$this->batch_search_bar_fields = null;
 		}
 
 		return $documents;
+	}
+
+	/**
+	 * Prime WordPress post, meta, term, variation, thumbnail and term-order caches for one indexing chunk.
+	 *
+	 * Replaces hundreds of per-product and per-variation SQL lookups with a small fixed number of
+	 * batch queries while preserving the exact WordPress/WooCommerce getters used during preparation.
+	 *
+	 * @param int[] $items_ids Normalized root product IDs.
+	 * @return void
+	 */
+	private function prime_batch_caches( array $items_ids ): void {
+		global $wpdb;
+
+		$items_ids = array_values( array_unique( array_filter( array_map( 'absint', $items_ids ) ) ) );
+		if ( count( $items_ids ) < 2 ) {
+			return;
+		}
+
+		if ( function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( $items_ids, true, true );
+		}
+
+		$placeholders = implode( ', ', array_fill( 0, count( $items_ids ), '%d' ) );
+
+		if ( isset( $wpdb ) && is_object( $wpdb ) && ! empty( $wpdb->posts ) && method_exists( $wpdb, 'get_col' ) && method_exists( $wpdb, 'prepare' ) && function_exists( '_prime_post_caches' ) ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Batch cache priming for published variations in the current indexing chunk.
+			$variation_ids = $wpdb->get_col(
+				$wpdb->prepare(
+					// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Dynamic %d placeholders match $items_ids.
+					"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'product_variation' AND post_status = 'publish' AND post_parent IN ( {$placeholders} )",
+					$items_ids
+				)
+			);
+			if ( is_array( $variation_ids ) && ! empty( $variation_ids ) ) {
+				_prime_post_caches( array_map( 'absint', $variation_ids ), false, true );
+			}
+		}
+
+		if ( isset( $wpdb ) && is_object( $wpdb ) && ! empty( $wpdb->term_relationships ) && method_exists( $wpdb, 'get_results' ) && method_exists( $wpdb, 'prepare' ) && function_exists( 'wp_cache_set' ) ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Batch cache priming populated directly into wp_cache_set() below.
+			$rows = $wpdb->get_results(
+				$wpdb->prepare(
+					// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Dynamic %d placeholders match $items_ids.
+					"SELECT object_id, term_taxonomy_id, term_order FROM {$wpdb->term_relationships} WHERE object_id IN ( {$placeholders} )",
+					$items_ids
+				),
+				ARRAY_A
+			);
+			$by_object = array_fill_keys( $items_ids, array() );
+			foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+				$obj_id                                           = (int) $row['object_id'];
+				$by_object[ $obj_id ][ $row['term_taxonomy_id'] ] = $row['term_order'];
+			}
+			foreach ( $by_object as $obj_id => $term_orders ) {
+				wp_cache_set( "xfacets_term_order_{$obj_id}", $term_orders, 'xfacets' );
+			}
+		}
+
+		if ( function_exists( 'get_post_thumbnail_id' ) && function_exists( '_prime_post_caches' ) ) {
+			$thumb_ids = array();
+			foreach ( $items_ids as $item_id ) {
+				$thumb_id = absint( get_post_thumbnail_id( $item_id ) );
+				if ( $thumb_id > 0 ) {
+					$thumb_ids[ $thumb_id ] = $thumb_id;
+				}
+			}
+			if ( ! empty( $thumb_ids ) ) {
+				_prime_post_caches( array_values( $thumb_ids ), false, true );
+			}
+		}
 	}
 
 	/**
@@ -232,7 +322,7 @@ class XFacets_Product_Indexable implements XFacets_Abstract_Indexable {
 		$known_passwordless = $post instanceof \WP_Post && '' === ( get_object_vars( $post )['post_password'] ?? null );
 
 		$product  = function_exists( 'wc_get_product' ) ? wc_get_product( $item_id ) : false;
-		$children = $this->prepare_children( $item_id );
+		$children = $this->prepare_children( $item_id, $product );
 		$post_tax = $this->prepare_terms( $post );
 		$user     = get_userdata( (int) $post->post_author );
 
@@ -346,10 +436,14 @@ class XFacets_Product_Indexable implements XFacets_Abstract_Indexable {
 	 * @return array<int, array{input:string,weight:int}>
 	 */
 	private function prepare_search_suggest( $post, $product, $post_tax ) {
-		if ( null === $this->search_config_repository ) {
-			$this->search_config_repository = new \XFacets_Search_Config_Repository();
+		if ( null !== $this->batch_search_bar_fields ) {
+			$fields = $this->batch_search_bar_fields;
+		} else {
+			if ( null === $this->search_config_repository ) {
+				$this->search_config_repository = new \XFacets_Search_Config_Repository();
+			}
+			$fields = $this->search_config_repository->get_search_bar_fields();
 		}
-		$fields         = $this->search_config_repository->get_search_bar_fields();
 		$inputs         = array();
 		$taxonomy_names = array();
 		$sku_enabled    = false;
@@ -492,16 +586,19 @@ class XFacets_Product_Indexable implements XFacets_Abstract_Indexable {
 	 * on the storefront. Arbitrary attribute names live in one `flattened` mapping field instead
 	 * of creating a new Elasticsearch field for every attribute.
 	 *
-	 * @param int $product_id Parent product ID.
+	 * @param int               $product_id Parent product ID.
+	 * @param \WC_Product|false|null $product Optional already-loaded parent product instance.
 	 *
 	 * @return array
 	 */
-	private function prepare_children( $product_id ) {
+	private function prepare_children( $product_id, $product = null ) {
 		if ( ! function_exists( 'wc_get_product' ) ) {
 			return array();
 		}
 
-		$product = wc_get_product( $product_id );
+		if ( null === $product ) {
+			$product = wc_get_product( $product_id );
+		}
 		if ( ! $product || ! $product->is_type( 'variable' ) ) {
 			return array();
 		}
@@ -864,10 +961,15 @@ class XFacets_Product_Indexable implements XFacets_Abstract_Indexable {
 	 * @return int[]
 	 */
 	public function normalize_item_ids( $items_ids ) {
+		$raw_ids = array_values( array_unique( array_filter( array_map( 'absint', (array) $items_ids ) ) ) );
+		if ( count( $raw_ids ) > 1 && function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( $raw_ids, false, false );
+		}
+
 		$normalized_ids = array();
 
-		foreach ( (array) $items_ids as $item_id ) {
-			$root_id = $this->get_root_product_id( absint( $item_id ) );
+		foreach ( $raw_ids as $item_id ) {
+			$root_id = $this->get_root_product_id( $item_id );
 			if ( $root_id && $this->is_indexable( $root_id ) ) {
 				$normalized_ids[ $root_id ] = $root_id;
 			}

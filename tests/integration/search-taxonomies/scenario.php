@@ -1,7 +1,7 @@
 <?php
 /** Run only against a disposable WordPress: wp eval-file .../scenario.php. */
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI || ! str_contains( home_url(), '127.0.0.1:18277' ) ) {
-	throw new RuntimeException( 'Disposable XFT-277 runtime required.' );
+	throw new RuntimeException( 'Disposable test runtime required.' );
 }
 require_once XFacets_ABSPATH . 'tests/lib/assertions.php';
 if ( ! xfacets_get_site_filter_form_id() ) {
@@ -107,4 +107,4 @@ $request->set_param( 'q', 'Alpha' );
 add_filter( 'xfacets_search_bar_is_available', '__return_false', PHP_INT_MAX );
 $response = XFacets_REST_Autosuggest_Controller::instance()->get_suggestions( $request );
 xfacets_same( 503, $response->get_status(), 'Local taxonomy terms do not bypass availability.' );
-WP_CLI::success( 'XFT-277 configuration/provider/navigation/eligibility/cache assertions passed; warm query delta=' . $delta );
+WP_CLI::success( 'configuration/provider/navigation/eligibility/cache assertions passed; warm query delta=' . $delta );

@@ -1,10 +1,10 @@
-// XFT-143 admin report view helpers: rates are never invented, states map to distinct banners,
+// admin report view helpers: rates are never invented, states map to distinct banners,
 // and the CSV link carries exactly the selected context and period.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { replaceUrlParams } from './src/apps/admin/url-state.js'
-import { canMove, editorRows, inLanguage, shownIds, swapped } from './src/apps/admin/category-order.js'
-import { EXPORTABLE_STATES, categoryOptions, contextKey, exportUrl, formatRate, initialSelection, movement, selectionParams, rateCell, reportStatus } from './src/apps/admin/elastic-server/facet-usage-report.js'
+import { replaceUrlParams } from '../src/apps/admin/url-state.js'
+import { canMove, editorRows, inLanguage, shownIds, swapped } from '../src/apps/admin/category-order.js'
+import { EXPORTABLE_STATES, categoryOptions, contextKey, exportUrl, formatRate, initialSelection, movement, selectionParams, rateCell, reportStatus } from '../src/apps/admin/elastic-server/facet-usage-report.js'
 
 test( 'rates use integer basis-point arithmetic', () => {
 	assert.equal( formatRate( 2950 ), '29.50%' )
@@ -94,7 +94,7 @@ test( 'the export link names exactly the selected context and period', () => {
 } )
 
 test( 'order helpers: pins, order equality and error titles', async () => {
-	const { orderErrorTitle, pinsMap, sameOrder } = await import( './src/apps/admin/elastic-server/facet-usage-report.js' )
+	const { orderErrorTitle, pinsMap, sameOrder } = await import( '../src/apps/admin/elastic-server/facet-usage-report.js' )
 	assert.deepEqual( pinsMap( [] ), {} )
 	assert.deepEqual( pinsMap( { 194: 2 } ), { 194: 2 } )
 	assert.deepEqual( pinsMap( null ), {} )

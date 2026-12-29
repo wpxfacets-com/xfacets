@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-188: swatch library export and additive import.
+ * swatch library export and additive import.
  *
  * Image identity is bound to this site's uploads URL before any attachment is trusted; the
  * resolved local ID is stored and the exported ID never is. Terms resolve by taxonomy and exact
@@ -560,7 +560,7 @@ $tests = array(
 		xfacets_same( 1, get_transient( 'xfacets_swatch_import_1' )['images_missing'], 'The missing image is reported.' );
 	},
 
-	// --- One set of Filters (XFT-146) ------------------------------------------------------------
+	// --- One set of Filters ------------------------------------------------------------
 
 	'an import creates its facets anew and never adopts a facet ID named by the file' => function () {
 		xfs_reset();

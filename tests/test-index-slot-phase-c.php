@@ -98,7 +98,7 @@ function xfacets_phase_c_partition_assignment( int $slot, int $revision = 2, ?in
 /**
  * Exact control-plane REST responses to this client's index-slot commands, captured from the
  * control-plane REST controller once new and newly claimed slots default to language partitions
- * (XFT-173 E4). Every assignment is the 12-field envelope: a fresh target is a waiting partition
+ *. Every assignment is the 12-field envelope: a fresh target is a waiting partition
  * with no manifest, a retained or committed binding keeps its manifest, and an owner stored before
  * partition mode keeps `legacy_v1`. Refusals are the WordPress REST error bodies. Cache server 516.
  */
@@ -120,7 +120,7 @@ function xfacets_phase_c_provider( string $scenario ): array {
 		'legacy_owner_negotiation' => array( 200, '{"schema_version":1,"assignment_revision":2,"cache_server_id":516,"slot":1,"role":"main","label":"Main","product_index":"xfs-516-slot-1-products","analytics_index":"xfs-516-slot-1-products-search-analytics-v1","analytics_eligible":true,"requires_full_sync":true,"index_mode":"language_partitions_v1","committed_manifest_revision":null}' ),
 		'legacy_owner_partition_ack' => array( 200, '{"schema_version":1,"assignment_revision":3,"cache_server_id":516,"slot":1,"role":"main","label":"Main","product_index":"xfs-516-slot-1-products","analytics_index":"xfs-516-slot-1-products-search-analytics-v1","analytics_eligible":true,"requires_full_sync":false,"index_mode":"language_partitions_v1","committed_manifest_revision":9}' ),
 		'partition_reset' => array( 200, '{"schema_version":1,"assignment_revision":3,"cache_server_id":516,"slot":1,"role":"main","label":"Main","product_index":"xfs-516-slot-1-products","analytics_index":"xfs-516-slot-1-products-search-analytics-v1","analytics_eligible":true,"requires_full_sync":true,"index_mode":"language_partitions_v1","committed_manifest_revision":null}' ),
-		// XFT-197 release, captured from the control-plane REST controller and slot service of
+		// release, captured from the control-plane REST controller and slot service of
 		// candidate patch c897c5d7 with the real request HMAC over xfacets_phase_c_release_body().
 		// Slot 2 is owned at revision 5; errors are WordPress REST error bodies.
 		'release_released' => array( 200, '{"schema_version":1,"outcome":"released","slot":2,"assignment_revision":6}' ),
@@ -137,7 +137,7 @@ function xfacets_phase_c_provider( string $scenario ): array {
 		'release_corrupt_state' => array( 500, '{"code":"xfs_index_slot_corrupt_state","message":"The stored index-slot registry is invalid.","data":{"status":500}}' ),
 		// Not produced by the control-plane controller: rest_authorization_required_code() answers
 		// 403 for a logged-in request, and WordPress core answers 404 where the route is absent
-		// (a control plane without XFT-197). A proxy may answer with a non-JSON page.
+		// (a control plane without ). A proxy may answer with a non-JSON page.
 		'release_forbidden' => array( 403, '{"code":"xfs_index_slot_inactive_subscription","message":"The license is not entitled to managed index slots.","data":{"status":403}}' ),
 		'release_no_route' => array( 404, '{"code":"rest_no_route","message":"No route was found matching the URL and request method.","data":{"status":404}}' ),
 		'release_gateway_unavailable' => array( 503, '<html><body>Service Unavailable</body></html>' ),
@@ -678,7 +678,7 @@ $tests['unknown_or_tampered_assignment_fields_fail_closed'] = static function ()
 };
 
 /**
- * XFT-197 release: one confirmed context is sent exactly, through the real signed updater
+ * release: one confirmed context is sent exactly, through the real signed updater
  * transport, and produces the byte-identical body and HMAC the control-plane candidate accepted.
  * The release uses the captured identity, not the stored one, and writes no option.
  */

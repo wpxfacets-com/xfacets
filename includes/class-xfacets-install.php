@@ -289,8 +289,8 @@ class XFacets_Install {
 	}
 
 	/**
-	 * Create the read-only `xfacets_agent` role and grant administrators the site MCP capability
-	 * (XFT-229). Runs whether or not an MCP adapter is installed: the role is inert without the
+	 * Create the read-only `xfacets_agent` role and grant administrators the site MCP capability.
+	 * Runs whether or not an MCP adapter is installed: the role is inert without the
 	 * server. Idempotent.
 	 *
 	 * @return true

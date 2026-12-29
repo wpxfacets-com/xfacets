@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { taxonomyGroupErrors } from './src/apps/admin/elastic-server/taxonomy-groups.js'
+import { taxonomyGroupErrors } from '../src/apps/admin/elastic-server/taxonomy-groups.js'
 const config = { taxonomies: [ { name: 'product_cat' }, { name: 'product_brand' } ], taxonomy_facets: [ { id: 111, taxonomy: 'product_brand' } ] }
 const group = { title: 'Brands', taxonomy: 'product_brand', limit: 3, destination: 'filtered', facet_id: 111 }
 test( 'valid automatic group needs no manual term configuration', () => {

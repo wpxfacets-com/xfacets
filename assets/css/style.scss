@@ -276,7 +276,7 @@
           background: var(--bg-alt, #f7f7f9);
         }
 
-        // The include target is a <label> around a visually hidden native input (XFT-188), so it
+        // The include target is a <label> around a visually hidden native input, so it
         // keeps the row layout of the former <div> and a 24px minimum target.
         .facet-checkbox,
         .facet-radio {
@@ -426,7 +426,7 @@
           margin-left: auto;
         }
 
-        // Value exclusion (XFT-183): the row's include target and the exclusion button sit side by
+        // Value exclusion: the row's include target and the exclusion button sit side by
         // side, so neither is nested in the other.
         &.has-exclude {
           flex-direction: row;
@@ -519,7 +519,7 @@
     }
   }
 
-  // Value layout "buttons" (XFT-234): each value's label becomes a compact text button around the
+  // Value layout "buttons": each value's label becomes a compact text button around the
   // same visually hidden native checkbox or radio, so selection, keyboard and the accessible name
   // are those of the list. The group wraps; the See more link and the empty notice stay below it.
   // Buttons show text only: the state icon is hidden and no swatch or exclusion control renders.

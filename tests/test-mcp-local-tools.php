@@ -1,6 +1,6 @@
 <?php
 /**
- * Site MCP server, WordPress-local tools (XFT-229): ability arguments and meta flags, input and
+ * Site MCP server, WordPress-local tools: ability arguments and meta flags, input and
  * output schemas, fixed error codes, truncation, the leak scan over every output, no writes
  * outside the allowlist, the cached gateway status projection and the per-user budget.
  *

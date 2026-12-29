@@ -8,8 +8,8 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Port of the XFT-140 `reconcile` and `effectiveOrder` reference model (fixtures O01–O09,
- * K01–K09), plus the render-time wiring.
+ * Reconciles and resolves the effective facet order for a category scope and wires it into
+ * page rendering.
  *
  * The order depends only on the category scope and the stored entry for that (term, form): never
  * on plan, collection, consent or visitor role, so a manual order applies on Free, with
@@ -20,8 +20,8 @@ defined( 'ABSPATH' ) || exit;
  * 4. automation on, collection on, and a fresh snapshot of the current revision → the snapshot;
  * 5. otherwise → configured.
  *
- * Automation (step 4) belongs to XFT-145: until then the render path passes it as off and reads
- * no snapshot, so step 4 is reachable only through the pure function and its fixtures.
+ * Automated ordering (step 4) is currently disabled in the render path; no automation snapshot
+ * is read at render time.
  */
 final class XFacets_Facet_Order_Resolver {
 
@@ -123,7 +123,7 @@ final class XFacets_Facet_Order_Resolver {
 			$scope  = XFacets_Facet_Scope::for_current_request();
 			$scoped = isset( $scope['scope'] ) && (int) $scope['scope']['form_id'] === (int) $form->get_id();
 			$manual = $scoped ? ( new XFacets_Facet_Order_Store() )->get( (int) $scope['scope']['category_id'], (int) $form->get_id() ) : null;
-			// XFT-145 adds automation; until then no snapshot is read.
+			// Automated ordering is disabled in the render path; no snapshot is read.
 			$effective = self::effective( $rows, $scoped, $manual, null, false, false, gmdate( 'Y-m-d' ) );
 		} catch ( Throwable $error ) {
 			$effective = self::effective( $rows, false, null, null, false, false, gmdate( 'Y-m-d' ) );

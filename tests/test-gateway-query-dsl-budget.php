@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213: the client-side replica of the gateway's Query DSL bounds. A boundary corpus at, under
+ * the client-side replica of the gateway's Query DSL bounds. A boundary corpus at, under
  * and over each limit, the forbidden keys and values, the budget/policy split, and the client
  * refusing to send what does not fit.
  *
@@ -223,4 +223,4 @@ $tests = array(
 	},
 );
 
-xfacets_run( $tests, 'XFT-213 Query DSL budget' );
+xfacets_run( $tests, 'Query DSL budget' );

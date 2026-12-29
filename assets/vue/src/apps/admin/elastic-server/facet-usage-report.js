@@ -1,4 +1,4 @@
-// Pure view helpers for the Popular Facets tab (XFT-143, local since XFT-165). No request,
+// Pure view helpers for the Popular Facets tab. No network request,
 // storage or order mutation happens here; FacetUsageTab.vue renders what the server prepared.
 
 /** Report states that show measured rows and can be exported. */

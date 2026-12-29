@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213 contextual children on the managed path: the request shape the real query builder
+ * contextual children on the managed path: the request shape the real query builder
  * produces (pin and branches by term taxonomy ID, a `filters` aggregation keyed `b<N>` in both the
  * `not_filtered` and the per-facet aggregation, no aggregation carried into another facet's
  * wrapper), reserved slugs, and the remap of both `filters` response shapes back to child slugs.
@@ -192,4 +192,4 @@ $tests = array(
 	},
 );
 
-xfacets_run( $tests, 'XFT-213 contextual facets (managed request and remap)' );
+xfacets_run( $tests, 'contextual facets (managed request and remap)' );

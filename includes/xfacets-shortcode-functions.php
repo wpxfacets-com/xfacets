@@ -353,6 +353,9 @@ function xfacets_search_results_shortcode() {
 			XFacets_Woocommerce::set_woocommerce_loop_from_page_facets( $result );
 		}
 		$products_ids = wp_list_pluck( $result->items, 'post_id' );
+		if ( ! empty( $products_ids ) && function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( array_map( 'absint', $products_ids ), true, true );
+		}
 		if ( ! $submitted && class_exists( 'XFacets_Query_Debugger' ) ) {
 			XFacets_Query_Debugger::displaying( $result, 'page' );
 		}

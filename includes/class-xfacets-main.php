@@ -312,7 +312,7 @@ final class XFacets {
 		include_once XFacets_ABSPATH . 'includes/facet-usage/class-xfacets-facet-usage-report-reader.php';
 
 		/**
-		 * Site MCP server (XFT-229): transport-neutral readers and the ability/server binding.
+		 * Site MCP server: transport-neutral readers and the ability/server binding.
 		 * Loaded on every request because MCP calls are REST requests, not admin ones; nothing
 		 * is registered unless `XFacets_MCP_Gate` is open.
 		 */

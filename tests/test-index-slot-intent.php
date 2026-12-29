@@ -1,5 +1,5 @@
 <?php
-/** XFT-197 disconnect/claim intent: exact schema, invariants and the irreversible chain flags. */
+/** disconnect/claim intent: exact schema, invariants and the irreversible chain flags. */
 
 declare(strict_types=1);
 
@@ -185,4 +185,4 @@ $tests['a_claim_binds_the_authority_current_at_its_confirmation'] = static funct
 	xfacets_same( xfacets_intent_authority(), $disconnected->authority(), 'The release chain lost its own authority.' );
 };
 
-xfacets_run( $tests, 'XFT-197 index-slot intent tests' );
+xfacets_run( $tests, 'index-slot intent tests' );

@@ -98,7 +98,7 @@ let radio_groups = 0
 // the unchanged label and count. The swatch is decorative (`aria-hidden`); a broken image simply
 // disappears and the row stays a normal value.
 //
-// With `value_layout: 'buttons'` (XFT-234) the same rows render as compact text buttons inside one
+// With `value_layout: 'buttons'`, the same rows render as compact text buttons inside one
 // wrapping group named after the facet; the list layout keeps its markup exactly. Each button is
 // still the row's label around its native checkbox or radio, so selection, keyboard, focus and the
 // accessible name (label, then count) do not change. Buttons offer no swatch and no exclusion

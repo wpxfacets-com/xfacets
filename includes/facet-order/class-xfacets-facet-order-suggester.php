@@ -8,11 +8,11 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Port of the XFT-140 `suggestOrder` reference model. Pure: it reads only form rows, measured
- * usage and pins, and never stores or applies an order.
+ * Computes suggested facet orderings from form rows, measured usage, and merchant pins.
+ * Pure: it never persists or applies an order.
  *
  * Fixed positions come first: explicit merchant pins in configured order, then each Search facet
- * and each contextual-children facet (XFT-213) in its configured slot. The remaining facets with enough eligible sessions are ranked by
+ * and each contextual-children facet in its configured slot. The remaining facets with enough eligible sessions are ranked by
  * whole-percent usage bucket, ties in configured order; the rest follow in configured order.
  */
 final class XFacets_Facet_Order_Suggester {
@@ -61,13 +61,13 @@ final class XFacets_Facet_Order_Suggester {
 		);
 	}
 
-	/** A contextual-children facet (XFT-213): it keeps its configured slot, like Search. */
+	/** A contextual-children facet keeps its configured slot, like Search. */
 	public static function is_contextual( array $row ): bool {
 		return 0 < (int) ( $row['context_source_facet'] ?? 0 );
 	}
 
 	/**
-	 * Rendered facet IDs in configured order: the current order until XFT-144 stores overrides.
+	 * Rendered facet IDs in configured order, used as the baseline before overrides.
 	 *
 	 * @param array<int, array<string, mixed>> $rows
 	 * @return int[]

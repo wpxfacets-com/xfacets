@@ -1,7 +1,7 @@
-// XFT-142 store integration: request sequencing, explicit sources, and identical filtering with
+// store integration: request sequencing, explicit sources, and identical filtering with
 // facet usage on or off. The real Pinia store, API client and facet-usage modules run against a
 // stubbed browser (jQuery, history, fetch).
-// Run: node --test assets/vue/*.test.mjs
+// Run: node --test assets/vue/tests/*.test.mjs
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
@@ -107,8 +107,8 @@ async function page( { usage, bootstrap = {} } ) {
 	Object.assign( globalThis.xfacets_search_data, bootstrap )
 	const { createPinia, setActivePinia } = await import( 'pinia' )
 	setActivePinia( createPinia() )
-	const { useSearchStore } = await import( './src/stores/search-store.js?page=' + ( ++instance ) )
-	const { SOURCES } = await import( './src/facet-usage/classifier.js' )
+	const { useSearchStore } = await import( '../src/stores/search-store.js?page=' + ( ++instance ) )
+	const { SOURCES } = await import( '../src/facet-usage/classifier.js' )
 	const store = useSearchStore()
 	store.facets = {
 		cat: { id: 181, slug: 'cat', type: 'refinement_list', show_when: 'search_only', form_id: 84, values: [], selected_values: [], selected_values_excluded: [] },
@@ -221,7 +221,7 @@ test( 'filtering is identical with facet usage on and off', async () => {
 	assert.ok( on.requests.every( ( url ) => ! url.includes( 'facet' + '_usage' ) && ! url.includes( 'signed-token' ) ), 'The product request carries facet-usage data.' )
 } )
 
-test( 'XFT-144: the rendered order is stable across refinements and never changes the request', async () => {
+test( 'the rendered order is stable across refinements and never changes the request', async () => {
 	const run = async ( order ) => {
 		const { store, SOURCES } = await page( { usage: false } )
 		store.facet_orders = { 84: order }
@@ -248,7 +248,7 @@ test( 'XFT-144: the rendered order is stable across refinements and never change
 	assert.deepEqual( [ manual.selected, manual.count ], [ configured.selected, configured.count ] )
 } )
 
-test( 'XFT-81: the Query Debugger follows only the newest refinement, and only on an enabled page', async () => {
+test( 'the Query Debugger follows only the newest refinement, and only on an enabled page', async () => {
 	const { store, SOURCES } = await page( { usage: false } )
 	const events = []
 	window.xfacets_debugger = {
@@ -286,7 +286,7 @@ test( 'XFT-81: the Query Debugger follows only the newest refinement, and only o
 	assert.equal( browser.requests[3].headers['X-WP-Nonce'], undefined, 'A normal page sent a REST nonce.' )
 } )
 
-test( 'XFT-81: an expired debug nonce falls back to the public refinement instead of failing', async () => {
+test( 'an expired debug nonce falls back to the public refinement instead of failing', async () => {
 	const { store, SOURCES } = await page( { usage: false } )
 	const events = []
 	window.xfacets_debugger = { searchStarted() {}, searchSettled: ( seq, outcome ) => events.push( outcome ) }
@@ -315,7 +315,7 @@ test( 'explicit lexical bootstrap hydrates once without a second search and capt
 	assert.equal( store.search_mode, 'lexical' )
 	assert.equal( store.search_window, null )
 	assert.equal( store.count, 20 )
-	const { captureSearchContext } = await import( './src/submitted-search.js' )
+	const { captureSearchContext } = await import( '../src/submitted-search.js' )
 	assert.equal( store.search_context, captureSearchContext( store ).key )
 	assert.equal( browser.requests.length, 0 )
 	xfacets_search_data.count = 99

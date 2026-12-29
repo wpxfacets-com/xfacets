@@ -1,6 +1,6 @@
 <?php
 /**
- * Site MCP facet counts (XFT-229): `XFacets_Cache_Server_Req::$record_budget_log`. A storefront
+ * Site MCP facet counts: `XFacets_Cache_Server_Req::$record_budget_log`. A storefront
  * request whose Query DSL exceeds the gateway budget is still recorded in the admin budget log by
  * default; a request that opts out (the MCP facet counts) falls back the same way without a row.
  */

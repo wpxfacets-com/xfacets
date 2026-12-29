@@ -57,8 +57,17 @@ class XFacets_Refinement_List_Facet extends XFacets_Facet {
 				'count' => $count,
 			);
 		} else {
+			$prefetched_terms = null;
+			if ( function_exists( 'xfacets_resolve_facet_taxonomy' ) && function_exists( 'xfacets_load_tax_terms_by_slug' ) ) {
+				$taxonomy = xfacets_resolve_facet_taxonomy( $this );
+				if ( null !== $taxonomy ) {
+					$slugs            = array_merge( $this->selected_values, $this->selected_values_excluded, array_keys( $aggs ) );
+					$prefetched_terms = xfacets_load_tax_terms_by_slug( $taxonomy, $slugs );
+				}
+			}
+
 			// First add the selected values.
-			$this->set_facets_selected_values_counts( $aggs );
+			$this->set_facets_selected_values_counts( $aggs, $prefetched_terms );
 
 			// Add rest of terms.
 			// After we query the Server, we parse the server aggs slugs to wp slugs.
@@ -66,7 +75,7 @@ class XFacets_Refinement_List_Facet extends XFacets_Facet {
 			// slugs into integer keys, so an appended row could take the index of a later numeric
 			// slug and hide it (with `1` selected, a `2` bucket vanished). Insertion order is kept.
 			foreach ( $aggs as $key => $count ) {
-				$term = xfacets_map_server_term_to_wp( $this, $key, $count );
+				$term = xfacets_map_server_term_to_wp( $this, $key, $count, $prefetched_terms );
 				if ( $term && ! isset( $this->values[ $term['slug'] ] ) ) {
 					$this->values[ $term['slug'] ] = $this->take_term_identity( $term );
 				}

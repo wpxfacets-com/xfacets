@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# XFT-194 extension contracts in a NEW disposable WordPress/WooCommerce runtime, end to end.
+# extension contracts in a NEW disposable WordPress/WooCommerce runtime, end to end.
 #
 #   XFT_INT_DIR=/scratch/new-dir XFT_INT_WP_SOURCE=/path/to/wordpress \
 #   XFT_INT_SERVER_ROOT=/path/to/xfacets-server [XFT194_EVIDENCE_DIR=/path/to/dir] \
@@ -187,5 +187,5 @@ for engine in $engines; do
 	fi
 done
 
-[ "$failed" = 0 ] && note "All XFT-194 integration checks passed." || note "Some XFT-194 integration checks failed."
+[ "$failed" = 0 ] && note "All integration checks passed." || note "Some integration checks failed."
 exit "$failed"

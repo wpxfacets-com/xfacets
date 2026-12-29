@@ -1,8 +1,8 @@
-// XFT-144 storefront order: the widget renders in the server's explicit `facet_order`, never in
+// storefront order: the widget renders in the server's explicit `facet_order`, never in
 // object-key order, and a refinement response cannot move a control.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { orderFacets } from './src/facet-order.js'
+import { orderFacets } from '../src/facet-order.js'
 
 const facets = {
 	search: { id: 168, slug: 'search', form_id: 84 },

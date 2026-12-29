@@ -1,7 +1,7 @@
 <?php
-/** Export public fixtures from the disposable XFT-277 runtime only. */
+/** Export public fixtures from the disposable runtime only. */
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI || ! str_contains( home_url(), '127.0.0.1:18277' ) || ! getenv( 'XFT277_SCRATCH' ) ) {
-	throw new RuntimeException( 'Owned XFT-277 runtime and XFT277_SCRATCH required.' );
+	throw new RuntimeException( 'Owned test runtime and XFT277_SCRATCH required.' );
 }
 add_filter( 'xfacets_search_bar_is_available', '__return_true', PHP_INT_MAX );
 xfacets()->product_transport = new class {

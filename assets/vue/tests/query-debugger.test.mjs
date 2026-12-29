@@ -1,6 +1,6 @@
-// XFT-81 Query Debugger state: the displayed listing's capture, stale and failed searches,
+// Query Debugger state: the displayed listing's capture, stale and failed searches,
 // action results bound to their generation, and exact JSON display.
-// Run: node --test assets/vue/*.test.mjs
+// Run: node --test assets/vue/tests/*.test.mjs
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
@@ -15,7 +15,7 @@ import {
 	hasUnexecutedEdits,
 	resetPlayground,
 	settleSearch,
-} from './src/query-debugger-state.mjs'
+} from '../src/query-debugger-state.mjs'
 
 const receipt = ( id, final = '{"query":{"match_all":{}},"size":12}' ) => ( { capture: { id, final, generated: final }, payload: '{}', proof: 'p-' + id } )
 
@@ -111,7 +111,7 @@ test( 'display shortening is explicit and never applies to the editor text', () 
 // --- Docked UI integration: ephemeral draft, origin, guards and expiry --------------------------
 
 test( 'an edited draft keeps only its text and its first origin across several refinements', async () => {
-	const { blockedReason, currentOrigin, editState } = await import( './src/query-debugger-state.mjs' )
+	const { blockedReason, currentOrigin, editState } = await import( '../src/query-debugger-state.mjs' )
 	const state = createDebuggerState( receipt( 'page', '{"size":12}' ), { now: 0 } )
 	state.body = '{\n  "size": 5\n}'
 	state.experiment = { outcome: 'executed', executed_body: '{"size":5}', receipt: { proof: 'old' } }
@@ -144,7 +144,7 @@ test( 'an unedited body follows the newest capture without an origin', () => {
 } )
 
 test( 'the receipt lifetime and context errors block Run and Check until a new capture', async () => {
-	const { blockedReason, isExpired } = await import( './src/query-debugger-state.mjs' )
+	const { blockedReason, isExpired } = await import( '../src/query-debugger-state.mjs' )
 	const state = createDebuggerState( receipt( 'page' ), { now: 10000, ttl: 300 } )
 	assert.equal( isExpired( state, 10000 + 290000 ), false )
 	assert.equal( isExpired( state, 10000 + 296000 ), true, 'The safety margin was not applied.' )
@@ -178,7 +178,7 @@ test( 'a response that arrives after a newer search is discarded even after it s
 } )
 
 test( 'highlighting keeps every character of the formatted body', async () => {
-	const { highlightLines } = await import( './src/query-debugger-state.mjs' )
+	const { highlightLines } = await import( '../src/query-debugger-state.mjs' )
 	const text = formatJson( '{"a":-1.0e-5,"b":"x\\"y: 2","c":[true,null,{}],"d":9223372036854775807}' )
 	const lines = highlightLines( text )
 	assert.equal( lines.map( ( line ) => line.map( ( part ) => part.t ).join( '' ) ).join( '\n' ), text )
@@ -189,7 +189,7 @@ test( 'highlighting keeps every character of the formatted body', async () => {
 } )
 
 test( 'Edit in Playground loads the chosen body exactly: generated differs from final, and a not-sent body is labelled', async () => {
-	const { bodyKind, loadBody, loadPlan } = await import( './src/query-debugger-state.mjs' )
+	const { bodyKind, loadBody, loadPlan } = await import( '../src/query-debugger-state.mjs' )
 	const generated = '{"query":{"match_all":{}},"size":12,"from":0}'
 	const final = '{"query":{"match_all":{}},"size":12,"from":0,"post_filter":{"range":{"price.current":{"lte":20,"gte":1.10}}}}'
 	const customized = { capture: { id: 'page', generated, final, filtered: null }, payload: '{}', proof: 'p' }
@@ -218,7 +218,7 @@ test( 'Edit in Playground loads the chosen body exactly: generated differs from 
 } )
 
 test( 'loading another body over an edited draft needs a decision, and nothing loads without a body', async () => {
-	const { loadBody, loadPlan } = await import( './src/query-debugger-state.mjs' )
+	const { loadBody, loadPlan } = await import( '../src/query-debugger-state.mjs' )
 	const state = createDebuggerState( { capture: { id: 'page', generated: '{"size":1}', final: '{"size":1,"from":0}' }, payload: '{}', proof: 'p' } )
 	state.body = '{"size": 3}'
 	assert.equal( loadPlan( state, 'generated' ), 'confirm', 'An edited draft would be replaced silently.' )
@@ -236,7 +236,7 @@ test( 'loading another body over an edited draft needs a decision, and nothing l
 } )
 
 test( 'a generated starting point follows the newest capture while unedited and survives Reset', async () => {
-	const { loadBody } = await import( './src/query-debugger-state.mjs' )
+	const { loadBody } = await import( '../src/query-debugger-state.mjs' )
 	const capture = ( id, size ) => ( { capture: { id, generated: `{"size":${ size }}`, final: `{"size":${ size },"post_filter":{"term":{"x":1}}}` }, payload: '{}', proof: 'p-' + id } )
 	const state = createDebuggerState( capture( 'page', 1 ) )
 	loadBody( state, 'generated' )

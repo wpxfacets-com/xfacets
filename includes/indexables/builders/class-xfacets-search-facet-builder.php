@@ -35,7 +35,7 @@ class XFacets_Search_Facet_Builder extends XFacets_Abstract_Facet_Builder {
 		return array();
 	}
 
-	/** Search exclusion has no defined contract (XFT-132); the fallback adds none either. */
+	/** Search facets do not support value exclusions; the fallback adds none either. */
 	public function build_wp_filter_excluded( XFacets_Facet $facet ): XFacets_WP_Facet_Query {
 		return new XFacets_WP_Facet_Query();
 	}

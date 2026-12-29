@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-188: the shared swatch library — validation, exact identity, bounds, the atomic
+ * the shared swatch library — validation, exact identity, bounds, the atomic
  * compare-and-write repository and the authorized admin endpoints.
  *
  * Runs the production library, repository and admin controller against the in-memory WordPress

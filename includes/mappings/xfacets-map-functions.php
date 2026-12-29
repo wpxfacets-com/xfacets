@@ -41,9 +41,88 @@ function xfacets_map_cache_server_aggs_to_facet_counts( $facet_slug, $server_agg
 }
 
 /**
- * @param XFacets_Facet $facet
- * @param $key
- * @param $count
+ * Resolve the WordPress taxonomy name backing a taxonomy-based facet, or null for non-taxonomy sources.
+ *
+ * @param XFacets_Facet $facet Facet instance.
+ *
+ * @return string|null Taxonomy name, or null when the facet is not backed by WordPress terms.
+ */
+function xfacets_resolve_facet_taxonomy( $facet ): ?string {
+	$source = $facet->get_source();
+	if ( XFacets_Enum_Facet_Source::TAXONOMY === $source || XFacets_Enum_Facet_Source::PRODUCT_ATTRIBUTE === $source ) {
+		$tax = $facet->get_source_value();
+		return is_string( $tax ) && '' !== $tax ? $tax : null;
+	}
+	if ( XFacets_Enum_Facet_Source::PRODUCT_SPECIFICATION === $source ) {
+		return 'product_specifications';
+	}
+	return null;
+}
+
+/**
+ * Batch-load WordPress terms for one taxonomy by slug in a single `get_terms()` query.
+ *
+ * Avoids N+1 `get_term_by()` queries when hydrating facet aggregation buckets (for example
+ * hundreds of brands or categories on every storefront filter click). Preserves literal `'0'`
+ * slugs and skips term meta cache priming since UI rows only read `slug`, `name` and `term_id`.
+ *
+ * @param string             $tax   Taxonomy name.
+ * @param array<int, mixed>  $slugs Term slugs to load.
+ *
+ * @return array<string, object>|null Map of `slug => term object`, or null when `get_terms()` is unavailable.
+ */
+function xfacets_load_tax_terms_by_slug( string $tax, array $slugs ): ?array {
+	if ( '' === $tax || ! function_exists( 'get_terms' ) ) {
+		return null;
+	}
+
+	$normalized = array();
+	foreach ( $slugs as $slug ) {
+		if ( ! is_string( $slug ) && ! is_int( $slug ) && ! is_float( $slug ) ) {
+			continue;
+		}
+		$slug_str = (string) $slug;
+		if ( '' === $slug_str ) {
+			continue;
+		}
+		$normalized[ $slug_str ] = $slug_str;
+	}
+
+	if ( empty( $normalized ) ) {
+		return array();
+	}
+
+	$terms = get_terms(
+		array(
+			'taxonomy'               => $tax,
+			'slug'                   => array_values( $normalized ),
+			'hide_empty'             => false,
+			'update_term_meta_cache' => false,
+			'orderby'                => 'none',
+		)
+	);
+
+	if ( ! is_array( $terms ) ) {
+		return array();
+	}
+
+	$by_slug = array();
+	foreach ( $terms as $term ) {
+		if ( $term instanceof WP_Term ) {
+			$by_slug[ (string) $term->slug ] = $term;
+		} elseif ( is_object( $term ) && property_exists( $term, 'slug' ) && property_exists( $term, 'name' ) && property_exists( $term, 'term_id' ) ) {
+			$by_slug[ (string) $term->slug ] = $term;
+		}
+	}
+
+	return $by_slug;
+}
+
+/**
+ * @param XFacets_Facet              $facet            Facet instance.
+ * @param string|int                 $key              Aggregation bucket key / term slug.
+ * @param int                        $count            Product count for this value.
+ * @param array<string, object>|null $prefetched_terms Optional preloaded `slug => term` map from `xfacets_load_tax_terms_by_slug()`.
  *
  * @return array|false
  * [
@@ -52,9 +131,9 @@ function xfacets_map_cache_server_aggs_to_facet_counts( $facet_slug, $server_agg
  *      $count
  * ]
  */
-function xfacets_map_server_term_to_wp( $facet, $key, $count ) {
+function xfacets_map_server_term_to_wp( $facet, $key, $count, ?array $prefetched_terms = null ) {
 	if ( in_array( $facet->get_source(), array( XFacets_Enum_Facet_Source::TAXONOMY ) ) ) {
-		$row = xfacets_map_tax_facet_to_ui( $facet->get_source_value(), $key, $count );
+		$row = xfacets_map_tax_facet_to_ui( $facet->get_source_value(), $key, $count, $prefetched_terms );
 		// A contextual facet keeps a row for a deleted or unknown selected slug, labelled with the
 		// slug, so a filter that can no longer match anything can still be cleared. Other facets
 		// keep dropping it, as they always have.
@@ -67,9 +146,9 @@ function xfacets_map_server_term_to_wp( $facet, $key, $count ) {
 		}
 		return $row;
 	} elseif ( in_array( $facet->get_source(), array( XFacets_Enum_Facet_Source::PRODUCT_ATTRIBUTE ) ) ) {
-		return xfacets_map_tax_facet_to_ui( $facet->get_source_value(), $key, $count );
+		return xfacets_map_tax_facet_to_ui( $facet->get_source_value(), $key, $count, $prefetched_terms );
 	} elseif ( in_array( $facet->get_source(), array( XFacets_Enum_Facet_Source::PRODUCT_SPECIFICATION ) ) ) {
-		return xfacets_map_tax_facet_to_ui( 'product_specifications', $key, $count );
+		return xfacets_map_tax_facet_to_ui( 'product_specifications', $key, $count, $prefetched_terms );
 	} else {
 		return array(
 			'slug'  => $key,
@@ -86,14 +165,26 @@ function xfacets_map_server_term_to_wp( $facet, $key, $count ) {
  * model moves it out of the row before the row is sent anywhere (see
  * `XFacets_Facet::take_term_identity()`), so the storefront shape stays slug/label/count.
  *
- * @param string $tax
- * @param string $slug
- * @param int    $count
+ * @param string                     $tax              Taxonomy name.
+ * @param string|int                 $slug             Term slug.
+ * @param int                        $count            Product count for this term.
+ * @param array<string, object>|null $prefetched_terms Optional preloaded `slug => term` map.
  *
  * @return array|false False if the term no longer exists.
  */
-function xfacets_map_tax_facet_to_ui( $tax, $slug, $count ) {
-	$term = get_term_by( 'slug', $slug, $tax );
+function xfacets_map_tax_facet_to_ui( $tax, $slug, $count, ?array $prefetched_terms = null ) {
+	if ( null !== $prefetched_terms ) {
+		$lookup = (string) $slug;
+		$term   = $prefetched_terms[ $lookup ] ?? false;
+		if ( ! $term && function_exists( 'sanitize_title' ) ) {
+			$sanitized = sanitize_title( $lookup );
+			if ( '' !== $sanitized && $sanitized !== $lookup ) {
+				$term = $prefetched_terms[ $sanitized ] ?? false;
+			}
+		}
+	} else {
+		$term = get_term_by( 'slug', $slug, $tax );
+	}
 
 	if ( $term ) {
 		return array(

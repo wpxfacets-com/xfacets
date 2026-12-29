@@ -1,7 +1,7 @@
 <?php
 /**
- * XFT-154: one subscription-level DPA status for the DPA and Zero Results tabs. Popular Facets
- * is local to the site since XFT-166 and takes no part in it.
+ * one subscription-level DPA status for the DPA and Zero Results tabs. Popular Facets
+ * is local to the site since and takes no part in it.
  *
  * Uses the real DPA cache, slot assignment, Search Analytics and Facet Usage state, lifecycle gate
  * and admin bootstrap classes over an in-memory option store. Only WordPress, the transport

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { languageProgress, overallProgress } from './src/apps/admin/elastic-server/semantic-search-progress.js'
+import { languageProgress, overallProgress } from '../src/apps/admin/elastic-server/semantic-search-progress.js'
 
 test( 'preparing progress uses floor percentage so incomplete catalogues never show 100%', () => {
 	const coverage = {

@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-188 swatches in a real WordPress runtime.
+ * swatches in a real WordPress runtime.
  *
  * Run on a fresh facet-usage runtime (tests/integration/facet-usage/README.md):
  *
@@ -161,7 +161,7 @@ function xfs188_fixture(): array {
 		$product->save();
 	}
 
-	$form = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'XFT-188 swatches' ), true );
+	$form = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'swatches' ), true );
 	update_option( 'xfacets_default_filter_form_id', $form );
 	$facets = array();
 	foreach ( array(
@@ -406,7 +406,7 @@ $tests['export then import on this site changes nothing; a conflicting file chan
 	$export  = array(
 		$form => array(
 			'id'             => $form,
-			'name'           => 'XFT-188 swatches',
+			'name' => 'swatches',
 			'facets'         => array_map( static fn( $facet ) => $facet->to_admin_array(), xfacets_get_filter_form( $form )->get_facets() ),
 			'swatch_library' => XFacets_Swatch_Import::export_library( $library ),
 		),
@@ -491,4 +491,4 @@ xfs188_mode( 'elastic-search' );
 WP_CLI::runcommand( 'xfacets index rebuild --yes --force', array( 'launch' => false, 'exit_error' => true ) );
 
 fwrite( STDERR, 'RECEIPT runtime: WordPress ' . get_bloginfo( 'version' ) . ', WooCommerce ' . WC()->version . ', ' . $GLOBALS['wpdb']->db_server_info() . ', PHP ' . PHP_VERSION . "\n" );
-xfacets_run( $tests, 'XFT-188 swatches integration' );
+xfacets_run( $tests, 'swatches integration' );

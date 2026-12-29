@@ -1,5 +1,5 @@
 <?php
-/** XFT-197 index-slot barrier and fenced storage, on a MySQL-semantics wpdb double. */
+/** index-slot barrier and fenced storage, on a MySQL-semantics wpdb double. */
 
 declare(strict_types=1);
 
@@ -219,4 +219,4 @@ $tests['a_lost_fence_is_reported_even_when_a_newer_actor_already_stored_the_same
 	}
 };
 
-xfacets_run( $tests, 'XFT-197 index-slot datastore tests' );
+xfacets_run( $tests, 'index-slot datastore tests' );

@@ -199,7 +199,7 @@ export const useSearchStore = defineStore( 'search', {
 			search_request: 0,
 			// form_id: 0,
 			facets: {},
-			// Form ID => facet IDs in the order the server rendered for this page (XFT-144). Set
+			// Form ID => facet IDs in the order the server rendered for this page. Set
 			// once at mount and never changed by a refinement, so controls do not move.
 			facet_orders: {},
 			// Facet slug => true once that facet has had at least one option since this page

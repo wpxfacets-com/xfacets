@@ -149,7 +149,7 @@ class XFacets_Admin_Filter_Forms {
 			'facet_usage'      => XFacets_Admin_Facet_Usage::get_bootstrap_state(),
 			// The shared swatch library: every form uses it, each facet opts in.
 			'swatches'         => XFacets_Admin_Swatches::get_bootstrap_state(),
-			// Linked facets that cannot resolve their context (XFT-213), keyed by facet ID.
+			// Linked facets that cannot resolve their context, keyed by facet ID.
 			'context_problems' => (object) self::context_problems( (int) $filter_form->get_id() ),
 			// Requests this form's facets sent to WordPress over the managed search limits.
 			'query_budget'     => self::query_budget_state( (int) $filter_form->get_id() ),
@@ -287,7 +287,7 @@ class XFacets_Admin_Filter_Forms {
 	}
 
 	/**
-	 * What the facet editor needs for contextual children (XFT-213): the taxonomies a pin or a
+	 * Contextual-children metadata required by the facet editor: the taxonomies a pin or a
 	 * contextual facet can use, and, for each of them whose largest branch exceeds
 	 * `LARGE_BRANCH_DESCENDANTS`, the informational warning shown when a facet is linked.
 	 *
@@ -745,7 +745,7 @@ class XFacets_Admin_Filter_Forms {
 	}
 
 	/**
-	 * Apply the posted contextual-children props (XFT-213) after every other prop is known.
+	 * Apply the posted contextual-children properties after every other property is known.
 	 *
 	 * - Include descendants is stored on only where it applies (a hidden, unlinked taxonomy facet
 	 *   over an eligible hierarchical taxonomy); anywhere else it is stored off, like the other

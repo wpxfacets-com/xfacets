@@ -1,4 +1,4 @@
-// One category's facet order in the filter form editor (XFT-144, XFT-165). Works on every plan
+// Per-category facet order in the filter form editor. Works on every plan
 // and with facet-usage collection off: it reads and writes only the order store, through
 // XFacets_Facet_Order_Manager. Positions are those of the facets shoppers see in the category;
 // the server says which facets have no values there. The shared form order is never written here.

@@ -32,8 +32,9 @@ class XFacets_Admin_Settings {
 	public static $default_xfacets_settings = array(
 		'general'   => array(
 			'product' => array(
-				'is_enabled'  => true,
-				'filter_mode' => 'wp-query',
+				'is_enabled'       => true,
+				'filter_mode'      => 'wp-query',
+				'match_variations' => false,
 			),
 		),
 		'es'        => array(
@@ -185,6 +186,15 @@ class XFacets_Admin_Settings {
 		return true;
 	}
 
+	/**
+	 * Whether variation-level product attribute and stock matching is enabled.
+	 *
+	 * @return bool
+	 */
+	public static function match_variations_enabled(): bool {
+		return ! empty( self::get_settings()['general']['product']['match_variations'] );
+	}
+
 	/** Keep only the managed-service settings that remain user-configurable. */
 	private static function normalize_settings( $settings ) {
 		$settings       = is_array( $settings ) ? $settings : array();
@@ -268,14 +278,15 @@ class XFacets_Admin_Settings {
 			'active_tab' => $active_tab,
 			'general'    => array(
 				'product' => array(
-					'is_enabled'      => ! empty( $settings['general']['product']['is_enabled'] ),
-					'filter_mode'     => $settings['general']['product']['filter_mode'],
-					'total_items'     => $total_items,
-					'indexed_items'   => null,
-					'remaining_items' => null,
-					'sync_running'    => ! empty( $current_sync['running'] ) && 'product' === ( $current_sync['indexable'] ?? '' ),
+					'is_enabled'       => ! empty( $settings['general']['product']['is_enabled'] ),
+					'filter_mode'      => $settings['general']['product']['filter_mode'],
+					'match_variations' => ! empty( $settings['general']['product']['match_variations'] ),
+					'total_items'      => $total_items,
+					'indexed_items'    => null,
+					'remaining_items'  => null,
+					'sync_running'     => ! empty( $current_sync['running'] ) && 'product' === ( $current_sync['indexable'] ?? '' ),
 				),
-				// Site MCP server opt-in (XFT-229): the switch and, as one sentence, what it needs.
+				// Site MCP server opt-in: enabled flag and single-sentence status summary.
 				'mcp'     => array(
 					'enabled' => XFacets_MCP_Settings::enabled(),
 					'status'  => XFacets_MCP_Gate::message( XFacets_MCP_Gate::evaluate() ),
@@ -531,11 +542,18 @@ class XFacets_Admin_Settings {
 			$filter_mode = 'wp-query';
 		}
 
+		// Preserve stored variation matching when a legacy form submission omits the field.
+		$existing_match_variations = self::match_variations_enabled();
+		$match_variations          = isset( $_POST['product'] ) && is_array( $_POST['product'] ) && array_key_exists( 'match-variations', $_POST['product'] )
+			? ( is_scalar( $_POST['product']['match-variations'] ) && '1' === sanitize_key( wp_unslash( (string) $_POST['product']['match-variations'] ) ) )
+			: $existing_match_variations;
+
 		$new_settings = array(
 			'general'   => array(
 				'product' => array(
-					'is_enabled'  => true,
-					'filter_mode' => $filter_mode,
+					'is_enabled'       => true,
+					'filter_mode'      => $filter_mode,
+					'match_variations' => $match_variations,
 				),
 			),
 			'es-config' => array(),
@@ -608,8 +626,9 @@ class XFacets_Admin_Settings {
 			array(
 				'general'   => array(
 					'product' => array(
-						'is_enabled'  => true,
-						'filter_mode' => 'wp-query',
+						'is_enabled'       => true,
+						'filter_mode'      => 'wp-query',
+						'match_variations' => self::match_variations_enabled(),
 					),
 				),
 				'es'        => array(
@@ -641,8 +660,9 @@ class XFacets_Admin_Settings {
 			array(
 				'general' => array(
 					'product' => array(
-						'is_enabled'  => true,
-						'filter_mode' => 'wp-query',
+						'is_enabled'       => true,
+						'filter_mode'      => 'wp-query',
+						'match_variations' => self::match_variations_enabled(),
 					),
 				),
 				'es'      => array(

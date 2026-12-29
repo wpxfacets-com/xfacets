@@ -1,8 +1,8 @@
 <?php
 /**
- * XFT-188: the per-facet "Use swatches for mapped values" option.
+ * the per-facet "Use swatches for mapped values" option.
  *
- * Same harness as the XFT-183 exclusion option (production facet model, subclasses, factory,
+ * Same harness as the exclusion option (production facet model, subclasses, factory,
  * datastore, the editor's save path shared by AJAX and import, and the storefront state mapping
  * over an in-memory post/meta store). Only checkbox and radio lists over a product attribute or a
  * meta field can store or expose it; it defaults off and older files import it off.

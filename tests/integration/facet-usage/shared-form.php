@@ -1,6 +1,6 @@
 <?php
 /**
- * One shared filter form, two categories, two orders (XFT-165). Run with
+ * One shared filter form, two categories, two orders. Run with
  * `runtime.sh shared-form` after `runtime.sh up`; it needs no managed service.
  *
  * The acceptance fixture, all synthetic: one form holds every store facet (a hidden category
@@ -139,7 +139,7 @@ function xfs_fixture(): array {
 		$terms[ $key ] = (int) $term['term_id'];
 	}
 
-	$form   = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'XFT-165 shared store filters' ), true );
+	$form = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'shared store filters' ), true );
 	$facets = array(
 		'cat'  => xfs_facet( $form, 'xft165-cat', 'Categorie', array( '_type' => 'refinement_list', '_display_type' => 'checkbox', '_source' => 'taxonomy', '_source_value' => 'product_cat', '_show_when' => 'hidden', '_order' => '0' ) ),
 		'pret' => xfs_facet( $form, 'xft165-pret', 'Preț', array( '_type' => 'range', '_display_type' => 'slider', '_source' => 'woocommerce', '_source_value' => '_price', '_show_when' => 'always', '_order' => '1' ) ),
@@ -150,12 +150,12 @@ function xfs_fixture(): array {
 	}
 
 	// Jackets carry every attribute; trousers have no filling and no filling weight.
-	xfs_product( 'XFT-165 geacă puf', 'xft165-geaca-1', 400, $terms['geci'], array( 'umplutura' => 'Puf', 'material' => 'Nailon', 'greutate' => '200 g', 'marime' => 'M', 'culoare' => 'Negru' ) );
-	xfs_product( 'XFT-165 geacă sintetică', 'xft165-geaca-2', 300, $terms['geci'], array( 'umplutura' => 'Sintetic', 'material' => 'Nailon', 'greutate' => '400 g', 'marime' => 'L', 'culoare' => 'Albastru' ) );
-	xfs_product( 'XFT-165 pantaloni bumbac', 'xft165-pantaloni-1', 150, $terms['pantaloni'], array( 'material' => 'Bumbac', 'marime' => 'M', 'culoare' => 'Negru' ) );
-	xfs_product( 'XFT-165 pantaloni nailon', 'xft165-pantaloni-2', 200, $terms['pantaloni'], array( 'material' => 'Nailon', 'marime' => 'L', 'culoare' => 'Albastru' ) );
+	xfs_product( 'geacă puf', 'xft165-geaca-1', 400, $terms['geci'], array( 'umplutura' => 'Puf', 'material' => 'Nailon', 'greutate' => '200 g', 'marime' => 'M', 'culoare' => 'Negru' ) );
+	xfs_product( 'geacă sintetică', 'xft165-geaca-2', 300, $terms['geci'], array( 'umplutura' => 'Sintetic', 'material' => 'Nailon', 'greutate' => '400 g', 'marime' => 'L', 'culoare' => 'Albastru' ) );
+	xfs_product( 'pantaloni bumbac', 'xft165-pantaloni-1', 150, $terms['pantaloni'], array( 'material' => 'Bumbac', 'marime' => 'M', 'culoare' => 'Negru' ) );
+	xfs_product( 'pantaloni nailon', 'xft165-pantaloni-2', 200, $terms['pantaloni'], array( 'material' => 'Nailon', 'marime' => 'L', 'culoare' => 'Albastru' ) );
 	// One product filed directly under the parent, so the parent has a page of its own to order.
-	xfs_product( 'XFT-165 curea', 'xft165-curea-1', 50, $terms['lower'], array( 'material' => 'Bumbac', 'culoare' => 'Negru' ) );
+	xfs_product( 'curea', 'xft165-curea-1', 50, $terms['lower'], array( 'material' => 'Bumbac', 'culoare' => 'Negru' ) );
 
 	$page    = (int) wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'xft165-shop', 'post_name' => 'xft165-shop', 'post_content' => '[xfacets_filter_form form-id="' . $form . '"][xfacets_search_results]' ), true );
 	$fixture = array( 'lang' => xfacets_get_default_catalog_language(), 'terms' => $terms, 'form' => array( 'id' => $form ) + $facets, 'page' => $page, 'param' => 'f_xft165-cat' );
@@ -231,7 +231,7 @@ if ( XFacets_Facet_Usage_Store::ready() ) {
 	( new XFacets_Facet_Usage_Lifecycle() )->disable();
 }
 $GLOBALS['xfs_orders'] = xfs_form_orders( $GLOBALS['xfs_fixture'] );
-// One set of Filters per site (XFT-146): the shared form is the site's Filters for this run, as on
+// One set of Filters per site: the shared form is the site's Filters for this run, as on
 // a store where one form holds every facet. The previous default is put back when the run ends.
 $GLOBALS['xfs_previous_default'] = (int) get_option( 'xfacets_default_filter_form_id' );
 update_option( 'xfacets_default_filter_form_id', $GLOBALS['xfs_fixture']['form']['id'] );
@@ -452,14 +452,14 @@ $tests['the_results_shortcode_does_not_render_inside_itself'] = static function 
 	}
 	xfacets_same( 1, $queries, 'The results were queried again from inside their own rendering.' );
 	xfacets_contains( '<!--nested--><!--/nested-->', $html, 'The inner occurrence rendered something.' );
-	xfacets_true( str_contains( $html, 'XFT-165 pantaloni' ), 'The outer results are missing.' );
+	xfacets_true( str_contains( $html, 'pantaloni' ), 'The outer results are missing.' );
 	// And the next, separate rendering works again.
 	$_GET = $_REQUEST = array( $f['param'] => 'xft165-geci' );
 	$GLOBALS['post'] = get_post( $f['page'] );
 	$again           = do_shortcode( '[xfacets_search_results]' );
 	unset( $GLOBALS['post'] );
 	$_GET = $_REQUEST = array();
-	xfacets_true( str_contains( $again, 'XFT-165 geac' ), 'The guard stayed closed after the first rendering.' );
+	xfacets_true( str_contains( $again, 'geac' ), 'The guard stayed closed after the first rendering.' );
 };
 
 $tests['restore_returns_only_the_selected_category_to_the_form_order'] = static function (): void {
@@ -670,4 +670,4 @@ $tests['no_cat_applies_its_suggestion_to_the_shared_default_order_all_or_nothing
 	xfacets_same( array( 'pret', 'marime', 'material', 'culoare' ), xfs_seen( $f, 'pantaloni' )['seen'], 'Pantaloni does not end in the acceptance order.' );
 };
 
-xfacets_run( $tests, 'XFT-165 shared form, two categories' );
+xfacets_run( $tests, 'shared form, two categories' );

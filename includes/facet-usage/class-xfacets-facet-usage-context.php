@@ -13,12 +13,12 @@ defined( 'ABSPATH' ) || exit;
  * Decides whether a request may produce facet-usage events and under which context, and signs
  * that context for the browser.
  *
- * Collection context = category scope + form revision. The gates and their order are part of
- * the XFT-140 contract (fixtures X01–X16): collection enabled, not a shop manager, not
- * identifiable automation, a category scope, and the configured default form. Since XFT-146 the
- * page and every refinement resolve only the site's Filters (the default form), so the last gate
- * is an invariant guard: a scope or token naming any other form is still refused with
- * `refinement_form_unresolved`. Popular Facets is local and available on every
+ * Collection context = category scope + form revision. Eligibility gates are evaluated in a
+ * fixed order: collection enabled, not a shop manager, not identifiable automation, a valid
+ * category scope, and the configured default form. Because page rendering and refinements
+ * resolve only the site's default Filters form, the last gate acts as an invariant guard: a
+ * scope or token naming any other form is refused with `refinement_form_unresolved`. Popular
+ * Facets is local and available on every
  * plan: the pure resolver keeps the contract's first gate (`managed_main`) so the frozen
  * fixtures replay, and this site's wiring always passes it.
  *
@@ -64,8 +64,8 @@ final class XFacets_Facet_Usage_Context {
 		if ( ! isset( $resolved['scope'] ) ) {
 			return array( 'ineligible' => (string) ( $resolved['unscoped'] ?? 'no_scope' ) );
 		}
-		// Only the site's Filters (the default form) is ever resolved, on page render and on
-		// refinement alike (XFT-146). Kept as a guard so no other form's context can be issued.
+		// Only the site's default Filters form is resolved on page render and refinements alike.
+		// Kept as a guard so no other form's context can be issued.
 		if ( $resolved['scope']['form_id'] !== $default_form_id ) {
 			return array( 'ineligible' => 'refinement_form_unresolved' );
 		}

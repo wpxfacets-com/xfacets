@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-81 Query Debugger in a real WordPress runtime: capture, Run, Check product, access, failure
+ * Query Debugger in a real WordPress runtime: capture, Run, Check product, access, failure
  * paths and side effects, against the real gateway client, es-gateway and Elasticsearch.
  *
  * Run on a fresh facet-usage runtime (see README.md in this directory):
@@ -90,20 +90,20 @@ function xft81_fixture(): array {
 	delete_transient( 'wc_attribute_taxonomies' );
 	WC_Cache_Helper::invalidate_cache_group( 'woocommerce-attributes' );
 	xft81_register_attributes();
-	$category = (int) wp_insert_term( 'XFT-81 shirts', 'product_cat', array( 'slug' => 'xft81-shirts' ) )['term_id'];
+	$category = (int) wp_insert_term( 'shirts', 'product_cat', array( 'slug' => 'xft81-shirts' ) )['term_id'];
 
 	$ids = array();
 	for ( $i = 1; $i <= 14; $i++ ) {
 		$sku         = sprintf( 'XFT81-B%02d', $i );
-		$ids[ $sku ] = xft81_simple( $sku, 'XFT-81 blue shirt ' . $i, 9.0 + $i, 'Blue', 'Zeta', $category );
+		$ids[ $sku ] = xft81_simple( $sku, 'blue shirt ' . $i, 9.0 + $i, 'Blue', 'Zeta', $category );
 	}
-	$ids['XFT81-RED-ACME']  = xft81_simple( 'XFT81-RED-ACME', 'XFT-81 red acme shirt', 11.5, 'Red', 'Acme', $category );
-	$ids['XFT81-BLUE-ACME'] = xft81_simple( 'XFT81-BLUE-ACME', 'XFT-81 blue acme shirt', 12.5, 'Blue', 'Acme', $category );
-	$ids['XFT81-DRAFT']     = xft81_simple( 'XFT81-DRAFT', 'XFT-81 draft shirt', 13.5, 'Blue', 'Zeta', $category, array( 'status' => 'draft' ) );
-	$ids['XFT81-STALE']     = xft81_simple( 'XFT81-STALE', 'XFT-81 later hidden shirt', 9.5, 'Blue', 'Zeta', $category );
+	$ids['XFT81-RED-ACME'] = xft81_simple( 'XFT81-RED-ACME', 'red acme shirt', 11.5, 'Red', 'Acme', $category );
+	$ids['XFT81-BLUE-ACME'] = xft81_simple( 'XFT81-BLUE-ACME', 'blue acme shirt', 12.5, 'Blue', 'Acme', $category );
+	$ids['XFT81-DRAFT'] = xft81_simple( 'XFT81-DRAFT', 'draft shirt', 13.5, 'Blue', 'Zeta', $category, array( 'status' => 'draft' ) );
+	$ids['XFT81-STALE'] = xft81_simple( 'XFT81-STALE', 'later hidden shirt', 9.5, 'Blue', 'Zeta', $category );
 
 	$variable = new WC_Product_Variable();
-	$variable->set_name( 'XFT-81 variable shirt' );
+	$variable->set_name( 'variable shirt' );
 	$variable->set_sku( 'XFT81-VAR' );
 	$variable->set_status( 'publish' );
 	$variable->set_category_ids( array( $category ) );
@@ -120,7 +120,7 @@ function xft81_fixture(): array {
 	}
 	WC_Product_Variable::sync( $ids['XFT81-VAR'] );
 
-	$form   = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'XFT-81 Filters' ), true );
+	$form = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'Filters' ), true );
 	$facets = array(
 		'color' => xft81_facet( $form, 'xft81-color', 'Colour', array( '_type' => 'refinement_list', '_display_type' => 'checkbox', '_source' => 'product_attribute', '_source_value' => 'pa_xft81-color', '_show_when' => 'always', '_order' => '0' ) ),
 		'brand' => xft81_facet( $form, 'xft81-brand', 'Brand', array( '_type' => 'refinement_list', '_display_type' => 'checkbox', '_source' => 'product_attribute', '_source_value' => 'pa_xft81-brand', '_show_when' => 'always', '_order' => '1' ) ),
@@ -153,7 +153,7 @@ function xft81_install_hook(): void {
 	// Written after this process loaded its must-use plugins, so it is also included below.
 	file_put_contents(
 		$path,
-		"<?php\n// XFT-81 runtime-only fixture: a customer final filter switched by an option. Never install on a real site.\n"
+		"<?php\n// runtime-only fixture: a customer final filter switched by an option. Never install on a real site.\n"
 		. "add_filter( 'xfacets_search_query_dsl', static function ( \$body ) {\n"
 		. "\tif ( 'custom' !== get_option( 'xft81_dsl_hook' ) ) { return \$body; }\n"
 		. "\t\$body['post_filter']['bool']['must'][] = array( 'range' => array( 'price.current' => array( 'lte' => 20 ) ) );\n"
@@ -458,4 +458,4 @@ $tests['tools_write_no_configuration_history_or_analytics'] = static function ()
 	xfacets_same( array( 'xfacets_debug_rate_1_' . get_current_user_id() ), $wpdb->get_col( "SELECT REPLACE(option_name, '_transient_', '') FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_xfacets\\_debug%'" ), 'The tool stored something other than its rate counter.' );
 };
 
-xfacets_run( $tests, 'XFT-81 Query Debugger runtime' );
+xfacets_run( $tests, 'Query Debugger runtime' );

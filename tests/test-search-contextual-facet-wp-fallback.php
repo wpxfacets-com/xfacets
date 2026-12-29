@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213 contextual children on the WordPress fallback: the real `XFacets_WP_Query` and the real
+ * contextual children on the WordPress fallback: the real `XFacets_WP_Query` and the real
  * builders run against the shared SQLite fixture (see `lib/contextual-facet-fixture.php`), so the
  * assertions are on product IDs, totals and buckets. The rows follow the plan's validation matrix:
  * legacy, descendant pin, child selection, OR, AND with an attribute, branch exclusion, invalid
@@ -119,4 +119,4 @@ $tests = array(
 	},
 );
 
-xfacets_run( $tests, 'XFT-213 contextual facet WordPress fallback' );
+xfacets_run( $tests, 'contextual facet WordPress fallback' );

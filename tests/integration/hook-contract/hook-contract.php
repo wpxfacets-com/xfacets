@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-194 extension contracts in a real WordPress/WooCommerce runtime, over real HTTP.
+ * extension contracts in a real WordPress/WooCommerce runtime, over real HTTP.
  *
  * Run through tests/integration/hook-contract/run.sh, which builds a fresh disposable runtime with
  * runtime.sh, links fixture-plugin.php as a must-use plugin, starts `runtime.sh serve` and then
@@ -560,4 +560,4 @@ register_shutdown_function(
 	}
 );
 
-xfacets_run( $tests, 'XFT-194 hook contracts' );
+xfacets_run( $tests, 'hook contracts' );

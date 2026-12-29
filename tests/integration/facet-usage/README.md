@@ -13,14 +13,14 @@ export XFT_INT_WP_SOURCE=/path/to/a/wordpress/site      # core + wp-content/plug
 export XFT_INT_SERVER_ROOT=/path/to/xfacets-server      # its services/es-gateway (with vendor/) is mounted read-only
 tests/integration/facet-usage/runtime.sh up        # ~30 s
 tests/integration/facet-usage/runtime.sh popular   # local Popular Facets on real MariaDB, ~40 s
-tests/integration/facet-usage/runtime.sh shared-form  # XFT-165 one form, two categories, two orders, ~15 s
-tests/integration/facet-usage/runtime.sh order     # XFT-144 per-category order (after popular), ~20 s
-tests/integration/facet-usage/runtime.sh search-fields  # XFT-169 search fields and matching modes, on a fresh runtime, ~60 s
+tests/integration/facet-usage/runtime.sh shared-form # one form, two categories, two orders, ~15 s
+tests/integration/facet-usage/runtime.sh order # per-category order (after popular), ~20 s
+tests/integration/facet-usage/runtime.sh search-fields # search fields and matching modes, on a fresh runtime, ~60 s
 tests/integration/facet-usage/runtime.sh serve &   # HTTP on 127.0.0.1:19243 (XFT_INT_WEB_PORT)
 node tests/integration/facet-usage/order-browser.mjs [dir]    # storefront order, keyboard, mobile drawer and admin (after order)
 node tests/integration/facet-usage/shared-form-browser.mjs [dir]  # the jackets/trousers acceptance on the storefront and in the editor (after shared-form)
 node tests/integration/facet-usage/popular-browser.mjs [dir]  # consent, session cookie, withdrawal and the admin switch (after order-browser)
-node tests/integration/facet-usage/search-fields-browser.mjs [dir]  # XFT-169 Search Bar / facet field editor (after search-fields)
+node tests/integration/facet-usage/search-fields-browser.mjs [dir] # Search Bar / facet field editor (after search-fields)
 tests/integration/facet-usage/runtime.sh down      # removes exactly what up created (stop serve first)
 ```
 
@@ -33,20 +33,20 @@ deletion, rate limit and daily budget. The site has no managed assignment or lic
 run, and the run asserts that it made no HTTP request. It ends with collection on and a busy
 category that has a suggestion.
 
-`shared-form` runs `shared-form.php`, the XFT-165 acceptance fixture: one form with a hidden
+`shared-form` runs `shared-form.php`, the acceptance fixture: one form with a hidden
 category facet, Preț, Umplutură, Material, Greutate umplutură, Mărime and Culoare; Upper → Geci
 iarnă with every attribute and Lower → Pantaloni without the two filling attributes. It proves on
 the WordPress engine that empty facets are not rendered, that the editor counts positions over
 the facets shoppers see, manual ordering with collection off, pins, Apply for one category, form
 and language only, no parent inheritance, appended and deleted facets, and Restore. For the run
-its form is the site's Filters (the default form, XFT-146); the previous default is restored when
+its form is the site's Filters (the default form); the previous default is restored when
 it ends. It ends with Pantaloni ordered Preț, Mărime, Material, Culoare; `shared-form-browser.mjs` then deletes the
 synthetic usage, asserts that there is none and that collection is off, and repeats the
 acceptance in Chrome.
 
 `order` reuses that data for Apply, connects the runtime to managed Main for its own purpose
 (comparing managed and WordPress filtering), makes the synthetic form the default one (the
-site's one set of Filters: every page and REST refinement resolves only it, XFT-146) and leaves one category's order applied for
+site's one set of Filters: every page and REST refinement resolves only it) and leaves one category's order applied for
 `order-browser.mjs`. Wait for Elasticsearch to be green before `order`; if the gateway answers
 503 on a reused runtime, start a fresh one.
 
@@ -132,7 +132,7 @@ real container or user directory can be reached.
 The HTTP status of an admin AJAX response is not observable under WP-CLI; the scenarios assert
 its JSON body.
 
-`search-fields` runs `search-fields.php` (XFT-169) on a fresh runtime: thirteen synthetic
+`search-fields` runs `search-fields.php` on a fresh runtime: thirteen synthetic
 `xft169-` products with code-like SKUs, a SKU-only Exact Search facet, a descriptive Text facet
 and a facet without its own fields, all saved through the facet CRUD path, and a mixed Search Bar.
 After a real gateway sync it checks Exact/Prefix/Text eligibility (case, hyphens, dots, typos,

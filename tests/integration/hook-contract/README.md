@@ -1,4 +1,4 @@
-# XFT-194 extension contracts — WordPress integration
+# extension contracts — WordPress integration
 
 The unit suites (`tests/test-hook-contract-*.php`, `tests/test-search-listing-hooks.php`) stub
 WordPress, and the Batch C browser smoke (`../browser-events/`) answers every request from the

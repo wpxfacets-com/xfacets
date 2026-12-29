@@ -1,4 +1,4 @@
-# Search Bar taxonomy destinations (XFT-277)
+# Search Bar taxonomy destinations
 
 Run `scenario.php` once on a fresh, disposable WordPress + WooCommerce installation loading this
 checkout. Its home URL must be `http://127.0.0.1:18277`. It creates synthetic products, categories,

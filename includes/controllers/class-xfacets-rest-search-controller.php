@@ -233,7 +233,10 @@ class XFacets_REST_Search_Controller {
 	 * @return string
 	 */
 	private function render_results( $result ) {
-		$product_ids     = wp_list_pluck( $result->items, 'post_id' );
+		$product_ids = wp_list_pluck( $result->items, 'post_id' );
+		if ( ! empty( $product_ids ) && function_exists( '_prime_post_caches' ) ) {
+			_prime_post_caches( array_map( 'absint', $product_ids ), true, true );
+		}
 		$switched_locale = false;
 		$locale          = xfacets_get_current_catalog_locale();
 		if ( ! is_wp_error( $locale ) && get_locale() !== $locale ) {

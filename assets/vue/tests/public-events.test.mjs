@@ -1,9 +1,9 @@
-// XFT-194 Batch C: `xfacets:results-updated` and `xfacets:search-failed` from the real Pinia store,
+// `xfacets:results-updated` and `xfacets:search-failed` from the real Pinia store,
 // API client and public-events module, against a stubbed browser: two results containers that are
 // real `EventTarget`s, a jQuery stand-in that replaces their HTML, and deferred fetch responses.
 // Node's EventTarget has no DOM tree, so propagation to `document` is asserted by the event's
 // flags here and observed for real in tests/integration/browser-events/results-events-browser.mjs.
-// Run: node --test assets/vue/*.test.mjs
+// Run: node --test assets/vue/tests/*.test.mjs
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
@@ -116,8 +116,8 @@ async function page( { initial = true, apps = 1, href } = {} ) {
 	resetBrowser( { initial, href } )
 	const { createPinia, setActivePinia } = await import( 'pinia' )
 	setActivePinia( createPinia() )
-	const { useSearchStore } = await import( './src/stores/search-store.js?events=' + ( ++instance ) )
-	const { SOURCES } = await import( './src/facet-usage/classifier.js' )
+	const { useSearchStore } = await import( '../src/stores/search-store.js?events=' + ( ++instance ) )
+	const { SOURCES } = await import( '../src/facet-usage/classifier.js' )
 	const store = useSearchStore()
 	store.page = 2
 	store.facets = {
@@ -308,7 +308,7 @@ test( 'a search starting before the page-load event dispatches cancels it', asyn
 	resetBrowser()
 	const { createPinia, setActivePinia } = await import( 'pinia' )
 	setActivePinia( createPinia() )
-	const { useSearchStore } = await import( './src/stores/search-store.js?events=' + ( ++instance ) )
+	const { useSearchStore } = await import( '../src/stores/search-store.js?events=' + ( ++instance ) )
 	const store = useSearchStore()
 	store.facets = { brand: { id: 111, slug: 'brand', type: 'refinement_list', show_when: 'always', form_id: 84, values: [], selected_values: [], selected_values_excluded: [] } }
 	const received = listen()

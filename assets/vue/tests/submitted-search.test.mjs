@@ -1,5 +1,5 @@
 // Optional submitted-search consumer: actual Pinia actions/API, deferred fetch and synthetic DOM.
-// Run: node --test assets/vue/submitted-search.test.mjs
+// Run: node --test assets/vue/tests/submitted-search.test.mjs
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
@@ -38,7 +38,7 @@ async function page() {
 	}
 	const { createPinia, setActivePinia } = await import( 'pinia' )
 	setActivePinia( createPinia() )
-	const { useSearchStore } = await import( './src/stores/search-store.js?submitted=' + ++instance )
+	const { useSearchStore } = await import( '../src/stores/search-store.js?submitted=' + ++instance )
 	const store = useSearchStore()
 	store.count = 800
 	store.facets = {
@@ -107,7 +107,7 @@ test( 'stable hybrid context accepts bounded pages including the final page', as
 
 test( 'the gateway-produced hybrid fixture supplies the exact public window without a catalogue total', async () => {
 	const { store } = await page()
-	const fixture = JSON.parse( readFileSync( new URL( '../../tests/fixtures/submitted-search-hybrid-v2.json', import.meta.url ), 'utf8' ) )
+	const fixture = JSON.parse( readFileSync( new URL( '../../../tests/fixtures/submitted-search-hybrid-v2.json', import.meta.url ), 'utf8' ) )
 	const data = payload( { available: 2 } )
 	data.search = fixture.search
 	await reply( store.search_products(), data )
@@ -183,7 +183,7 @@ test( 'actual provider extended fixture supplies the final four candidates metad
 	store.limit = 48
 	await reply( store.search_products(), payload( { size: 48 } ) )
 	store.goto_page( 3 )
-	const fixture = JSON.parse( readFileSync( new URL( '../../tests/fixtures/submitted-search-extended-window-v2.json', import.meta.url ), 'utf8' ) )
+	const fixture = JSON.parse( readFileSync( new URL( '../../../tests/fixtures/submitted-search-extended-window-v2.json', import.meta.url ), 'utf8' ) )
 	const data = payload( { size: 48, page: 3 } ); data.search = fixture.search
 	await reply( store.search_products(), data )
 	assert.equal( store.offset, 96 )
@@ -440,7 +440,7 @@ test( 'an initial later-page hybrid response cannot relabel the server-rendered 
 
 test( 'transport receives a defensive facet copy and cannot mutate submitted store inputs', async () => {
 	const { store } = await page()
-	const { default: api } = await import( './src/api.js' )
+	const { default: api } = await import( '../src/api.js' )
 	const original = api.search_products
 	let captured
 	api.search_products = ( args ) => {
@@ -586,7 +586,7 @@ test( 'the actual facets component binds Next to the hydrated shared store and r
 	const handlers = []
 	// Run the component's actual setup/binding code with its imports supplied explicitly.
 	// The synthetic DOM only records delegated listeners; the Pinia actions/API remain real.
-	const source = readFileSync( new URL( './src/apps/Facets.vue', import.meta.url ), 'utf8' )
+	const source = readFileSync( new URL( '../src/apps/Facets.vue', import.meta.url ), 'utf8' )
 	const setup = source.split( '<script setup>' )[1].split( '</script>' )[0].replace( /^import .*$/gm, '' )
 	runInNewContext( setup, {
 		jQuery: ( selector ) => ( { trigger() {}, on( event, delegated, handler ) { handlers.push( { selector, event, delegated, handler } ) } } ),

@@ -1,6 +1,6 @@
 <?php
 /**
- * Every privileged Filters editor handler acts on the site's Filters only (XFT-146).
+ * Every privileged Filters editor handler acts on the site's Filters only.
  *
  * A request naming another saved form, a missing or deleted form, a malformed ID, or a facet of
  * another form is refused and changes nothing: no form is created, renamed or deleted, no facet

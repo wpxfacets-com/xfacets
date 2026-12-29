@@ -1,5 +1,5 @@
 {
-  "about": "XFT-140 synthetic golden cases for category facet usage, revised 2026-09-27 after review. Contract: Notion specification 'Category facet usage and adaptive ordering'. Placeholders {rev:<form>} expand to formRevision() of that form. Facet IDs mirror the local demo form 84; form 85 adds facet 195; form 86 renders the category facet. All data is synthetic. The gateway cases are sequential interleavings in one process, not real concurrency.",
+  "about": "Synthetic golden cases for category facet usage and adaptive facet ordering. Placeholders {rev:<form>} expand to formRevision() of that form. Form 84 is the baseline form, form 85 adds facet 195, and form 86 renders the category facet. All data is synthetic; gateway cases model sequential interleavings in a single process rather than live concurrency.",
   "site": {
     "default_form_id": 84,
     "terms": {

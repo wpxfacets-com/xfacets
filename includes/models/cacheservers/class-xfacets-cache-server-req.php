@@ -31,6 +31,14 @@ class XFacets_Cache_Server_Req {
 	public $force_wp = false;
 
 	/**
+	 * When true, require one visible purchasable variation to satisfy selected product attributes
+	 * and stock status together on variable products. Null falls back to the saved plugin setting.
+	 *
+	 * @var bool|null
+	 */
+	public $match_variations = null;
+
+	/**
 	 * Pagination offset (number of products to skip).
 	 *
 	 * @var int

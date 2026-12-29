@@ -1,9 +1,9 @@
-// XFT-169 admin browser scenario: the shared Search fields editor in the Search Bar tab and in the
+// admin browser scenario: the shared Search fields editor in the Search Bar tab and in the
 // Search facet modal. A real Chrome checks the obsolete Fields URL, the inline editor's focus and
 // Escape handling (inside the facet modal too), one save flow per screen, reload persistence and
 // that a facet save never changes the Search Bar or another facet.
 //
-//   XFT_INT_DIR=… runtime.sh search-fields      # leaves the XFT-169 form and Search Bar
+// XFT_INT_DIR=… runtime.sh search-fields # leaves the form and Search Bar
 //   XFT_INT_DIR=… runtime.sh serve &
 //   XFT_INT_DIR=… node tests/integration/facet-usage/search-fields-browser.mjs [screenshot-dir]
 //
@@ -339,5 +339,5 @@ try {
 	await chrome.close()
 }
 
-console.log( failures ? `${ failures } failed` : 'All XFT-169 admin browser checks passed.' )
+console.log( failures ? `${ failures } failed`: 'All admin browser checks passed.' )
 process.exit( failures ? 1 : 0 )

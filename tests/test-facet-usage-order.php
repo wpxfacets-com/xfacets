@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-144 manual per-category order: the O01–O09 precedence and K01–K09 composite fixtures, the
+ * manual per-category order: the O01–O09 precedence and K01–K09 composite fixtures, the
  * term-meta store (conditional writes, idempotency, validation), the apply/pin/unpin/restore
  * service, two categories sharing one form, and language isolation. Synthetic data only.
  */
@@ -68,13 +68,13 @@ require_once dirname( __DIR__ ) . '/includes/facet-order/class-xfacets-facet-ord
 require_once dirname( __DIR__ ) . '/includes/facet-usage/class-xfacets-facet-usage-report.php';
 require_once __DIR__ . '/lib/assertions.php';
 
-const XFACETS_USAGE_FIXTURES_SHA256 = '238992a459f09260fd61067ea4f2c847319b1a6366b697b7c63d3713a7842966';
+const XFACETS_USAGE_FIXTURES_SHA256 = 'a5a564525715c9ca63d766740b2f5a803ae0d5c17f0addcba8b2c37280f6d468';
 const XF_NOW = 1790640000; // 2026-09-29T00:00:00Z
 
 function xf_fixtures(): array {
 	$raw = (string) file_get_contents( __DIR__ . '/fixtures/facet-usage-v1.json' );
 	if ( XFACETS_USAGE_FIXTURES_SHA256 !== hash( 'sha256', $raw ) ) {
-		throw new RuntimeException( 'The facet-usage fixtures differ from the XFT-140 source of truth.' );
+		throw new RuntimeException( 'The facet-usage fixtures differ from the pinned SHA-256.' );
 	}
 
 	return json_decode( $raw, true, 64, JSON_THROW_ON_ERROR );
@@ -359,7 +359,7 @@ $tests['arranging_puts_shown_facets_first_and_keeps_pins_among_them'] = static f
 	xfacets_same( array_values( array_diff( $stored, array( 3 ) ) ), XFacets_Facet_Order_Resolver::reconcile( array_values( array_filter( $rows, static fn( array $r ): bool => 3 !== $r['id'] ) ), $stored, array( 5 => 2 ) ), 'A deleted facet was not dropped.' );
 };
 
-/** XFT-213 AC11: a contextual-children facet is neither the scope nor ranked. */
+/** a contextual-children facet is neither the scope nor ranked. */
 function xf_contextual_child( array $changes = array() ): array {
 	return array_replace( array( 'id' => 231, 'slug' => 'subcat', 'type' => 'refinement_list', 'display_type' => 'checkbox', 'source' => 'taxonomy', 'source_value' => 'product_cat', 'show_when' => 'always', 'order' => 3, 'context_source_facet' => 181 ), $changes );
 }

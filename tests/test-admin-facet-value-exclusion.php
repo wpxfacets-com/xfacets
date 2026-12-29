@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-183: the per-facet "Enable value exclusion" option.
+ * the per-facet "Enable value exclusion" option.
  *
  * Runs the production facet model, facet subclasses, factory, facet datastore, the admin
  * editor's save path (shared by the AJAX save and the JSON import) and the storefront state

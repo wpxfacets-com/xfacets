@@ -1,6 +1,6 @@
 <?php
 /**
- * The Search Bar bootstrap must carry the provider key that establishes REST language (XFT-236).
+ * The Search Bar bootstrap must carry the provider key that establishes REST language.
  *
  * The bar used to send the site locale (`de_DE`) as `lang`. Polylang establishes REST language from
  * `sanitize_key( $lang )` matched against its languages and falls back to the default language when

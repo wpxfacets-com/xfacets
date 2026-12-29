@@ -3,9 +3,9 @@
  * D25: Search exclusions, fallback exclusion parity and range input shapes.
  *
  * The Search cases characterize current behaviour of the real request reader and query
- * builders for XFT-132; they are not a statement that it is correct, and name what happens
+ * builders; they are not a statement that it is correct, and name what happens
  * today so a later correction has a red-to-green anchor. The fallback exclusion cases are
- * XFT-133 controls: they failed before the fallback had an excluded filter. What that filter
+ * controls: they failed before the fallback had an excluded filter. What that filter
  * returns is verified by executing it in `test-search-wp-fallback-exclusions.php`.
  *
  * Run with: php tests/test-search-facet-exclusions-and-range-inputs.php

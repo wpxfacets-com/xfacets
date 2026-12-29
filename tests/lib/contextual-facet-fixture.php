@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213 shared fixture for the contextual-children unit suites: the WordPress functions the
+ * shared fixture for the contextual-children unit suites: the WordPress functions the
  * resolver, the taxonomy builders, the fallback query and hydration call, answered from a
  * WordPress-shaped SQLite schema, and the synthetic hierarchy below on three hierarchical
  * taxonomies plus one flat attribute.
@@ -168,6 +168,7 @@ function xft213_term_rows( string $where, array $args ): array {
 }
 
 function get_term_by( $field, $value, $taxonomy ) {
+	$GLOBALS['xft213_get_term_by_calls'] = ( $GLOBALS['xft213_get_term_by_calls'] ?? 0 ) + 1;
 	$rows = xft213_term_rows( 't.slug = %s AND tt.taxonomy = %s', array( (string) $value, $taxonomy ) );
 	return $rows ? $rows[0] : false;
 }
@@ -185,8 +186,17 @@ function get_terms( $args ) {
 		$vals[]  = (int) $args['parent'];
 	}
 	if ( isset( $args['slug'] ) ) {
-		$where[] = 't.slug = %s';
-		$vals[]  = (string) $args['slug'];
+		if ( is_array( $args['slug'] ) ) {
+			$slugs = array_values( array_filter( array_map( 'strval', $args['slug'] ), static fn( $s ) => '' !== $s ) );
+			if ( empty( $slugs ) ) {
+				return array();
+			}
+			$where[] = 't.slug IN ( ' . implode( ', ', array_fill( 0, count( $slugs ), '%s' ) ) . ' )';
+			$vals    = array_merge( $vals, $slugs );
+		} else {
+			$where[] = 't.slug = %s';
+			$vals[]  = (string) $args['slug'];
+		}
 	}
 	if ( isset( $args['include'] ) ) {
 		$ids = array_map( 'intval', (array) $args['include'] );

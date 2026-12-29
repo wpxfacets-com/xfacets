@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213 drift guard: the client-side Query DSL budget must use exactly the bounds of the
+ * drift guard: the client-side Query DSL budget must use exactly the bounds of the
  * gateway validator. Parses the es-gateway source (read-only) and compares every limit, the
  * allowed body keys, the forbidden keys, the forbidden values and the target keys.
  *
@@ -96,4 +96,4 @@ $tests = array(
 	},
 );
 
-xfacets_run( $tests, 'XFT-213 Query DSL budget drift guard (' . $xft213_gateway . ')' );
+xfacets_run( $tests, 'Query DSL budget drift guard (' . $xft213_gateway. ')' );

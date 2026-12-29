@@ -822,7 +822,7 @@ body.xkit-panel-open {
   }
 }
 
-// Value layout (XFT-234): swatch and exclusion rows stay visible but disabled while the facet shows
+// Value layout: swatch and exclusion rows stay visible but disabled while the facet shows
 // its values as buttons, and switching a list that uses either asks first.
 .xkit-switch-row.is-disabled {
   .xkit-switch-row__label { color: var(--xkit-contrast-3); }

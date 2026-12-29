@@ -1,5 +1,18 @@
 *** XFacets — Advanced Product Filters for WooCommerce ***
 
+2026-12-29 - version 0.2.2
+
+* Add opt-in variation-level product attribute and stock matching (XFacets → Settings → General → Match variation attributes and stock, off by default): requires a single visible, purchasable variation to satisfy selected product attributes and stock status together across both Managed Elasticsearch and the free WordPress fallback, with accurate disjunctive sidebar counts, wildcard ("Any value") support without double-counting, and non-variation parent attribute support — with no reindex required.
+* Speed up storefront filtering and indexing: batch facet term lookups per taxonomy, prime post/meta/term/thumbnail caches in bulk before rendering the WooCommerce grid, remove redundant JOINs and reuse base ID queries in the local WordPress fallback (with accurate WooCommerce price-range filtering), and prime product, variation, and taxonomy caches in batches during sync.
+* Automatically reconcile managed-environment endpoint and entitlement changes without manual reconnect, and reflect Search Analytics availability cleanly for shared trial plans.
+
+2026-12-16 - version 0.2.1
+
+* Replace the plain Gutenberg placeholders for `xfacets/filter-form` and `xfacets/search-results` with schematic editor previews, custom block icons, and read-only Inspector panels reflecting the site's configured filters and WooCommerce grid settings (without running live product queries in the editor).
+* Add a dismissible Quick Start card on XFacets → Filters for fresh installs with a one-click Create draft filter page action that creates a private 2-column Draft page with both Gutenberg blocks pre-arranged.
+* Add Block Editor as the first card in XFacets → Filters → How to use alongside the Shortcode and PHP function snippets.
+* Add Filters and Settings quick action links plus a Docs meta link on the Plugins screen.
+
 2026-12-07 - version 0.2.0
 
 * Add opt-in Semantic Search (AI Search) for paid managed Elasticsearch environments under Elastic Server → Search Bar. Submitted storefront searches combine exact SKU protection, lexical matching and managed vector similarity while keeping facet-only and filtered browsing 100% exact lexical, with automatic lexical fallback whenever the AI service is unavailable or disabled.

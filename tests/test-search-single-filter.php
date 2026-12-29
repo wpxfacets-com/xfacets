@@ -1,6 +1,6 @@
 <?php
 /**
- * One set of Filters per site (XFT-146): the page render, the shortcode, the PHP helper and
+ * One set of Filters per site: the page render, the shortcode, the PHP helper and
  * every REST refinement resolve the same configured default filter form.
  *
  * Covers the legacy `form-id` policy (omitted, default, other, missing, deleted, malformed),

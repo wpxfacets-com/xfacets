@@ -88,23 +88,18 @@ class XFacets_Range_Facet_Builder extends XFacets_Abstract_Facet_Builder {
 
 	public function build_wp_filter( XFacets_Facet $facet ): XFacets_WP_Facet_Query {
 		global $wpdb;
-		$q       = new XFacets_WP_Facet_Query();
-		$key     = $facet->get_source_value();
-		$slug    = $facet->get_slug();
-		$id      = $this->sql_identifier( $key );
-		$alias_s = 'p_meta_' . $id . '_s';
-		$alias_e = 'p_meta_' . $id . '_e';
+		$q     = new XFacets_WP_Facet_Query();
+		$key   = $facet->get_source_value();
+		$slug  = $facet->get_slug();
+		$alias = 'p_meta_' . $this->sql_identifier( $key );
 
-		$q->from[ $slug ] = $wpdb->prepare(
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Aliases are sanitized by sql_identifier().
-			"INNER JOIN {$wpdb->postmeta} {$alias_s} ON ( p.id = {$alias_s}.post_id AND {$alias_s}.meta_key = %s ) INNER JOIN {$wpdb->postmeta} {$alias_e} ON ( p.id = {$alias_e}.post_id AND {$alias_e}.meta_key = %s )",
-			$key,
-			$key
-		);
-
+		// A single correlated EXISTS avoids self-joining wp_postmeta twice (which multiplied
+		// multi-valued keys such as variable-product `_price`) and matches Elasticsearch range
+		// semantics by requiring one meta row to fall inside both bounds.
 		$q->where[ $slug ] = $wpdb->prepare(
-			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Aliases are sanitized by sql_identifier().
-			' AND CAST( ' . $alias_s . '.meta_value AS DECIMAL(10,4)) >= %f AND CAST( ' . $alias_e . '.meta_value AS DECIMAL(10,4)) <= %f',
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Alias is sanitized by sql_identifier().
+			" AND EXISTS ( SELECT 1 FROM {$wpdb->postmeta} {$alias} WHERE {$alias}.post_id = p.ID AND {$alias}.meta_key = %s AND CAST( {$alias}.meta_value AS DECIMAL(10,4) ) >= %f AND CAST( {$alias}.meta_value AS DECIMAL(10,4) ) <= %f )",
+			$key,
 			$facet->selected_values[0],
 			$facet->selected_values[1]
 		);

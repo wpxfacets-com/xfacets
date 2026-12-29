@@ -33,7 +33,7 @@ final class XFacets_Facet_Usage_Revision {
 				(string) $facet['source_value'],
 				(string) $facet['show_when'],
 			);
-			// Contextual-children facets (XFT-213) are not measured, so linking or unlinking one
+			// Contextual-children facets are not measured, so linking or unlinking one
 			// changes the revision. Only contextual rows get the 7th element: every legacy form
 			// keeps a byte-identical hash and its collected usage.
 			if ( 0 < (int) ( $facet['context_source_facet'] ?? 0 ) ) {
@@ -54,7 +54,7 @@ final class XFacets_Facet_Usage_Revision {
 	/**
 	 * Facets that can be measured and ranked: rendered outside search mode, not the category
 	 * facet, not a free-text Search facet, and not a contextual-children facet on any taxonomy
-	 * (its options depend on the page's pin, XFT-213). Ascending, as the gateway contract
+	 * (its options depend on the page's pin). Ascending, as the gateway contract
 	 * requires.
 	 *
 	 * @param array<int, array<string, mixed>> $facets

@@ -10,7 +10,7 @@ use XFacets\Indexables\XFacets_Index_Slot_Assignment;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * One DPA status and acceptance path for the managed analytics features (XFT-154).
+ * Single DPA status and acceptance path for managed analytics features.
  *
  * The status is always the control plane's server-derived {status, version, accept_url} object
  * mirrored by XFacets_Search_Analytics_Dpa_Cache. It says whether the current version is

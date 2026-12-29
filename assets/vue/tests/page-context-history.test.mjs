@@ -1,7 +1,7 @@
-// XFT-180: page-defined facet context survives Clear all and browser history navigation, while
+// page-defined facet context survives Clear all and browser history navigation, while
 // visitor filters stay clearable. The real Pinia store and API client run against a stubbed browser
 // whose history keeps entries, state objects and `popstate` like a real one.
-// Run: node --test assets/vue/*.test.mjs
+// Run: node --test assets/vue/tests/*.test.mjs
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
@@ -88,8 +88,8 @@ async function page( { href, state = null, searchMode = false, sort, hydrated = 
 	resetBrowser( { href, state, searchMode, sort } )
 	const { createPinia, setActivePinia } = await import( 'pinia' )
 	setActivePinia( createPinia() )
-	const { useSearchStore } = await import( './src/stores/search-store.js?page=' + ( ++instance ) )
-	const { SOURCES } = await import( './src/facet-usage/classifier.js' )
+	const { useSearchStore } = await import( '../src/stores/search-store.js?page=' + ( ++instance ) )
+	const { SOURCES } = await import( '../src/facet-usage/classifier.js' )
 	const store = useSearchStore()
 	const facet = ( id, slug, show_when ) => ( { id, slug, show_when, type: 'refinement_list', form_id: 84, values: [], selected_values: [], selected_values_excluded: [] } )
 	store.facets = {

@@ -4,7 +4,7 @@ Tags: woocommerce, product filters, faceted search, elasticsearch, ajax filter
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.2.1
+Stable tag: 0.2.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -128,6 +128,11 @@ Full third-party license notices are shipped in `THIRD-PARTY-NOTICES.txt`, inclu
 5. Optional Managed Elasticsearch connection, Search Bar, and Synonyms settings (`XFacets → Elastic Server`).
 
 == Changelog ==
+
+= 0.2.2 =
+* Add opt-in variation-level product attribute and stock matching (**XFacets → Settings → General → Match variation attributes and stock**, off by default): requires a single visible, purchasable variation to satisfy selected product attributes and stock status together across both Managed Elasticsearch and the free WordPress fallback, with accurate disjunctive sidebar counts, wildcard ("Any value") support without double-counting, and non-variation parent attribute support — with no reindex required.
+* Speed up storefront filtering and indexing: batch facet term lookups per taxonomy, prime post/meta/term/thumbnail caches in bulk before rendering the WooCommerce grid, remove redundant JOINs and reuse base ID queries in the local WordPress fallback (with accurate WooCommerce price-range filtering), and prime product, variation, and taxonomy caches in batches during sync.
+* Automatically reconcile managed-environment endpoint and entitlement changes without manual reconnect, and reflect Search Analytics availability cleanly for shared trial plans.
 
 = 0.2.1 =
 * Replace the plain Gutenberg placeholders for `xfacets/filter-form` and `xfacets/search-results` with schematic editor previews, custom block icons, and read-only Inspector panels reflecting the site's configured filters and WooCommerce grid settings (without running live product queries in the editor).

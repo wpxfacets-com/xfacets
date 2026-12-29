@@ -1,4 +1,4 @@
-// XFT-144 browser scenarios: a real Chrome checks the per-category facet order on the storefront
+// browser scenarios: a real Chrome checks the per-category facet order on the storefront
 // (desktop, keyboard, mobile drawer) and the admin Apply / Pin / Restore controls.
 //
 //   XFT_INT_DIR=… runtime.sh order             # after popular; leaves the busy category applied

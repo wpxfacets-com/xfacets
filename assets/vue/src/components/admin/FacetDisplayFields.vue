@@ -231,7 +231,7 @@ const canExcludeValues = computed( () => 'checkbox' === facet.display_type )
 const canUseSwatches = computed( () => [ 'checkbox', 'radio' ].includes( facet.display_type )
 	&& [ config.enums.product_attribute, config.enums.meta_field ].includes( facet.source ) )
 
-// The value layout (XFT-234) is offered on checkbox or radio lists over a taxonomy, a product
+// Value layout is offered on checkbox or radio lists over a taxonomy, a product
 // attribute, a meta field or a product specification — the same rule as the facet model's
 // `supports_value_layout()`; anywhere else the server stores a list. Checkbox or radio still decides
 // single or multiple selection. Buttons show text labels only, so they turn swatches and value
@@ -273,7 +273,7 @@ function useButtons() {
 	closeConfirm()
 }
 
-// Contextual children (XFT-213), the same rules as the server (`XFacets_Facet_Context`). A hidden
+// Contextual children follow the same rules as the server (`XFacets_Facet_Context`). A hidden
 // taxonomy facet over an eligible hierarchical taxonomy can include descendants; an always-shown
 // checkbox or radio list over one can show the subterms of the context term. Its source is never
 // chosen here: the server links the only hidden, unlinked facet of the same taxonomy in the form

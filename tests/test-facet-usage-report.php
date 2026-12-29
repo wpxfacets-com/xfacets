@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-143 report and suggested-order preview against the shared R01–R06 fixtures.
+ * report and suggested-order preview against the shared R01–R06 fixtures.
  *
  * The fixtures' expected reports are the reference model's output, which is exactly the gateway
  * `facets` view the plugin receives; the plugin's job is the state, the rates it may show, the
@@ -20,12 +20,12 @@ require_once dirname( __DIR__ ) . '/includes/facet-order/class-xfacets-facet-ord
 require_once dirname( __DIR__ ) . '/includes/facet-usage/class-xfacets-facet-usage-report.php';
 require_once __DIR__ . '/lib/assertions.php';
 
-const XFACETS_USAGE_FIXTURES_SHA256 = '238992a459f09260fd61067ea4f2c847319b1a6366b697b7c63d3713a7842966';
+const XFACETS_USAGE_FIXTURES_SHA256 = 'a5a564525715c9ca63d766740b2f5a803ae0d5c17f0addcba8b2c37280f6d468';
 
 function xf_report_fixtures(): array {
 	$raw = (string) file_get_contents( __DIR__ . '/fixtures/facet-usage-v1.json' );
 	if ( XFACETS_USAGE_FIXTURES_SHA256 !== hash( 'sha256', $raw ) ) {
-		throw new RuntimeException( 'The facet-usage fixtures differ from the XFT-140 source of truth.' );
+		throw new RuntimeException( 'The facet-usage fixtures differ from the pinned SHA-256.' );
 	}
 
 	return json_decode( $raw, true, 64, JSON_THROW_ON_ERROR );

@@ -19,6 +19,7 @@ final class XFacets_Gateway_Entitlement_Cache {
 	public static function flush(): void {
 		delete_transient( XFacets_Gateway_Client::ENTITLEMENT_TRANSIENT );
 		delete_transient( XFacets_Gateway_Client::CAPABILITIES_TRANSIENT );
+		delete_transient( XFacets_Gateway_Client::ANALYTICS_CAPABILITY_TRANSIENT );
 	}
 
 	/**
@@ -159,5 +160,69 @@ final class XFacets_Gateway_Entitlement_Cache {
 			&& is_bool( $cached['query_dsl_v1'] ?? null )
 			&& is_bool( $cached['suggestions'] ?? null )
 			&& is_bool( $cached['suggestion_matches'] ?? null );
+	}
+
+	/**
+	 * Cache the negotiated gateway Search Analytics capability separately from search capabilities
+	 * so existing search-capability transient consumers keep their exact 7-key contract.
+	 *
+	 * @param XFacets_Index_Slot_Assignment $assignment Active slot assignment.
+	 * @param mixed                         $now        Current Unix timestamp from clock.
+	 * @param bool                          $analytics  Whether gateway Search Analytics is supported.
+	 * @return void
+	 */
+	public static function cache_analytics_capability( XFacets_Index_Slot_Assignment $assignment, $now, bool $analytics ): void {
+		if ( ! is_int( $now ) || 0 > $now ) {
+			return;
+		}
+		set_transient(
+			XFacets_Gateway_Client::ANALYTICS_CAPABILITY_TRANSIENT,
+			array(
+				'cache_server_id' => $assignment->cache_server_id(),
+				'slot'            => $assignment->slot(),
+				'revision'        => $assignment->revision(),
+				'expires_at'      => $now + XFacets_Gateway_Client::CAPABILITIES_TTL,
+				'analytics'       => $analytics,
+			),
+			XFacets_Gateway_Client::CAPABILITIES_TTL
+		);
+	}
+
+	/**
+	 * Read the cached gateway Search Analytics capability for `$assignment`, or null if stale/missing.
+	 *
+	 * @param XFacets_Index_Slot_Assignment $assignment Active slot assignment.
+	 * @param mixed                         $now        Current Unix timestamp from clock.
+	 * @return bool|null
+	 */
+	public static function read_analytics_capability( XFacets_Index_Slot_Assignment $assignment, $now ): ?bool {
+		$cached = get_transient( XFacets_Gateway_Client::ANALYTICS_CAPABILITY_TRANSIENT );
+		if ( ! self::valid_cached_analytics_capability( $cached, $assignment, $now ) ) {
+			return null;
+		}
+
+		return $cached['analytics'];
+	}
+
+	/**
+	 * Validate a cached analytics capability transient against `$assignment` and `$now`.
+	 *
+	 * @param mixed                         $cached     Raw transient value.
+	 * @param XFacets_Index_Slot_Assignment $assignment Active slot assignment.
+	 * @param mixed                         $now        Current Unix timestamp from clock.
+	 * @return bool
+	 */
+	public static function valid_cached_analytics_capability( $cached, XFacets_Index_Slot_Assignment $assignment, $now ): bool {
+		return is_int( $now )
+			&& 0 <= $now
+			&& is_array( $cached )
+			&& XFacets_Gateway_Payload_Validator::has_exact_keys( $cached, array( 'cache_server_id', 'slot', 'revision', 'expires_at', 'analytics' ) )
+			&& $assignment->cache_server_id() === ( $cached['cache_server_id'] ?? null )
+			&& $assignment->slot() === ( $cached['slot'] ?? null )
+			&& $assignment->revision() === ( $cached['revision'] ?? null )
+			&& is_int( $cached['expires_at'] ?? null )
+			&& $cached['expires_at'] > $now
+			&& $cached['expires_at'] <= $now + XFacets_Gateway_Client::CAPABILITIES_TTL
+			&& is_bool( $cached['analytics'] ?? null );
 	}
 }

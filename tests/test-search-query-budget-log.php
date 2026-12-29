@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213: the local `query_budget` record. Aggregation per (form, facet, pin term), the public
+ * the local `query_budget` record. Aggregation per (form, facet, pin term), the public
  * reader and clearer phase C relies on, bounded size, a never-autoloaded option, the write
  * throttle and the object-cache carry-over of throttled occurrences.
  *
@@ -183,4 +183,4 @@ $tests = array(
 	},
 );
 
-xfacets_run( $tests, 'XFT-213 query budget log' );
+xfacets_run( $tests, 'query budget log' );

@@ -19,6 +19,10 @@ use XFacets\Models\Facets\XFacets_Facet;
 
 defined( 'ABSPATH' ) || exit;
 
+if ( ! class_exists( __NAMESPACE__ . '\\XFacets_Variation_Query_Helper' ) ) {
+	require_once __DIR__ . '/class-xfacets-variation-query-helper.php';
+}
+
 /**
  * Builds ES search/filter/aggregation requests for the Product Post Type. The read-side
  * counterpart to `XFacets_Product_Indexable` (which handles writes); both share the same ES
@@ -236,6 +240,18 @@ class XFacets_Product_Query_Builder implements XFacets_Abstract_Query_Builder {
 					$filter['bool']['must_not'][ $facet->get_slug() ] = $clause;
 					$has_non_search_filters                           = true;
 				}
+			}
+		}
+
+		if ( XFacets_Variation_Query_Helper::is_enabled( $req ) ) {
+			$variation_state  = XFacets_Variation_Query_Helper::collect_active_state( (array) $req->facets );
+			$variation_clause = XFacets_Variation_Query_Helper::build_es_product_filter(
+				$variation_state['attributes'],
+				$variation_state['need_stock']
+			);
+			if ( null !== $variation_clause ) {
+				$filter['bool']['must'][ XFacets_Variation_Query_Helper::FILTER_KEY ] = $variation_clause;
+				$has_non_search_filters = true;
 			}
 		}
 
@@ -536,17 +552,50 @@ class XFacets_Product_Query_Builder implements XFacets_Abstract_Query_Builder {
 	public function map_aggs_for_server( &$req ) {
 		$aggs              = array();
 		$aggs_not_filtered = array();
+		$match_variations  = XFacets_Variation_Query_Helper::is_enabled( $req );
+		$full_var_state    = $match_variations ? XFacets_Variation_Query_Helper::collect_active_state( (array) $req->facets ) : null;
 
 		foreach ( $req->facets as $facet ) {
 			$builder = XFacets_Facet_Builder_Registry::resolve( $facet );
 			if ( ! $builder ) {
 				continue;
 			}
+			$slug            = $facet->get_slug();
+			$has_own_filter  = ! empty( $facet->selected_values ) || ! empty( $facet->selected_values_excluded );
+
+			// When variation matching is enabled, compute variation-aware aggs on unselected attribute/stock
+			// facets under `not_filtered` (selected facets get their own scoped agg right below, avoiding
+			// duplicate heavy nested aggregations in the same query budget).
+			if ( $match_variations && ! $has_own_filter && null !== $full_var_state ) {
+				if ( XFacets_Variation_Query_Helper::is_attribute_facet( $facet ) ) {
+					$var_aggs = XFacets_Variation_Query_Helper::build_es_attribute_aggs(
+						$facet,
+						$full_var_state['attributes'],
+						$full_var_state['need_stock']
+					);
+					if ( null !== $var_aggs ) {
+						foreach ( $var_aggs as $agg_name => $agg_body ) {
+							$aggs_not_filtered['aggs'][ $agg_name ] = $agg_body;
+						}
+						continue;
+					}
+				} elseif ( XFacets_Variation_Query_Helper::is_stock_facet( $facet ) ) {
+					$stock_agg = XFacets_Variation_Query_Helper::build_es_stock_agg( $full_var_state['attributes'] );
+					if ( null !== $stock_agg ) {
+						$aggs_not_filtered['aggs'][ $slug ] = $stock_agg;
+						continue;
+					}
+				}
+			} elseif ( $match_variations && $has_own_filter && ( XFacets_Variation_Query_Helper::is_attribute_facet( $facet ) || XFacets_Variation_Query_Helper::is_stock_facet( $facet ) ) ) {
+				// Selected variation-scoped facets read `$aggs[$slug][$slug]` exclusively.
+				continue;
+			}
+
 			$aggregation = $this->facet_aggregation( $builder, $facet );
 			if ( null === $aggregation ) {
 				continue;
 			}
-			$aggs_not_filtered['aggs'][ $facet->get_slug() ] = $aggregation;
+			$aggs_not_filtered['aggs'][ $slug ] = $aggregation;
 		}
 
 		$aggs_not_filtered['filter'] = empty( $req->filter )
@@ -565,22 +614,55 @@ class XFacets_Product_Query_Builder implements XFacets_Abstract_Query_Builder {
 			if ( ! $builder ) {
 				continue;
 			}
-			$aggregation = $this->facet_aggregation( $builder, $facet );
-			if ( null === $aggregation ) {
-				continue;
+
+			$slug   = $facet->get_slug();
+			$filter = $req->filter;
+			unset( $filter['bool']['must'][ $slug ] );
+			unset( $filter['bool']['must_not'][ $slug ] );
+
+			$sub_aggs = null;
+			if ( $match_variations && ( XFacets_Variation_Query_Helper::is_attribute_facet( $facet ) || XFacets_Variation_Query_Helper::is_stock_facet( $facet ) ) ) {
+				// Rebuild the variation clause without this facet's own attribute/stock selection.
+				$sibling_state  = XFacets_Variation_Query_Helper::collect_active_state( (array) $req->facets, $slug );
+				$sibling_clause = XFacets_Variation_Query_Helper::build_es_product_filter(
+					$sibling_state['attributes'],
+					$sibling_state['need_stock']
+				);
+				if ( null !== $sibling_clause ) {
+					$filter['bool']['must'][ XFacets_Variation_Query_Helper::FILTER_KEY ] = $sibling_clause;
+				} else {
+					unset( $filter['bool']['must'][ XFacets_Variation_Query_Helper::FILTER_KEY ] );
+				}
+
+				if ( XFacets_Variation_Query_Helper::is_attribute_facet( $facet ) ) {
+					$sub_aggs = XFacets_Variation_Query_Helper::build_es_attribute_aggs(
+						$facet,
+						$sibling_state['attributes'],
+						$sibling_state['need_stock']
+					);
+				} elseif ( XFacets_Variation_Query_Helper::is_stock_facet( $facet ) ) {
+					$stock_agg = XFacets_Variation_Query_Helper::build_es_stock_agg( $sibling_state['attributes'] );
+					if ( null !== $stock_agg ) {
+						$sub_aggs = array( $slug => $stock_agg );
+					}
+				}
 			}
 
-			$filter = $req->filter;
-			unset( $filter['bool']['must'][ $facet->get_slug() ] );
-			unset( $filter['bool']['must_not'][ $facet->get_slug() ] );
+			if ( null === $sub_aggs ) {
+				$aggregation = $this->facet_aggregation( $builder, $facet );
+				if ( null === $aggregation ) {
+					continue;
+				}
+				$sub_aggs = array( $slug => $aggregation );
+			}
 
-			// One sub-aggregation per wrapper: only `aggs[slug][slug]` is read back, so carrying the
+			// One sub-aggregation scope per wrapper: only `aggs[slug][slug]` is read back, so carrying the
 			// previous facets' aggregations along (as this loop once did) only cost DSL budget.
-			$aggs[ $facet->get_slug() ] = array(
+			$aggs[ $slug ] = array(
 				'filter' => ( empty( $filter['bool']['must'] ) && empty( $filter['bool']['must_not'] ) )
 					? array( 'match_all' => new \stdClass() )
 					: $this->normalize_post_filter_bool( $filter ),
-				'aggs'   => array( $facet->get_slug() => $aggregation ),
+				'aggs'   => $sub_aggs,
 			);
 		}
 
@@ -633,15 +715,24 @@ class XFacets_Product_Query_Builder implements XFacets_Abstract_Query_Builder {
 	 * @return void
 	 */
 	public function remap_es_buckets( $req, $res ) {
+		$match_variations = XFacets_Variation_Query_Helper::is_enabled( $req );
 		foreach ( (array) $req->facets as $facet ) {
 			if ( ! $facet instanceof XFacets_Facet ) {
 				continue;
+			}
+			$slug = $facet->get_slug();
+			if ( $match_variations ) {
+				if ( isset( $res->aggregations['not_filtered'] ) && is_array( $res->aggregations['not_filtered'] ) ) {
+					XFacets_Variation_Query_Helper::remap_es_container( $facet, $res->aggregations['not_filtered'] );
+				}
+				if ( isset( $res->aggregations[ $slug ] ) && is_array( $res->aggregations[ $slug ] ) ) {
+					XFacets_Variation_Query_Helper::remap_es_container( $facet, $res->aggregations[ $slug ] );
+				}
 			}
 			$builder = XFacets_Facet_Builder_Registry::resolve( $facet );
 			if ( ! $builder || ! method_exists( $builder, 'remap_es_buckets' ) ) {
 				continue;
 			}
-			$slug = $facet->get_slug();
 			if ( isset( $res->aggregations['not_filtered'][ $slug ] ) ) {
 				$res->aggregations['not_filtered'][ $slug ] = $builder->remap_es_buckets( $facet, $res->aggregations['not_filtered'][ $slug ] );
 			}

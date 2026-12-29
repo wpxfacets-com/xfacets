@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-199 toolbar contracts: the WPXFacets menu, its ordered shortcuts and their canonical
+ * toolbar contracts: the WPXFacets menu, its ordered shortcuts and their canonical
  * destinations, the capability gate, escaping, one registration, no connection-state read or
  * remote call, and loading outside wp-admin.
  *

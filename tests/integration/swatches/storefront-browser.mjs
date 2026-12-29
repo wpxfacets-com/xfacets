@@ -1,4 +1,4 @@
-// XFT-188 browser scenarios: the built storefront bundle in a real headless Chrome, driven by
+// browser scenarios: the built storefront bundle in a real headless Chrome, driven by
 // trusted CDP input (mouse clicks on labels, Space, Tab, arrow keys).
 //
 //   node tests/integration/swatches/storefront-browser.mjs [receipts.json]

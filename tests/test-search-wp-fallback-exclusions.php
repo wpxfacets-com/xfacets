@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-133: excluded facet values on the WordPress fallback mean what they mean on the managed
+ * excluded facet values on the WordPress fallback mean what they mean on the managed
  * path — every product carrying any excluded value is removed, a product without the field is
  * kept, `0` is a value, and a facet's own exclusion does not narrow its own counts.
  *
@@ -621,4 +621,4 @@ $tests = array(
 	},
 );
 
-xfacets_run( $tests, 'XFT-133 WordPress fallback exclusions' );
+xfacets_run( $tests, 'WordPress fallback exclusions' );

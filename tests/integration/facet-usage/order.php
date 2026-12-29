@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-144 manual per-category order in a real WordPress runtime. Run with `runtime.sh order`
+ * manual per-category order in a real WordPress runtime. Run with `runtime.sh order`
  * after `runtime.sh popular`, whose synthetic local usage (collection on, a busy category with a
  * suggestion) it reuses for Apply. This scenario connects the runtime to managed Main itself, to
  * compare managed and WordPress filtering; Popular Facets stays local either way.
@@ -95,7 +95,7 @@ function xfo_fixture(): array {
 		xfacets_fail( 'Run `runtime.sh popular` first: its synthetic catalogue is reused here.' );
 	}
 	$form    = $report['form']['id'];
-	$second  = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'XFT-144 second form' ), true );
+	$second = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'second form' ), true );
 	$content = '[xfacets_filter_form form-id="' . $form . '"][xfacets_search_results]';
 	$pages   = array();
 	foreach ( array( 'shop' => $content, 'two' => '[xfacets_filter_form form-id="' . $form . '"][xfacets_filter_form form-id="' . $second . '"][xfacets_search_results]' ) as $key => $body ) {
@@ -229,7 +229,7 @@ function xfo_fixture_main(): void {
 wp_set_current_user( (int) get_user_by( 'login', 'xft141-admin' )->ID );
 $GLOBALS['xfo_fixture'] = xfo_fixture();
 xfo_fixture_main();
-// REST refinements resolve only the default form (XFT-146), so the synthetic form is the default.
+// REST refinements resolve only the default form, so the synthetic form is the default.
 // The first wp-admin visit would otherwise run the initial form setup and pick another default.
 update_option( 'xfacets_default_filter_form_id', $GLOBALS['xfo_fixture']['report']['form']['id'] );
 update_option( 'xfacets_initial_form_setup', true );
@@ -318,7 +318,7 @@ $tests['unscoped_contexts_and_bad_data_fall_back_to_configured'] = static functi
 		xfacets_same( 'configured', $state['facet_order_source'], $label . ' must render the configured order.' );
 	}
 	xfacets_same( 'manual', xfo_render( $f['pages']['shop'], array( $f['param'] => 'xft143-busy' ) )['states'][0]['facet_order_source'], 'The busy override is back.' );
-	// One set of Filters (XFT-146): a page that also names another form renders the Filters once,
+	// One set of Filters: a page that also names another form renders the Filters once,
 	// with the category's own order; the other placement renders nothing for a visitor.
 	// Only filter-form mounts carry `facets`; the applied-filters mount carries just `form_id`.
 	$two = array_filter( xfo_render( $f['pages']['two'], array( $f['param'] => 'xft143-busy' ) )['states'], static fn( $s ) => isset( $s['facets'] ) );
@@ -334,14 +334,14 @@ $tests['unscoped_contexts_and_bad_data_fall_back_to_configured'] = static functi
 	xfacets_same( 'manual', xfo_render( $f['pages']['shop'], array( $f['param'] => 'xft143-busy' ) )['states'][0]['facet_order_source'], 'The busy override stays applied for the browser run.' );
 };
 
-// XFT-213 AC11: the probe gives the term to the pin only, never to a contextual-children facet
+// the probe gives the term to the pin only, never to a contextual-children facet
 // linked to it. Temporary child term and facet, removed afterwards so the run stays repeatable.
 $tests['xft213_probe_tells_the_pin_from_a_linked_contextual_facet'] = static function (): void {
 	$f       = $GLOBALS['xfo_fixture'];
 	$scope   = xfo_scope( $f, 'busy' );
 	$context = array( 'lang' => $scope['lang'], 'form_id' => (int) $scope['form_id'], 'category_id' => (int) $scope['category_id'] );
 	$form_id = (int) $f['report']['form']['id'];
-	// A contextual facet links only to a hidden source (XFT-213 D1); the fixture pin is search-only.
+	// A contextual facet links only to a hidden source; the fixture pin is search-only.
 	$pin       = (int) $f['report']['form']['cat'];
 	$pin_shown = get_post_meta( $pin, '_show_when', true );
 	update_post_meta( $pin, '_show_when', 'hidden' );
@@ -351,10 +351,10 @@ $tests['xft213_probe_tells_the_pin_from_a_linked_contextual_facet'] = static fun
 
 	$product = get_posts( array( 'post_type' => 'product', 'fields' => 'ids', 'numberposts' => 1, 'tax_query' => array( array( 'taxonomy' => 'product_cat', 'terms' => $context['category_id'] ) ) ) )[0] ?? 0; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- synthetic fixture.
 	xfacets_true( $product > 0, 'No busy product to put under the child term.' );
-	$child = wp_insert_term( 'XFT-213 probe child', 'product_cat', array( 'slug' => 'xft213-probe-child', 'parent' => $context['category_id'] ) );
+	$child = wp_insert_term( 'probe child', 'product_cat', array( 'slug' => 'xft213-probe-child', 'parent' => $context['category_id'] ) );
 	xfacets_false( is_wp_error( $child ), 'The child term could not be created.' );
 	$child = (int) $child['term_id'];
-	$facet = wp_insert_post( array( 'post_type' => 'xfacets_facet', 'post_status' => 'publish', 'post_title' => 'XFT-213 subcategories', 'post_name' => 'xft213-subcat' ), true );
+	$facet = wp_insert_post( array( 'post_type' => 'xfacets_facet', 'post_status' => 'publish', 'post_title' => 'subcategories', 'post_name' => 'xft213-subcat' ), true );
 	xfacets_false( is_wp_error( $facet ), 'The contextual facet could not be created.' );
 	foreach ( array( '_type' => 'refinement_list', '_display_type' => 'checkbox', '_source' => 'taxonomy', '_source_value' => 'product_cat', '_show_when' => 'always', '_order' => '5', '_context_source_facet' => (string) $f['report']['form']['cat'], '_form_id' => $form_id ) as $key => $value ) {
 		update_post_meta( (int) $facet, $key, $value );
@@ -383,4 +383,4 @@ $tests['xft213_probe_tells_the_pin_from_a_linked_contextual_facet'] = static fun
 	}
 };
 
-xfacets_run( $tests, 'XFT-144 order' );
+xfacets_run( $tests, 'order' );

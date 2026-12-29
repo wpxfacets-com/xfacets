@@ -1,4 +1,4 @@
-// XFT-188 admin scenarios in a real Chrome against the disposable runtime's wp-admin.
+// admin scenarios in a real Chrome against the disposable runtime's wp-admin.
 //
 //   XFT_INT_DIR=… tests/integration/facet-usage/runtime.sh up
 //   XFT_INT_DIR=… tests/integration/facet-usage/runtime.sh wp eval-file tests/integration/swatches/swatches.php

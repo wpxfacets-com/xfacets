@@ -1,4 +1,4 @@
-// XFT-184 QA: the Synonyms tab's reads overlap and can answer out of order. Only the most recently
+// the Synonyms tab's reads overlap and can answer out of order. Only the most recently
 // issued response may replace the list, the tab stays busy while any request is outstanding, and a
 // rule saves into the language its editor was opened for — never into one a late response set.
 //
@@ -6,34 +6,13 @@
 // an admin-ajax whose responses the test releases one by one.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { register } from 'node:module'
 import { setTimeout as sleep } from 'node:timers/promises'
+import { registerSfcLoader } from './helpers/sfc-loader.mjs'
 
-const src = new URL( './src/', import.meta.url ).href
-const compiler = import.meta.resolve( '@vue/compiler-sfc' )
-register( 'data:text/javascript,' + encodeURIComponent( `
-import { readFileSync } from 'node:fs'
-import { parse, compileScript } from ${ JSON.stringify( compiler ) }
-const SRC = ${ JSON.stringify( src ) }
-export async function resolve( specifier, context, next ) {
-	if ( specifier.startsWith( '@/' ) ) {
-		const target = new URL( specifier.slice( 2 ), SRC ).href
-		return next( /\\.(m?js|vue)$/.test( target ) ? target : target + '.js', context )
-	}
-	if ( specifier.startsWith( '.' ) && context.parentURL?.startsWith( SRC ) && ! /\\.(m?js|vue|json)$/.test( specifier ) ) {
-		return next( specifier + '.js', context )
-	}
-	return next( specifier, context )
-}
-export async function load( url, context, next ) {
-	if ( ! url.endsWith( '.vue' ) ) return next( url, context )
-	const { descriptor } = parse( readFileSync( new URL( url ), 'utf8' ), { filename: url } )
-	const source = descriptor.script || descriptor.scriptSetup ? compileScript( descriptor, { id: 'test' } ).content : 'export default {}'
-	return { format: 'module', source, shortCircuit: true }
-}` ) )
+registerSfcLoader( 'ssr' )
 
 const { effectScope } = await import( 'vue' )
-const { default: SynonymsTab } = await import( './src/apps/admin/elastic-server/SynonymsTab.vue' )
+const { default: SynonymsTab } = await import( '../src/apps/admin/elastic-server/SynonymsTab.vue' )
 
 const LANGUAGES = [ { language: 'de', locale: 'de_DE' }, { language: 'en', locale: 'en_US' } ]
 
@@ -354,7 +333,7 @@ test( 'a deploy answer outranks a read that started while it was running', async
 
 // A failed persisted-state reader exposes unknown revisions, never a fabricated live set.
 test( 'synonym table refuses a live badge when deployment revisions are unavailable', async () => {
-	const { default: SynonymsTable } = await import( './src/apps/admin/elastic-server/SynonymsTable.vue' )
+	const { default: SynonymsTable } = await import( '../src/apps/admin/elastic-server/SynonymsTable.vue' )
 	const props = { rules: [], selected: [], overlaps: {}, revision: null, deployedRevision: null, t: ( key ) => key }
 	const state = effectScope().run( () => SynonymsTable.setup( props, { expose() {}, emit() {}, attrs: {}, slots: {} } ) )
 	const rule = { id: 1, enabled: true, status: 'active' }

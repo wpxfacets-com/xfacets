@@ -1,4 +1,4 @@
-// Explicit facet order for one filter form (XFT-144).
+// Explicit facet order for a filter form.
 //
 // The server computes the order once per page render (`data-state.facet_order`, facet IDs) and
 // the widget renders in exactly that order for the page's lifetime. Refinement responses only

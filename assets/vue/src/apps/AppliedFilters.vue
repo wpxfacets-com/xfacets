@@ -58,8 +58,8 @@ let is_visible = function ( facet ) {
 /**
  * Whether a facet has anything for its chip component to show: a selection, or an exclusion on a
  * refinement list, the only chips that render exclusions. Search and range chips render from the
- * selection alone, so an exclusion carried by the URL must not mount them empty (XFT-132 keeps
- * Search exclusions without a UI). Those exclusions still count for "Clear all".
+ * selection alone, so an exclusion carried by the URL must not mount them empty (Search
+ * exclusions have no chip UI). Those exclusions still count for "Clear all".
  *
  * @param {Object} facet
  * @returns {boolean}

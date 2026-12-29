@@ -1,4 +1,4 @@
-// Keyboard focus for the exclusion chips in Active filters (XFT-183).
+// Keyboard focus management for exclusion chips in Active Filters.
 //
 // Removing a chip re-runs the search. The response replaces the results markup, mount host
 // included, and `apps/facets.js` then mounts a fresh applied-filters app into the new host, so

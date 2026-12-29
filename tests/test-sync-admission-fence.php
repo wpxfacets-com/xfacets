@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-197: a product sync is admitted under the environment lock, and an admission that lost
+ * a product sync is admitted under the environment lock, and an admission that lost
  * that lock (a killed or reconnected database connection during the quota call) stops before it
  * cancels, clears, overwrites or prepares anything that now belongs to a newer actor.
  *
@@ -380,4 +380,4 @@ $tests['the_full_sync_quota_reserves_every_catalogue_language'] = static functio
 	xfacets_same( array( array( 'full_sync', 10000 ) ), array_map( static fn( $body ) => array( $body['operation'], $body['desired_products'] ), $GLOBALS['xf_sa_quota_requests'] ), 'The full sync did not reserve the whole multilingual catalogue exactly once.' );
 };
 
-xfacets_run( $tests, 'XFT-197 sync admission fence tests' );
+xfacets_run( $tests, 'sync admission fence tests' );

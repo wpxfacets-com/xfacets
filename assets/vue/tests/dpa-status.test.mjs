@@ -1,8 +1,8 @@
-// XFT-154 DPA view helpers: every server status maps to one reason and banner, and a secondary
+// DPA view helpers: every server status maps to one reason and banner, and a secondary
 // environment is never told that the subscription-wide agreement is missing.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { dpaReason, dpaSummary, featureNotice, knownVersion } from './src/apps/admin/elastic-server/dpa-status.js'
+import { dpaReason, dpaSummary, featureNotice, knownVersion } from '../src/apps/admin/elastic-server/dpa-status.js'
 
 test( 'server statuses map to reasons; anything unknown is unavailable, never accepted', () => {
 	assert.equal( dpaReason( 'accepted_current' ), null )

@@ -292,7 +292,7 @@
 // The Connection tab of Elastic Server. The parent wraps it in the native settings form, which saves
 // only the batch size; the environment actions run over AJAX and never submit that form.
 //
-// The environment state is the coordinator's browser-safe projection (XFT-197). Every response,
+// The environment state is the coordinator's browser-safe projection. Every response,
 // success or typed error, may carry it and the current assignment; both are applied as given, so a
 // null assignment clears a stale one. Pending actions are offered only as the projection permits,
 // and only on an explicit click: nothing here retries, re-confirms or reclaims by itself. When the

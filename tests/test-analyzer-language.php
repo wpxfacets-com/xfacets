@@ -148,7 +148,7 @@ namespace {
 		'profiles built only from bundled filters declare no artifact version'
 	);
 
-	/* ------------------------------- 3b. versioned German chains mirror the gateway (XFT-238) */
+	/* ------------------------------- 3b. versioned German chains mirror the gateway */
 
 	$v1_default = xfacets_get_analyzer_profile_chains( 'de' );
 	$v1_named   = xfacets_get_analyzer_profile_chains( 'de', 'de-v1' );

@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: XFT-194 hook contract fixture (test runtime only)
- * Description: Registers scenario callbacks on the XFT-194 extension contracts in the disposable integration runtime. Never install on a real site.
+ * Plugin Name: hook contract fixture (test runtime only)
+ * Description: Registers scenario callbacks on the extension contracts in the disposable integration runtime. Never install on a real site.
  *
  * Linked as a must-use plugin only by tests/integration/hook-contract/run.sh, and inert unless
  * wp-config.php defines XFT_INT_STATE_DIR, the request is served by `php -S` (the runtime's HTTP

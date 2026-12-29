@@ -1,5 +1,5 @@
 <?php
-/** V00–V11: the form revision and available facet set against the shared XFT-140 fixtures. */
+/** V00–V11: the form revision and available facet set against the shared fixtures. */
 
 declare(strict_types=1);
 
@@ -10,12 +10,12 @@ function wp_json_encode( $value, $flags = 0 ) { return json_encode( $value, $fla
 require_once dirname( __DIR__ ) . '/includes/facet-usage/class-xfacets-facet-usage-revision.php';
 require_once __DIR__ . '/lib/assertions.php';
 
-const XFACETS_USAGE_FIXTURES_SHA256 = '238992a459f09260fd61067ea4f2c847319b1a6366b697b7c63d3713a7842966';
+const XFACETS_USAGE_FIXTURES_SHA256 = 'a5a564525715c9ca63d766740b2f5a803ae0d5c17f0addcba8b2c37280f6d468';
 
 function xfacets_usage_fixtures(): array {
 	$raw = (string) file_get_contents( __DIR__ . '/fixtures/facet-usage-v1.json' );
 	if ( XFACETS_USAGE_FIXTURES_SHA256 !== hash( 'sha256', $raw ) ) {
-		throw new RuntimeException( 'The facet-usage fixtures differ from the XFT-140 source of truth.' );
+		throw new RuntimeException( 'The facet-usage fixtures differ from the pinned SHA-256.' );
 	}
 
 	return json_decode( $raw, true, 64, JSON_THROW_ON_ERROR );
@@ -107,9 +107,9 @@ $tests['rows_from_form_normalizes_saved_facets'] = static function (): void {
 	);
 };
 
-/** XFT-213 AC11: contextual-children facets in measurement and the revision. */
+/** contextual-children facets in measurement and the revision. */
 $tests['xft213_golden_revisions_of_legacy_forms_are_unchanged'] = static function (): void {
-	// Literal revisions computed from tests/fixtures/facet-usage-v1.json before XFT-213 phase D.
+	// Literal revisions computed from tests/fixtures/facet-usage-v1.json before phase D.
 	$golden = array( '84' => '8fb9d8f3f7ec4dc8', '85' => '4a6bbfe1a998ab2e', '86' => 'bd66961d2db8037a' );
 	foreach ( $golden as $form => $revision ) {
 		$rows = xfacets_usage_fixtures()['site']['forms'][ $form ]['facets'];

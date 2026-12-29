@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213 phase B: the managed half of `scenario.php` (mode `managed`). Loaded by the scenario
+ * phase B: the managed half of `scenario.php` (mode `managed`). Loaded by the scenario
  * only; it adds two fixtures under `product_cat`, connects the runtime to its gateway, runs a full
  * sync, and defines the managed-only checks.
  *
@@ -45,7 +45,7 @@ function xft213_managed_setup( array $settings ): array {
 
 function xft213_managed_product( string $key, array $term_ids ): int {
 	$product = new WC_Product_Simple();
-	$product->set_name( 'XFT-213 ' . $key );
+	$product->set_name( '' . $key );
 	$product->set_sku( 'xft213-' . $key );
 	$product->set_regular_price( '10' );
 	$product->set_status( 'publish' );
@@ -58,19 +58,19 @@ function xft213_managed_fixture(): array {
 	if ( is_array( $existing ) ) {
 		return $GLOBALS['xft213_managed'] = $existing;
 	}
-	$root     = (int) wp_insert_term( 'XFT-213 R', 'product_cat', array( 'slug' => 'xft213-r' ) )['term_id'];
+	$root = (int) wp_insert_term( 'R', 'product_cat', array( 'slug' => 'xft213-r' ) )['term_id'];
 	$reserved = array();
 	foreach ( XFT213_RESERVED as $slug ) {
-		$term = wp_insert_term( 'XFT-213 reserved ' . $slug, 'product_cat', array( 'slug' => $slug, 'parent' => $root ) );
+		$term = wp_insert_term( 'reserved ' . $slug, 'product_cat', array( 'slug' => $slug, 'parent' => $root ) );
 		xfacets_false( is_wp_error( $term ), "The reserved term $slug could not be created." );
 		xfacets_same( $slug, get_term( (int) $term['term_id'] )->slug, "WordPress changed the reserved slug $slug." );
 		$reserved[ $slug ] = xft213_managed_product( 'r-' . $slug, array( (int) $term['term_id'] ) );
 	}
 
-	$big      = (int) wp_insert_term( 'XFT-213 BIG', 'product_cat', array( 'slug' => 'xft213-big' ) )['term_id'];
+	$big = (int) wp_insert_term( 'BIG', 'product_cat', array( 'slug' => 'xft213-big' ) )['term_id'];
 	$children = array();
 	for ( $i = 0; $i < 700; $i++ ) {
-		$children[] = (int) wp_insert_term( 'XFT-213 big ' . $i, 'product_cat', array( 'slug' => 'xft213-big-' . $i, 'parent' => $big ) )['term_id'];
+		$children[] = (int) wp_insert_term( 'big ' . $i, 'product_cat', array( 'slug' => 'xft213-big-' . $i, 'parent' => $big ) )['term_id'];
 	}
 	$big_products = array();
 	foreach ( array( 0, 1, 2, 350, 699 ) as $i ) {

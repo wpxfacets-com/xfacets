@@ -1,50 +1,22 @@
-// XFT-197 Connection tab: Disconnect environment and the recovery of a pending environment action.
+// Connection tab: Disconnect environment and the recovery of a pending environment action.
 //
 // The real `ConnectionTab.vue` is compiled with Vue's own SFC compiler, like Vite does in
 // development: its setup bindings plus a server render function. Behaviour runs the real setup —
 // refs, computed state and the real admin client — against an admin-ajax whose responses the test
 // releases one by one. Markup is the same component rendered with `vue/server-renderer`, including
 // its teleported modals. The browser itself is not exercised here.
-// Run: node --test assets/vue/connection-disconnect.test.mjs
+// Run: node --test assets/vue/tests/connection-disconnect.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { register } from 'node:module'
 import { setTimeout as sleep } from 'node:timers/promises'
+import { registerSfcLoader } from './helpers/sfc-loader.mjs'
 
-const src = new URL( './src/', import.meta.url ).href
-const compiler = import.meta.resolve( '@vue/compiler-sfc' )
-register( 'data:text/javascript,' + encodeURIComponent( `
-import { readFileSync } from 'node:fs'
-import { createHash } from 'node:crypto'
-import { parse, compileScript, compileTemplate } from ${ JSON.stringify( compiler ) }
-const SRC = ${ JSON.stringify( src ) }
-export async function resolve( specifier, context, next ) {
-	if ( specifier.startsWith( '@/' ) ) {
-		const target = new URL( specifier.slice( 2 ), SRC ).href
-		return next( /\\.(m?js|vue)$/.test( target ) ? target : target + '.js', context )
-	}
-	if ( specifier.startsWith( '.' ) && context.parentURL?.startsWith( SRC ) && ! /\\.(m?js|vue|json)$/.test( specifier ) ) {
-		return next( specifier + '.js', context )
-	}
-	return next( specifier, context )
-}
-export async function load( url, context, next ) {
-	if ( ! url.endsWith( '.vue' ) ) return next( url, context )
-	const { descriptor } = parse( readFileSync( new URL( url ), 'utf8' ), { filename: url } )
-	const id = createHash( 'sha256' ).update( url ).digest( 'hex' ).slice( 0, 8 )
-	const script = compileScript( descriptor, { id, genDefaultAs: '_sfc_main' } )
-	let source = script.content
-	if ( descriptor.template ) {
-		const template = compileTemplate( { source: descriptor.template.content, filename: url, id, ssr: true, compilerOptions: { bindingMetadata: script.bindings } } )
-		source += '\\n' + template.code + '\\n_sfc_main.ssrRender = ssrRender\\n'
-	}
-	return { format: 'module', source: source + '\\nexport default _sfc_main\\n', shortCircuit: true }
-}` ) )
+registerSfcLoader( 'ssr' )
 
 const { effectScope, reactive, createSSRApp } = await import( 'vue' )
 const { renderToString } = await import( 'vue/server-renderer' )
-const { default: ConnectionTab } = await import( './src/apps/admin/elastic-server/ConnectionTab.vue' )
-const { applyEnvironmentResponse, environmentView, normalizeEnvironment } = await import( './src/apps/admin/elastic-server/environment-actions.js' )
+const { default: ConnectionTab } = await import( '../src/apps/admin/elastic-server/ConnectionTab.vue' )
+const { applyEnvironmentResponse, environmentView, normalizeEnvironment } = await import( '../src/apps/admin/elastic-server/environment-actions.js' )
 
 // --- Fixtures: the exact browser-safe shapes the accepted PHP handlers send ------------------------
 

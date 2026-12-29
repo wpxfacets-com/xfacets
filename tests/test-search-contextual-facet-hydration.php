@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213 hydration of a contextual facet: the children rows come from the branch buckets, the
+ * hydration of a contextual facet: the children rows come from the branch buckets, the
  * original selection stays in the facet state, and every selected or excluded value keeps a
  * removable row — an out-of-branch term with count 0, and a deleted or unknown slug through a
  * contextual-only fallback row (label = slug). `xfacets_facet_values` keeps re-appending selected
@@ -104,4 +104,4 @@ $tests = array(
 	},
 );
 
-xfacets_run( $tests, 'XFT-213 contextual facet hydration' );
+xfacets_run( $tests, 'contextual facet hydration' );

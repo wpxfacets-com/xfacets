@@ -1,4 +1,4 @@
-// XFT-194 Batch C browser smoke: `xfacets:results-updated` and `xfacets:search-failed` from the
+// browser smoke: `xfacets:results-updated` and `xfacets:search-failed` from the
 // built `assets/vue/dist/facets.min.js` in a real headless Chrome, driven over CDP.
 //
 //   node tests/integration/browser-events/results-events-browser.mjs [receipts.json]

@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-144 admin endpoints: authorization, strict input, scope validation, Apply computed from
+ * admin endpoints: authorization, strict input, scope validation, Apply computed from
  * the server-side report (never from the browser), local pin/restore without any collected data,
  * conflicts and the bounded override list. Synthetic data only.
  */
@@ -791,7 +791,7 @@ $tests['the_default_order_is_refused_without_a_valid_suggestion_or_form_state'] 
 };
 
 $tests['only_the_site_filters_have_a_category_order_or_a_report'] = static function (): void {
-	// Form 86 is scopable like the default form 84 but is not the site's Filters (XFT-146).
+	// Form 86 is scopable like the default form 84 but is not the site's Filters.
 	$cases = array(
 		array( 'ajax_state', array() ),
 		array( 'ajax_restore', array() ),

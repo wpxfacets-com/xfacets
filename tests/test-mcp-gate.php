@@ -1,6 +1,6 @@
 <?php
 /**
- * Site MCP server gate and bootstrap (XFT-229, AC1): every gate code in its order, canonical
+ * Site MCP server gate and bootstrap (, AC1): every gate code in its order, canonical
  * adapter provenance and the tested version range, nothing registered while the gate is closed,
  * the server created with the pinned arguments when it is open, and the admin notice.
  *

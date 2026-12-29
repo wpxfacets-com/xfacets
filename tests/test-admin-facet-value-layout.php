@@ -1,8 +1,8 @@
 <?php
 /**
- * XFT-234: the per-facet value layout, "Show values as buttons".
+ * the per-facet value layout, "Show values as buttons".
  *
- * Same harness as the XFT-183 exclusion and XFT-188 swatch options (production facet model,
+ * Same harness as the exclusion and swatch options (production facet model,
  * subclasses, factory, datastore, the editor's save path shared by AJAX and import, and the
  * storefront state mapping over an in-memory post/meta store). Only checkbox and radio lists over a
  * taxonomy, a product attribute, a meta field or a product specification can store or expose

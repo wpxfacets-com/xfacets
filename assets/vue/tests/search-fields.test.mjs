@@ -1,8 +1,8 @@
-// XFT-169 shared Search field editor rules: per-field matching modes, explicit payload and
+// shared Search field editor rules: per-field matching modes, explicit payload and
 // client validation that mirrors the server allowlist.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { fieldPayload, previewPath, supportedMatches, validateSearchFields } from './src/apps/admin/search-fields.js'
+import { fieldPayload, previewPath, supportedMatches, validateSearchFields } from '../src/apps/admin/search-fields.js'
 
 const ALL = [ 'text', 'exact', 'prefix' ]
 const config = {

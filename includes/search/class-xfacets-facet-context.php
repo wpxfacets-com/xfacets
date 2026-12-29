@@ -13,8 +13,8 @@ use XFacets\Models\Facets\XFacets_Facet;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Resolves, just before a product query is built, the two roles of the contextual-children
- * feature (XFT-213):
+ * Resolves, just before a product query is built, the two roles of contextual-children
+ * filtering:
  *
  * - a **descendant pin**: a hidden taxonomy facet with Include descendants, whose selected terms
  *   match their whole branch (the term and every descendant);

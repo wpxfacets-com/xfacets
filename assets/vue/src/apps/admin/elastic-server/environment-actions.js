@@ -1,4 +1,4 @@
-// XFT-197: what the Connection tab shows and offers for the managed environment. Everything is
+// View helpers describing what the Connection tab displays and permits for the managed environment. Everything is
 // derived from the coordinator's browser-safe projection and its own permission flags; the browser
 // never infers that a pending action may be retried, kept or re-confirmed, and never retries one
 // by itself. Pure, so the rules are tested without a browser.

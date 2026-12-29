@@ -1,6 +1,6 @@
 <?php
 /**
- * Local Popular Facets in a real WordPress + MariaDB runtime (XFT-163/164/165/166). Run with
+ * Local Popular Facets in a real WordPress + MariaDB runtime. Run with
  * `runtime.sh popular` after `runtime.sh up`.
  *
  * Real here: WordPress, the schema migration, the three InnoDB tables, the public REST endpoint
@@ -131,7 +131,7 @@ function xfp_catalogue( array $fixture ): void {
 		$attribute->set_options( array( $forms[ $form ] ) );
 		$attribute->set_visible( true );
 		$product = new WC_Product_Simple();
-		$product->set_name( 'Synthetic XFT-144 product ' . ( $number + 1 ) );
+		$product->set_name( 'Synthetic test product ' . ( $number + 1 ) );
 		$product->set_sku( 'xft144-' . ( $number + 1 ) );
 		$product->set_regular_price( (string) $price );
 		$product->set_status( 'publish' );
@@ -235,7 +235,7 @@ add_filter( 'xfacets_facet_usage_events_rate_limit', static fn( array $policy ):
 
 $GLOBALS['xfp_fixture'] = xfp_fixture();
 xfp_catalogue( $GLOBALS['xfp_fixture'] );
-// REST events resolve only the default form (XFT-146), so the synthetic form is the default.
+// REST events resolve only the default form, so the synthetic form is the default.
 update_option( 'xfacets_default_filter_form_id', $GLOBALS['xfp_fixture']['form']['id'] );
 update_option( 'xfacets_initial_form_setup', true );
 // A repeated run starts like a first one: no category order and no license left by `order.php`.
@@ -357,7 +357,7 @@ $tests['category_form_revision_and_language_are_isolated'] = static function ():
 	xfacets_same( $base, array( xfp_count( $quiet, 0 ), xfp_count( $quiet, $brand ) ), 'Another category changed.' );
 
 	// Another form of the same category is another context (stored directly: REST refinements
-	// resolve only the default form until XFT-146).
+	// resolve only the default form until ).
 	$second = array( 'form_id' => $f['form']['id'] + 100000 ) + $empty;
 	( new XFacets_Facet_Usage_Store() )->record( array( array( 'type' => 'visit', 'key' => $key, 'available_facet_ids' => array( $brand ) ) + $second ), time(), XFacets_Facet_Usage_Context::secret() );
 	xfacets_same( array( 1, 1 ), array( xfp_count( $second, 0 ), xfp_count( $empty, 0 ) ), 'Two forms share a counter.' );

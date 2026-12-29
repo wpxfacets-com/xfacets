@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: XFT-142 integration HTTP server shim (test runtime only)
+ * Plugin Name: integration HTTP server shim (test runtime only)
  * Description: Lets PHP's built-in server stand in for PHP-FPM in the facet-usage runtime. Never install on a real site.
  *
  * Loaded as a must-use plugin only by `runtime.sh serve`, and inert unless wp-config.php defines

@@ -306,7 +306,7 @@ up() {
 	wp_cli config set XFT_INT_GATEWAY_ORIGIN "http://127.0.0.1:$GW_PORT" --quiet
 	wp_cli config set XFT_INT_SERVER_ROOT "$XFT_INT_SERVER_ROOT" --quiet
 
-	wp_cli core install --url=http://xft141.localhost --title='XFT-141 integration' \
+	wp_cli core install --url=http://xft141.localhost --title='integration' \
 		--admin_user=xft141-admin --admin_password=synthetic-admin-password \
 		--admin_email=admin@xft141.invalid --skip-email --quiet
 	wp_cli plugin activate woocommerce --quiet
@@ -354,7 +354,7 @@ case "$cmd" in
 		wp_cli eval-file "$HARNESS_DIR/order.php"
 		;;
 	search-fields)
-		# XFT-169 per-input search fields and matching modes; managed (gateway sync) and fallback.
+		# per-input search fields and matching modes; managed (gateway sync) and fallback.
 		require_runtime
 		wp_cli eval-file "$HARNESS_DIR/search-fields.php"
 		;;

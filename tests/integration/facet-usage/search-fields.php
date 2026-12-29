@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-169 independent search fields and Text/Exact/Prefix matching in a real WordPress runtime.
+ * independent search fields and Text/Exact/Prefix matching in a real WordPress runtime.
  * Run with `runtime.sh search-fields` on a fresh runtime (`runtime.sh up`).
  *
  * Real here: WordPress, WooCommerce products and tags, the facet CRUD path
@@ -92,7 +92,7 @@ function xfs169_fixture(): array {
 		wp_set_object_terms( $ids[ $sku ], array( 'xft169-' . $brand ), 'product_tag' );
 	}
 
-	$form = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'XFT-169 form' ), true );
+	$form = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'form' ), true );
 	$code = xfs169_save_facet( 0, 'xft169-code', array( xfs169_field( 'meta_field', '_sku', 6, 'exact' ) ), $form, 0 );
 	$desc = xfs169_save_facet( 0, 'xft169-desc', xfs169_descriptive(), $form, 1 );
 	xfacets_false( is_wp_error( $code ) || is_wp_error( $desc ), 'The Search facets could not be saved through CRUD.' );
@@ -272,4 +272,4 @@ $tests['wordpress_fallback_keeps_strict_modes_and_isolation'] = static function 
 	xfs169_mode( 'elastic-search' );
 };
 
-xfacets_run( $tests, 'XFT-169 search field integration' );
+xfacets_run( $tests, 'search field integration' );

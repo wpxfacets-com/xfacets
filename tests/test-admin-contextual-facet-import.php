@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213: export/import keeps contextual links portable.
+ * export/import keeps contextual links portable.
  *
  * Runs the real `import_filter_forms()` handler and the production facet model and datastore
  * against an in-memory store. A link names a facet of the file by its file ID; import creates every

@@ -46,26 +46,32 @@ final class XFacets_Admin_Search_Analytics {
 		$services        = is_object( $app ) ? get_object_vars( $app ) : array();
 		$transport       = $services['product_transport'] ?? null;
 		$client          = $services['gateway_client'] ?? null;
-		$managed         = is_object( $transport )
+		$managed              = is_object( $transport )
 			&& method_exists( $transport, 'uses_gateway' )
 			&& $transport->uses_gateway()
 			&& is_object( $client )
 			&& method_exists( $client, 'is_enabled' )
 			&& $client->is_enabled();
-		$eligible        = $managed
+		$analytics_capability = $managed && method_exists( $client, 'cached_analytics_capability' )
+			? $client->cached_analytics_capability()
+			: null;
+		$analytics_supported  = false !== $analytics_capability;
+		$eligible             = $managed
 			&& $assignment
 			&& XFacets_Index_Slot_Assignment::MAIN_SLOT === $assignment->slot()
 			&& $assignment->analytics_eligible()
+			&& $analytics_supported
 			&& 'accepted_current' === ( $dpa['status'] ?? null );
-		$report_eligible = $managed && $assignment;
-		$data_from_main  = $report_eligible
+		$report_eligible      = $managed && $assignment;
+		$data_from_main       = $report_eligible
 			&& XFacets_Index_Slot_Assignment::MAIN_SLOT !== $assignment->slot();
 
 		return array(
-			'enabled'            => ( new XFacets_Search_Analytics_State() )->is_enabled(),
-			'eligible'           => $eligible,
-			'report_eligible'    => (bool) $report_eligible,
-			'data_from_main'     => (bool) $data_from_main,
+			'enabled'             => ( new XFacets_Search_Analytics_State() )->is_enabled(),
+			'eligible'            => $eligible,
+			'analytics_supported' => $analytics_supported,
+			'report_eligible'     => (bool) $report_eligible,
+			'data_from_main'      => (bool) $data_from_main,
 			'managed'            => $managed,
 			'dpa'                => $dpa,
 			'retention_days'     => (int) $state['retention_days'],
@@ -202,10 +208,13 @@ final class XFacets_Admin_Search_Analytics {
 
 		$bootstrap = self::get_bootstrap_state();
 		if ( 'disable' !== $operation && ! $bootstrap['eligible'] ) {
+			$message = false === ( $bootstrap['analytics_supported'] ?? true )
+				? __( 'Search Analytics requires a dedicated Elasticsearch server and is not available on the shared trial server.', 'xfacets' )
+				: __( 'Search Analytics lifecycle actions are available only for the managed Main environment.', 'xfacets' );
 			wp_send_json_error(
 				array(
 					'code'    => 'xfacets_search_analytics_not_allowed',
-					'message' => __( 'Search Analytics lifecycle actions are available only for the managed Main environment.', 'xfacets' ),
+					'message' => $message,
 				),
 				409
 			);
@@ -223,6 +232,17 @@ final class XFacets_Admin_Search_Analytics {
 						'message' => __( 'Review and confirm the Search Analytics data notice before enabling collection.', 'xfacets' ),
 					),
 					422
+				);
+			}
+			$app    = xfacets();
+			$client = is_object( $app ) ? ( get_object_vars( $app )['gateway_client'] ?? null ) : null;
+			if ( is_object( $client ) && method_exists( $client, 'analytics_available' ) && ! $client->analytics_available() ) {
+				wp_send_json_error(
+					array(
+						'code'    => 'xfacets_search_analytics_not_allowed',
+						'message' => __( 'Search Analytics requires a dedicated Elasticsearch server and is not available on the shared trial server.', 'xfacets' ),
+					),
+					409
 				);
 			}
 		}

@@ -1,5 +1,5 @@
 // Pure helpers of the filter form editor's one facet list, which shows either the shared form
-// order or one category's order (XFT-165). No request or storage happens here.
+// order or a single category's order. No network request or storage happens here.
 import { pinsMap } from './elastic-server/facet-usage-report.js'
 
 /**

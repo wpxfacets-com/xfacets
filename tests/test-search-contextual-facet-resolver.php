@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213 query-time resolver: a hidden pin with Include descendants expands to its whole branch,
+ * query-time resolver: a hidden pin with Include descendants expands to its whole branch,
  * and a facet linked to that pin resolves the pin's direct children with their branches — only
  * on runtime props. The selections, the serialized facet state and unlinked facets never change,
  * and every invalid link is inert (matches nothing, offers nothing) instead of widening.
@@ -212,4 +212,4 @@ $tests = array(
 	},
 );
 
-xfacets_run( $tests, 'XFT-213 contextual facet resolver' );
+xfacets_run( $tests, 'contextual facet resolver' );

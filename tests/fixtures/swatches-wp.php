@@ -1,6 +1,6 @@
 <?php
 /**
- * In-memory WordPress/WooCommerce stand-ins for the XFT-188 swatch tests only.
+ * In-memory WordPress/WooCommerce stand-ins for the swatch tests only.
  *
  * Terms, posts, attachments, post meta, options, transients and the object cache live in
  * `$GLOBALS['xfs']`; `xfs_reset()` empties them. `XFS_Options_DB` is a `$wpdb` that runs the swatch
@@ -289,7 +289,8 @@ function get_terms( $args ) {
 		$terms = array_values( array_filter( $terms, static fn( $t ) => $t->taxonomy === $args['taxonomy'] ) );
 	}
 	if ( isset( $args['slug'] ) ) {
-		$terms = array_values( array_filter( $terms, static fn( $t ) => strtolower( $t->slug ) === strtolower( $args['slug'] ) ) );
+		$wanted = array_map( 'strtolower', array_map( 'strval', (array) $args['slug'] ) );
+		$terms  = array_values( array_filter( $terms, static fn( $t ) => in_array( strtolower( $t->slug ), $wanted, true ) ) );
 	}
 	if ( isset( $args['search'] ) ) {
 		$terms = array_values( array_filter( $terms, static fn( $t ) => false !== stripos( $t->name, $args['search'] ) || false !== stripos( $t->slug, $args['search'] ) ) );

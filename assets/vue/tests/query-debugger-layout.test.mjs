@@ -1,8 +1,8 @@
-// XFT-81 Query Debugger page layout: temporary adjustments are measured, scoped and restored exactly.
-// Run: node --test assets/vue/*.test.mjs
+// Query Debugger page layout: temporary adjustments are measured, scoped and restored exactly.
+// Run: node --test assets/vue/tests/*.test.mjs
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createPageLayout } from './src/query-debugger-layout.mjs'
+import { createPageLayout } from '../src/query-debugger-layout.mjs'
 
 /** Minimal inline style with values and priorities. */
 function style( initial = {} ) {

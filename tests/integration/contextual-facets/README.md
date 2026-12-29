@@ -1,6 +1,6 @@
 # Contextual child terms — WordPress integration scenario
 
-XFT-213 checks of a hidden pin with Include descendants and a visible facet linked to it. They reuse
+checks of a hidden pin with Include descendants and a visible facet linked to it. They reuse
 the disposable runtime of [`../facet-usage/`](../facet-usage/README.md) unchanged (ownership marker,
 refusal rules, network boundary, `down` cleanup) and add only `scenario.php`, `managed.php` and `perf.php`.
 

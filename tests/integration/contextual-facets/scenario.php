@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213 contextual child terms in a real WordPress runtime: a hidden pin with Include
+ * contextual child terms in a real WordPress runtime: a hidden pin with Include
  * descendants and a visible facet linked to it, on `product_cat`, `product_brand` and the
  * hierarchical custom taxonomy `xft213_collection`, checked through a real page render and real
  * REST refinements (`rest_do_request()`).
@@ -79,23 +79,23 @@ function xft213_register_collection(): void {
 	if ( ! is_file( $path ) ) {
 		file_put_contents(
 			$path,
-			"<?php\n// XFT-213 harness fixture: a hierarchical custom product taxonomy.\nadd_action( 'init', static function () {\n\tregister_taxonomy( 'xft213_collection', array( 'product' ), array( 'hierarchical' => true, 'label' => 'XFT-213 collection', 'public' => true, 'query_var' => true ) );\n}, 5 );\n"
+			"<?php\n// harness fixture: a hierarchical custom product taxonomy.\nadd_action( 'init', static function () {\n\tregister_taxonomy( 'xft213_collection', array( 'product' ), array( 'hierarchical' => true, 'label' => 'collection', 'public' => true, 'query_var' => true ) );\n}, 5 );\n"
 		);
 	}
 	if ( ! taxonomy_exists( 'xft213_collection' ) ) {
-		register_taxonomy( 'xft213_collection', array( 'product' ), array( 'hierarchical' => true, 'label' => 'XFT-213 collection', 'public' => true, 'query_var' => true ) );
+		register_taxonomy( 'xft213_collection', array( 'product' ), array( 'hierarchical' => true, 'label' => 'collection', 'public' => true, 'query_var' => true ) );
 	}
 }
 
 function xft213_color_taxonomy(): void {
 	if ( ! wc_attribute_taxonomy_id_by_name( 'pa_xft213-color' ) ) {
-		$created = wc_create_attribute( array( 'name' => 'XFT-213 colour', 'slug' => 'xft213-color', 'type' => 'select', 'order_by' => 'menu_order', 'has_archives' => false ) );
+		$created = wc_create_attribute( array( 'name' => 'colour', 'slug' => 'xft213-color', 'type' => 'select', 'order_by' => 'menu_order', 'has_archives' => false ) );
 		xfacets_false( is_wp_error( $created ), 'The colour attribute could not be created.' );
 		delete_transient( 'wc_attribute_taxonomies' );
 		WC_Cache_Helper::invalidate_cache_group( 'woocommerce-attributes' );
 	}
 	if ( ! taxonomy_exists( 'pa_xft213-color' ) ) {
-		register_taxonomy( 'pa_xft213-color', array( 'product' ), array( 'hierarchical' => false, 'label' => 'XFT-213 colour', 'public' => true ) );
+		register_taxonomy( 'pa_xft213-color', array( 'product' ), array( 'hierarchical' => false, 'label' => 'colour', 'public' => true ) );
 	}
 }
 
@@ -120,7 +120,7 @@ function xft213_fixture(): array {
 	$terms = array();
 	foreach ( XFT213_TAXONOMIES as $key => $taxonomy ) {
 		foreach ( XFT213_TREE as $term => $parent ) {
-			$created = wp_insert_term( 'XFT-213 ' . strtoupper( $term ), $taxonomy, array( 'slug' => 'xft213-' . $term, 'parent' => '' === $parent ? 0 : $terms[ $key ][ $parent ] ) );
+			$created = wp_insert_term( ''. strtoupper( $term ), $taxonomy, array( 'slug' => 'xft213-' . $term, 'parent' => '' === $parent ? 0: $terms[ $key ][ $parent ] ) );
 			xfacets_false( is_wp_error( $created ), 'Term ' . $term . ' could not be created in ' . $taxonomy . '.' );
 			$terms[ $key ][ $term ] = (int) $created['term_id'];
 		}
@@ -133,7 +133,7 @@ function xft213_fixture(): array {
 	$products = array();
 	foreach ( XFT213_PRODUCTS as $key => list( $product_terms, $color ) ) {
 		$product = new WC_Product_Simple();
-		$product->set_name( 'XFT-213 ' . $key );
+		$product->set_name( '' . $key );
 		$product->set_sku( 'xft213-' . $key );
 		$product->set_regular_price( '10' );
 		$product->set_status( 'publish' );
@@ -154,7 +154,7 @@ function xft213_fixture(): array {
 		$products[ $key ] = $id;
 	}
 
-	$form   = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'XFT-213 filters' ), true );
+	$form = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'filters' ), true );
 	$facets = array();
 	$order  = 0;
 	foreach ( XFT213_TAXONOMIES as $key => $taxonomy ) {
@@ -519,4 +519,4 @@ register_shutdown_function(
 	}
 );
 
-xfacets_run( $tests, 'XFT-213 contextual facets (' . $xft213_mode . ')' );
+xfacets_run( $tests, 'contextual facets (' . $xft213_mode. ')' );

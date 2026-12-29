@@ -381,7 +381,7 @@ function xfacets_gateway_sync_metadata(): array {
 
 /**
  * Exact `/api/v1/status` bodies from the gateway's StatusController, signed and verified with the
- * real entitlement verifier (XFT-173 E3 characterization). `0.25.11` is the deployed release
+ * real entitlement verifier (E3 characterization). `0.25.11` is the deployed release
  * (b8dc1a72) answering this client's opt-in request; current gateway source returns the same 200
  * bodies. `0.25.10` is the retained recovery release (a99a170), which predates the opt-in
  * capability. Bodies are for assignment revision 7 and the Main slot unless the name says otherwise;
@@ -2474,7 +2474,7 @@ $tests['an_all_empty_committed_manifest_is_a_valid_connected_status'] = static f
 };
 
 /**
- * XFT-173 E6: managed indexing, search and suggestions run only on language partitions. A stored
+ * E6: managed indexing, search and suggestions run only on language partitions. A stored
  * `legacy_v1` assignment, in the 10-key shape from before partitions or the 12-key `legacy_v1`
  * shape, is refused with one typed error before any control-plane or gateway request, whether or
  * not search capabilities are cached. Stored retired assignments do not reopen status or reset.

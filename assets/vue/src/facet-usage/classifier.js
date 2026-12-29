@@ -1,6 +1,4 @@
-// Which facet changes count as use, and the page tracker that wires session and transport
-// together (XFT-142). The reference model is `runClient()` in the documentation repository's
-// `workstreams/category-facet-usage/reference.mjs`; fixtures C01–C13 replay against this module.
+// Classifies which facet changes count as shopper usage and wires session and transport together.
 //
 // Every product search carries a monotonically increasing sequence number and a source. Only
 // `manual` commits on a rankable facet become pending. They count once the latest request

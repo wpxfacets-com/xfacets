@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-188: storefront swatch decoration on both engines, first paint and REST.
+ * storefront swatch decoration on both engines, first paint and REST.
  *
  * Runs the production facet model, refinement-list facet, bucket mappers, the
  * `XFacets_Page_Facets` hook and `XFacets_Swatch_Resolver` against Elasticsearch-shaped and

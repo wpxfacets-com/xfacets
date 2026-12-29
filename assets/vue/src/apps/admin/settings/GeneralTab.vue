@@ -53,12 +53,24 @@
 						:checked="general.product.is_enabled"
 						:badge="t( 'Coming soon' )"
 					/>
-					<ComingSoonSwitch
-						:label="t( 'Index product variations' )"
-						:description="t( 'Include variation attributes in facet values.' )"
-						:checked="false"
-						:badge="t( 'Coming soon' )"
-					/>
+					<div class="xkit-switch-row">
+						<div>
+							<div class="xkit-switch-row__label">{{ t( 'Match variation attributes and stock' ) }}</div>
+							<div class="xkit-switch-row__description">{{ t( 'Require one visible, purchasable variation to match selected product attributes and stock status together.' ) }}</div>
+						</div>
+						<label class="xkit-switch">
+							<!-- Always posted, so saving General with the box unticked turns variation matching off. -->
+							<input type="hidden" name="product[match-variations]" value="0" />
+							<input
+								v-model="general.product.match_variations"
+								type="checkbox"
+								name="product[match-variations]"
+								value="1"
+								:aria-label="t( 'Match variation attributes and stock' )"
+							/>
+							<i aria-hidden="true"></i>
+						</label>
+					</div>
 					<ComingSoonSwitch
 						:label="t( 'Hide out-of-stock products' )"
 						:description="t( 'Exclude them from results and facet counts.' )"

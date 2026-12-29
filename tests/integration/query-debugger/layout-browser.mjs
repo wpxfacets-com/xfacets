@@ -1,4 +1,4 @@
-// XFT-81 page-layout adjustments against a real CSSStyleDeclaration in headless Chrome.
+// page-layout adjustments against a real CSSStyleDeclaration in headless Chrome.
 //
 //   node tests/integration/query-debugger/layout-browser.mjs
 //

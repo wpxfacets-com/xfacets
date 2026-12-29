@@ -11,8 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Resolves (catalogue language, form ID, `product_cat` term ID) for one request, or the reason
- * there is none. The check order and reason codes are part of the XFT-140 contract (fixtures
- * X01–X16).
+ * there is none. The check order and reason codes are deterministic and contract-tested.
  *
  * Scope never depends on plan, collection state, consent or visitor role: manual ordering must
  * work on Free, with collection disabled and for managers. Collection eligibility is a separate
@@ -281,8 +280,8 @@ final class XFacets_Facet_Scope {
 	/**
 	 * Whether a facet row is the page's category facet: a `product_cat` facet that is not a
 	 * contextual-children facet. A contextual facet (`context_source_facet` > 0) on `product_cat`
-	 * shows the children of the page's pin; it is a shopper filter, never the scope. The one
-	 * predicate shared by scope resolution, the order manager and the visibility probe (XFT-213).
+	 * shows the children of the page's pin; it is a shopper filter, never the scope. Shared
+	 * predicate used by scope resolution, the order manager, and the visibility probe.
 	 *
 	 * @param mixed $row Facet row with source, source_value and optionally context_source_facet.
 	 */

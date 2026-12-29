@@ -1,4 +1,4 @@
-// Popular Facets session (XFT-164): one first-party cookie plus a per-tab record.
+// Popular Facets session state: one first-party cookie plus a per-tab record.
 //
 // The session is the cookie `xfacets_pf_session` = `1.<started unix seconds>.<32 hex>`. It is
 // host-only, `Path=/`, `SameSite=Lax`, `Secure` on HTTPS, set by this script only, renewed for

@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-194 Batch B: `xfacets_facet_values`, `xfacets_after_product_search` and the
+ * `xfacets_facet_values`, `xfacets_after_product_search` and the
  * `xfacets_page_request` return guard, through the real listing path.
  *
  * Runs the production `XFacets_Page_Facets::query()`, `XFacets_Products_Datastore`, facet models

@@ -1,6 +1,6 @@
 <?php
 /**
- * Site MCP server access (XFT-229, AC3): the transport and ability permission callbacks, the
+ * Site MCP server access (, AC3): the transport and ability permission callbacks, the
  * read-only agent role and the administrator grant from the v6 migration (idempotent, nothing
  * else granted), and uninstall removing the role, the capability, the option and the cache.
  */

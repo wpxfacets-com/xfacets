@@ -290,7 +290,7 @@ final class XFacets_Admin_Facet_Usage {
 			self::send_invalid( $selection );
 		}
 
-		// The read itself is shared with the site MCP tools (XFT-229).
+		// The read path is shared with the site MCP tools.
 		return XFacets_Facet_Usage_Report_Reader::build( $selection );
 	}
 

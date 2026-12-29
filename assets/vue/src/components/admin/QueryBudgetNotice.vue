@@ -19,7 +19,7 @@
 </template>
 
 <script setup>
-// The filter-form editor's notice for `query_budget` (XFT-213): requests of this form whose final
+// Filter-form editor notice for `query_budget` fallbacks: requests of this form whose final
 // managed search request exceeded the managed limits and were served by WordPress instead. The
 // server formats every message and the support diagnostic; this component only copies the
 // diagnostic and asks the server to clear the records.

@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213: admin configuration of contextual child terms.
+ * admin configuration of contextual child terms.
  *
  * Runs the production facet model, datastore, resolver rules and the editor's save path (shared by
  * the AJAX save and the JSON import) against an in-memory store: every link rule, save and reload,

@@ -76,6 +76,10 @@ class XFacets_Products_Datastore {
 		if ( class_exists( 'XFacets_Query_Debugger' ) ) {
 			\XFacets_Query_Debugger::begin( $req );
 		}
+		$settings = XFacets_Admin_Settings::get_settings()['general'];
+		if ( null === $req->match_variations ) {
+			$req->match_variations = ! empty( $settings['product']['match_variations'] );
+		}
 		// Expand descendant pins and resolve contextual facets on runtime props only, for both
 		// engines and every caller (page, REST, the order-visibility probe). Selections stay as
 		// received.
@@ -87,7 +91,6 @@ class XFacets_Products_Datastore {
 
 		$res           = false;
 		$managed_error = null;
-		$settings      = XFacets_Admin_Settings::get_settings()['general'];
 		$filter_mode   = $settings['product']['filter_mode'];
 
 		// One correlation id per logical search, created here because this is the only layer

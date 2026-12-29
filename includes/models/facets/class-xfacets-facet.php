@@ -694,14 +694,15 @@ class XFacets_Facet extends \WC_Data implements \JsonSerializable {
 	/**
 	 * Set the facet counts from the aggs
 	 *
-	 * @param array $aggs Slug => count map from the Elasticsearch aggregation response.
+	 * @param array                      $aggs             Slug => count map from the Elasticsearch aggregation response.
+	 * @param array<string, object>|null $prefetched_terms Optional preloaded `slug => term` map.
 	 *
 	 * @return void
 	 */
-	protected function set_facets_selected_values_counts( $aggs ) {
+	protected function set_facets_selected_values_counts( $aggs, ?array $prefetched_terms = null ) {
 		$selected_values = array_merge( $this->selected_values, $this->selected_values_excluded );
 		foreach ( $selected_values as $selected_value ) {
-			$term = xfacets_map_server_term_to_wp( $this, $selected_value, 0 );
+			$term = xfacets_map_server_term_to_wp( $this, $selected_value, 0, $prefetched_terms );
 			if ( $term ) {
 				$term                          = $this->take_term_identity( $term );
 				$count                         = ! empty( $aggs ) && isset( $aggs[ $selected_value ] ) ? $aggs[ $selected_value ] : 0;

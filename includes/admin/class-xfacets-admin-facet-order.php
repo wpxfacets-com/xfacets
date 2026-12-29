@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin endpoints for manual per-category facet order (XFT-144).
+ * Admin endpoints for manual per-category facet ordering.
  *
  * @package XFacets/Admin
  */
@@ -298,7 +298,7 @@ final class XFacets_Admin_Facet_Order {
 	/**
 	 * One page of the stored overrides of the site's Filters, across languages, oldest term first.
 	 *
-	 * Only valid entries of the configured default form are listed and counted (XFT-146): a term
+	 * Only valid entries of the configured default form are listed and counted: a term
 	 * may also hold entries of other, historical forms, which are kept but neither listed nor
 	 * counted, and a term holding only those is skipped. The override terms are scanned in term
 	 * order in bounded chunks and the page is cut from the matching entries, so no page is empty

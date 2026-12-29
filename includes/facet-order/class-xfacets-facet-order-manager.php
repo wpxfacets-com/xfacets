@@ -61,7 +61,7 @@ final class XFacets_Facet_Order_Manager {
 	 * Validate a scope an order may be written for, and return the current form rows.
 	 *
 	 * The form must exist, be scopable (exactly one `product_cat` facet that is not a
-	 * contextual-children facet, not rendered outside search) and be the site's Filters (the configured default form; XFT-146), and the term must
+	 * contextual-children facet, not rendered outside search) and be the site's configured default Filters form, and the term must
 	 * be a `product_cat` term of that exact catalogue language, so an override can only be
 	 * written where the storefront would read it. Orders stored earlier for another form are
 	 * kept but can no longer be read or changed here.
@@ -75,7 +75,7 @@ final class XFacets_Facet_Order_Manager {
 			return new WP_Error( 'xfacets_facet_order_unknown_form', __( 'The filter form does not exist.', 'xfacets' ) );
 		}
 		$rows = self::form_rows( $form );
-		// The pin, not a contextual-children facet linked to it (XFT-213).
+		// Match the scope pin, not a contextual-children facet linked to it.
 		$category = array_values( array_filter( $rows, array( 'XFacets_Facet_Scope', 'is_scope_category_row' ) ) );
 		if ( 1 !== count( $category ) || 'always' === $category[0]['show_when'] ) {
 			return new WP_Error( 'xfacets_facet_order_unscopable_form', __( 'This filter form has no single hidden category facet, so it cannot have a per-category order.', 'xfacets' ) );

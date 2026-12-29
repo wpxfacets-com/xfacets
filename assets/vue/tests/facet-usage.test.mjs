@@ -1,19 +1,19 @@
-// XFT-142 browser instrumentation: replays the XFT-140 client fixtures C01–C13 against the real
+// browser instrumentation: replays the client fixtures C01–C13 against the real
 // session/classifier/transport modules, then the failure modes and the store integration.
-// Since XFT-164 the session is a first-party cookie: one random value per session, hashed with
+// the session is a first-party cookie: one random value per session, hashed with
 // the context on the server, so a fixture's per-context visit key is (session value, context).
-// Run: node --test assets/vue/*.test.mjs
+// Run: node --test assets/vue/tests/*.test.mjs
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { createPageTracker, SOURCES } from './src/facet-usage/classifier.js'
-import { COOKIE_NAME, consentState, cookieJar, createSession, hasConsent, LIMITS, STORAGE_KEY } from './src/facet-usage/session.js'
-import { createTransport, MAX_BATCH } from './src/facet-usage/transport.js'
+import { createPageTracker, SOURCES } from '../src/facet-usage/classifier.js'
+import { COOKIE_NAME, consentState, cookieJar, createSession, hasConsent, LIMITS, STORAGE_KEY } from '../src/facet-usage/session.js'
+import { createTransport, MAX_BATCH } from '../src/facet-usage/transport.js'
 
-const FIXTURES_SHA256 = '238992a459f09260fd61067ea4f2c847319b1a6366b697b7c63d3713a7842966'
-const raw = readFileSync( new URL( '../../tests/fixtures/facet-usage-v1.json', import.meta.url ) )
-assert.equal( createHash( 'sha256' ).update( raw ).digest( 'hex' ), FIXTURES_SHA256, 'The fixtures differ from the XFT-140 source of truth.' )
+const FIXTURES_SHA256 = 'a5a564525715c9ca63d766740b2f5a803ae0d5c17f0addcba8b2c37280f6d468'
+const raw = readFileSync( new URL( '../../../tests/fixtures/facet-usage-v1.json', import.meta.url ) )
+assert.equal( createHash( 'sha256' ).update( raw ).digest( 'hex' ), FIXTURES_SHA256, 'The fixtures differ from the pinned SHA-256.' )
 const fixtures = JSON.parse( raw )
 const REV = fixtures.revision.golden_84
 const expand = ( value ) => JSON.parse( JSON.stringify( value ).replace( /\{rev:84\}/g, REV ) )

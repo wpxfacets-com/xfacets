@@ -1,56 +1,20 @@
-// XFT-213: the facet editor's contextual-children controls and the filter-form editor's
+// the facet editor's contextual-children controls and the filter-form editor's
 // `query_budget` notice. The real single-file components are compiled with Vue's own SFC compiler
 // and rendered on the server with an admin bootstrap config, like `swatches.test.mjs`.
-// Run: node --test assets/vue/*.test.mjs
+// Run: node --test assets/vue/tests/*.test.mjs
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { register } from 'node:module'
+import { registerSfcLoader } from './helpers/sfc-loader.mjs'
 
-// --- Compile `.vue` files and resolve the `@/` alias, like Vite --------------------------------
-
-const hooks = `
-import { existsSync, readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-import { createHash } from 'node:crypto'
-let compiler
-let src
-export async function initialize( data ) {
-	compiler = await import( data.compiler )
-	src = data.src
-}
-function withExtension( href ) {
-	for ( const candidate of [ href, href + '.js', href + '/index.js' ] ) {
-		if ( existsSync( fileURLToPath( candidate ) ) ) return candidate
-	}
-	return href
-}
-export async function resolve( specifier, context, next ) {
-	if ( specifier.startsWith( '@/' ) ) {
-		return next( withExtension( new URL( specifier.slice( 2 ), src ).href ), context )
-	}
-	return next( specifier, context )
-}
-export async function load( url, context, next ) {
-	if ( ! url.endsWith( '.vue' ) ) return next( url, context )
-	const filename = fileURLToPath( url )
-	const { descriptor, errors } = compiler.parse( readFileSync( filename, 'utf8' ), { filename } )
-	if ( errors.length ) throw errors[ 0 ]
-	const id = createHash( 'sha256' ).update( filename ).digest( 'hex' ).slice( 0, 8 )
-	const script = compiler.compileScript( descriptor, { id, inlineTemplate: true } )
-	return { format: 'module', source: script.content, shortCircuit: true }
-}
-`
-register( 'data:text/javascript,' + encodeURIComponent( hooks ), {
-	data: { compiler: import.meta.resolve( 'vue/compiler-sfc' ), src: new URL( './src/', import.meta.url ).href },
-} )
+registerSfcLoader( 'inline' )
 
 globalThis.jQuery = () => ( {} )
 
 const { createSSRApp } = await import( 'vue' )
 const { renderToString } = await import( 'vue/server-renderer' )
-const { ADMIN_CONFIG_KEY } = await import( './src/composables/useAdminConfig.js' )
-const { default: FacetDisplayFields } = await import( './src/components/admin/FacetDisplayFields.vue' )
-const { default: QueryBudgetNotice } = await import( './src/components/admin/QueryBudgetNotice.vue' )
+const { ADMIN_CONFIG_KEY } = await import( '../src/composables/useAdminConfig.js' )
+const { default: FacetDisplayFields } = await import( '../src/components/admin/FacetDisplayFields.vue' )
+const { default: QueryBudgetNotice } = await import( '../src/components/admin/QueryBudgetNotice.vue' )
 
 const ADMIN = {
 	display_types: [], i18n: {},

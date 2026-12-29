@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213 admin fixture: the filter form as the admin class uses it, reading its facets from the
+ * admin fixture: the filter form as the admin class uses it, reading its facets from the
  * in-memory store of `admin-contextual-facet-store.php`.
  *
  * @package XFacets/Tests

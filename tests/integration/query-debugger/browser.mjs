@@ -1,4 +1,4 @@
-// XFT-81 Query Debugger in a real Chrome: enablement and access, the docked panel and its page
+// Query Debugger in a real Chrome: enablement and access, the docked panel and its page
 // layout, pointer access to the plugin's filters above the panel, the initial and refinement
 // captures, the Playground draft across refinements, out-of-order refinements, Run/Reset,
 // Check product, failures, keyboard use, widths from 1440 to 390 px and German labels.
@@ -465,7 +465,7 @@ try {
 			try {
 				await admin.evaluate( setField( '#xfacets-debug-identity', 'XFT81-B01' ) )
 				await admin.evaluate( click( '#xfacets-debug-panel-check button[type=submit]' ) )
-				await admin.waitFor( `${ panelText }.includes( 'Partial: some evidence is unknown' ) && ${ panelText }.includes( 'XFT-81 blue shirt 1' )`, 'partial verdict' )
+				await admin.waitFor( `${ panelText }.includes( 'Partial: some evidence is unknown' ) && ${ panelText }.includes( 'blue shirt 1' )`, 'partial verdict' )
 				const text = await admin.evaluate( panelText )
 				assert.match( text, /Why the result is partial/i )
 				assert.match( text, /In the index\s*unknown/ )

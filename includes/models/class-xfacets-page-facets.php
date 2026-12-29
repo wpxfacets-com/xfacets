@@ -147,7 +147,7 @@ class XFacets_Page_Facets {
 			 *                                   `transport_error`, `payload_error` or
 			 *                                   `query_budget` (the managed query exceeded the
 			 *                                   gateway's bounds and was not sent; not an
-			 *                                   incident; since XFT-213).
+			 *                                   incident).
 			 *     @type int    $count           Matching products, at least 0.
 			 *     @type string $count_relation  `eq` (exact), `gte` (lower bound) or `unknown`.
 			 *     @type int    $page            1-based page.

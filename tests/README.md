@@ -19,16 +19,16 @@ to a suite through `XF_SUITE_PREFIXES` in `run.php`:
 |---|---|
 | `php` | `php -l` over every project-owned file |
 | `lib` | The shared assertions and the runner test themselves — see below |
-| `admin` | Admin UI contracts — that every string the Vue apps render through `t()` is registered for translation server-side, and that every Filters editor handler acts only on the site's Filters (XFT-146) |
+| `admin` | Admin UI contracts — that every string the Vue apps render through `t()` is registered for translation server-side, and that every Filters editor handler acts only on the site's Filters |
 | `analytics` | Search Analytics: contract, lifecycle, event flow, admin report, legal gate, disconnect |
 | `analyzer` | Language analyzers and the profile/mapping chain |
 | `cli` | WP-CLI index command |
 | `contract` | Hook contracts: `hooks.json` matches the emission-site docblocks, and the extractor's parser and failure cases — see `tests/tools/README.md` |
-| `diagnostics` | Query Monitor integration, and the storefront Query Debugger: capture at the builder and HTTP seams, receipts, the action route, Run and product diagnostics (XFT-81) |
+| `diagnostics` | Query Monitor integration, and the storefront Query Debugger: capture at the builder and HTTP seams, receipts, the action route, Run and product diagnostics |
 | `gateway` | Managed gateway client, transport selection, fallback, settings |
 | `index` | Index guard, managed slots, indexer isolation and mapping order |
-| `mcp` | Site MCP server (XFT-229): the dependency gate and canonical adapter provenance, server and ability registration, permission callbacks, the agent role migration and uninstall cleanup, the WordPress-local tools — schemas, fixed error codes, truncation, cached gateway status, per-user budget, leak scan and write audit — and the Elasticsearch tools (facet counts, candidates, inspect product): engine/fallback mapping, the gateway failure matrix through the client's transport seam, the candidate body's Query DSL budget, and the facet-counts budget-log opt-out |
-| `search` | REST contracts, search fields, facet sources, meta fields, suggestions, the page bootstrap, the WordPress fallback's language restriction, and one set of Filters for page, shortcode, helper and REST (XFT-146) |
+| `mcp` | Site MCP server: the dependency gate and canonical adapter provenance, server and ability registration, permission callbacks, the agent role migration and uninstall cleanup, the WordPress-local tools — schemas, fixed error codes, truncation, cached gateway status, per-user budget, leak scan and write audit — and the Elasticsearch tools (facet counts, candidates, inspect product): engine/fallback mapping, the gateway failure matrix through the client's transport seam, the candidate body's Query DSL budget, and the facet-counts budget-log opt-out |
+| `search` | REST contracts, search fields, facet sources, meta fields, suggestions, the page bootstrap, the WordPress fallback's language restriction, and one set of Filters for page, shortcode, helper and REST |
 | `sync` | Batch results, queue safety, session ownership |
 | `synonyms` | CSV, datastore, mapping, rules |
 | `updater` | wpxfacets.com update API consumer: offered and unavailable releases, entitlement kept without a release, explicit plugin-information errors |
@@ -90,7 +90,7 @@ by hand when you next touch them, not in a sweep.
 tests next to the sources, using the built-in `node:test` runner and no extra dependency:
 
 ```sh
-cd assets/vue && npm test     # node --test *.test.mjs
+cd assets/vue && npm test     # node --test tests/*.test.mjs
 ```
 
 `facet-usage.test.mjs` replays the shared client fixtures C01–C13 against the real
@@ -129,7 +129,7 @@ Google Chrome, and is started explicitly; see its README. It lives outside
 `tests/test-*.php` on purpose, so it never shares a process with the stubbed suites.
 
 `tests/integration/query-debugger/` runs the Query Debugger against the same disposable runtime,
-the real gateway and Elasticsearch, and a real Chrome (XFT-81); see its README.
+the real gateway and Elasticsearch, and a real Chrome; see its README.
 
 `tests/live/` holds read-only Elasticsearch analyzer fixtures. The offline suite proves the mapping
 declares the filters we think it declares, in the order we think they are in; it cannot prove what

@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-197 coordinator: disconnect, claim with identity rotation, dispositions, recovery and fencing.
+ * coordinator: disconnect, claim with identity rotation, dispositions, recovery and fencing.
  *
  * The real API client validates exact control-plane envelopes (shapes captured from the accepted
  * CP candidate c897c5d7 controller/service with synthetic keys); the real datastore runs on the
@@ -563,7 +563,7 @@ $tests['sync_admission_shares_the_lock_and_releases_it_on_every_path'] = static 
 	xfacets_false( str_contains( $source, 'XFacets_Index_Slot_Assignment::store(' ), 'An unfenced assignment creator came back.' );
 };
 
-/* ---------------------------------------------------------------- XFT-197 root/QA corrections */
+/* ---------------------------------------------------------------- root/QA corrections */
 
 function xf_co_slot3( int $revision ): array {
 	return array_merge( xf_co_assignment( $revision, true ), array( 'slot' => 3, 'label' => 'Environment 3', 'product_index' => 'xfs-516-slot-3-products' ) );
@@ -912,5 +912,5 @@ $tests['c4_a_bound_request_is_signed_only_for_the_exact_origin_snapshot_it_is_se
 };
 
 if ( realpath( $_SERVER['SCRIPT_FILENAME'] ?? '' ) === __FILE__ ) {
-	xfacets_run( $tests, 'XFT-197 index-slot coordinator tests' );
+	xfacets_run( $tests, 'index-slot coordinator tests' );
 }

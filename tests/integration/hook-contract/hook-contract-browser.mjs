@@ -1,4 +1,4 @@
-// XFT-194 browser contracts on the real runtime page, in a real headless Chrome over CDP.
+// browser contracts on the real runtime page, in a real headless Chrome over CDP.
 //
 //   XFT_INT_DIR=… node tests/integration/hook-contract/hook-contract-browser.mjs <managed|wordpress> [out-dir]
 //
@@ -257,7 +257,7 @@ try {
 		assert.deepEqual( events.map( ( e ) => [ e.type, e.detail.count, e.detail.source, e.grid.length ] ), [ [ 'xfacets:results-updated', 0, 'search', 0 ], [ 'xfacets:results-updated', 0, 'search', 0 ] ] )
 		assert.deepEqual( receipts().filter( ( r ) => 'observer' === r.kind ).map( ( r ) => [ r.payload.count, r.payload.search_active ] ), [ [ 0, true ] ] )
 		assert.equal( await counterText(), 'No products match' )
-		// Observation only (Search facet behavior, not an XFT-194 contract): submitting the field
+		// Observation only (Search facet behavior, not an contract): submitting the field
 		// empty sends an empty keyword; record what each engine answers.
 		await type( '.xfacets-form-app .search-input', '' )
 		await sleep( 1500 )

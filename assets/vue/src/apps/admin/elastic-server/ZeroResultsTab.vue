@@ -52,6 +52,13 @@
 		/>
 
 		<XkitMessage
+			v-else-if="analytics.analytics_supported === false"
+			tone="info"
+			:title="t( 'Search Analytics requires a dedicated server' )"
+			:detail="t( 'Search Analytics is unavailable on the shared free-trial server. It becomes available after upgrading to a dedicated Elasticsearch server.' )"
+		/>
+
+		<XkitMessage
 			v-else-if="analytics.data_from_main"
 			tone="info"
 			:title="t( 'Data from Main' )"
@@ -262,9 +269,10 @@ const shortcutNotice = ref( null )
 const isFreeMode = computed( () => props.adminConfig?.navigation?.plan === 'free' )
 const shownFrom = computed( () => report.value?.rows?.length ? ( filters.page - 1 ) * filters.per_page + 1 : 0 )
 const shownTo = computed( () => report.value?.rows?.length ? shownFrom.value + report.value.rows.length - 1 : 0 )
-const canReadReport = computed( () => ! isFreeMode.value && !! analytics.report_eligible && ( !! analytics.data_from_main || ( !! analytics.eligible && !! analytics.enabled ) ) )
+const canReadReport = computed( () => ! isFreeMode.value && analytics.analytics_supported !== false && !! analytics.report_eligible && ( !! analytics.data_from_main || ( !! analytics.eligible && !! analytics.enabled ) ) )
 const activationDescription = computed( () => {
 	if ( analytics.enabled ) return props.t( 'Eligible storefront searches are being collected for this store.' )
+	if ( analytics.analytics_supported === false ) return props.t( 'Search Analytics is available on dedicated Elasticsearch servers after the free trial.' )
 	if ( analytics.eligible ) return props.t( 'The agreement is accepted. Collection remains off until you activate it here.' )
 	return props.t( 'Accept the current Data Processing Agreement before activating collection.' )
 } )

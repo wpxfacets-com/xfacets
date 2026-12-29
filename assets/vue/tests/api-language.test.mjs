@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import api from './src/api.js'
+import api from '../src/api.js'
 
 test( 'facet requests retain the storefront language for Polylang REST routing', async () => {
 	const requestedUrls = []

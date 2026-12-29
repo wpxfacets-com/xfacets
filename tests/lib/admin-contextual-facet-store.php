@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213 admin fixture: the production facet model, subclasses, factory, facet datastore,
+ * admin fixture: the production facet model, subclasses, factory, facet datastore,
  * contextual resolver and filter-form admin class against an in-memory WordPress post/meta and
  * term store. Only WordPress, the filter form and the two WooCommerce base classes are stubbed;
  * the WooCommerce stubs follow its change tracking and meta rules (as in

@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213 performance gate (plan §3.4, decision Q3) on a FRESH facet-usage runtime:
+ * performance gate (plan §3.4, decision Q3) on a FRESH facet-usage runtime:
  *
  *   tests/integration/facet-usage/runtime.sh up
  *   tests/integration/facet-usage/runtime.sh wp eval-file tests/integration/contextual-facets/perf.php
@@ -72,12 +72,12 @@ $xft213_resume = get_option( 'xft213_perf_fixture' );
 $xft213_started = microtime( true );
 if ( ! $xft213_resume ) :
 wp_defer_term_counting( true );
-$xft213_root   = (int) wp_insert_term( 'XFT-213 PERF', 'product_cat', array( 'slug' => 'xft213-perf' ) )['term_id'];
+$xft213_root = (int) wp_insert_term( 'PERF', 'product_cat', array( 'slug' => 'xft213-perf' ) )['term_id'];
 $xft213_leaves = array();
 for ( $c = 0; $c < XFT213_PERF_CHILDREN; $c++ ) {
-	$child = (int) wp_insert_term( 'XFT-213 perf ' . $c, 'product_cat', array( 'slug' => 'xft213-perf-c' . $c, 'parent' => $xft213_root ) )['term_id'];
+	$child = (int) wp_insert_term( 'perf ' . $c, 'product_cat', array( 'slug' => 'xft213-perf-c' . $c, 'parent' => $xft213_root ) )['term_id'];
 	for ( $l = 0; $l < XFT213_PERF_LEAVES; $l++ ) {
-		$xft213_leaves[ $c ][] = (int) wp_insert_term( 'XFT-213 perf ' . $c . '-' . $l, 'product_cat', array( 'slug' => 'xft213-perf-c' . $c . '-' . $l, 'parent' => $child ) )['term_id'];
+		$xft213_leaves[ $c ][] = (int) wp_insert_term( 'perf ' . $c. '-' . $l, 'product_cat', array( 'slug' => 'xft213-perf-c' . $c. '-' . $l, 'parent' => $child ) )['term_id'];
 	}
 }
 for ( $n = 0; $n < XFT213_PERF_PRODUCTS; $n++ ) {
@@ -103,7 +103,7 @@ if ( $xft213_resume ) {
 	$xft213_pin  = (int) $xft213_resume['pin'];
 	$xft213_sub  = (int) $xft213_resume['sub'];
 } else {
-$xft213_form = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'XFT-213 perf' ), true );
+$xft213_form = (int) wp_insert_post( array( 'post_type' => 'xfacets_filter_form', 'post_status' => 'publish', 'post_title' => 'perf' ), true );
 $xft213_facet = static function ( string $slug, array $meta ) use ( $xft213_form ): int {
 	$id = (int) wp_insert_post( array( 'post_type' => 'xfacets_facet', 'post_status' => 'publish', 'post_title' => $slug, 'post_name' => $slug ), true );
 	foreach ( $meta + array( '_form_id' => $xft213_form ) as $key => $value ) {
@@ -303,4 +303,4 @@ register_shutdown_function(
 	}
 );
 
-xfacets_run( $tests, 'XFT-213 performance gate' );
+xfacets_run( $tests, 'performance gate' );

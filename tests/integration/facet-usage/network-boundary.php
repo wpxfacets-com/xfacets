@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: XFT-141 integration network boundary (test runtime only)
+ * Plugin Name: integration network boundary (test runtime only)
  * Description: Replaces the network for the facet-usage integration runtime. Never install on a real site.
  *
  * Loaded as a must-use plugin only by runtime.sh, and inert unless wp-config.php defines
@@ -40,7 +40,7 @@ function xft_int_boundary_state(): array {
 			'facet_usage_covered' => true,
 			'gateway_fault'       => null,
 			'control_plane_fault' => null,
-			// Changed only by the product-sync routes below (XFT-144 managed parity).
+			// Changed only by the product-sync routes below.
 			'index_mode'          => 'legacy_v1',
 			'manifest_revision'   => null,
 		),
@@ -124,7 +124,7 @@ function xft_int_control_plane( string $method, string $path, array $args ): arr
 				'dpa_current'                 => 'accepted_current' === $state['dpa_status'],
 				'index_mode'                  => $state['index_mode'],
 				'installation_id'             => (string) $body['installation_id'],
-				// 1000 unless a scenario raises it (the XFT-213 performance gate syncs 5000 products).
+				// 1000 unless a scenario raises it (the performance gate syncs 5000 products).
 				'product_limit'               => (int) ( $state['product_limit'] ?? 1000 ),
 				'revision'                    => $state['revision'],
 				'slot'                        => $state['slot'],
@@ -180,7 +180,7 @@ function xft_int_control_plane( string $method, string $path, array $args ): arr
 		return xft_int_json_response( 200, xft_int_assignment_payload( $slot, $revision ) );
 	}
 
-	// Product sync (XFT-144 managed parity): an unlimited plan, no index reset needed on the
+	// Product sync: an unlimited plan, no index reset needed on the
 	// throwaway node, and the connected acknowledgement. The revision never moves here.
 	if ( 'POST' === $method && in_array( $path, array( '/index-slots/quota', '/index-slots/connected', '/index-slots/reset-product', '/index-slots/mode' ), true ) ) {
 		if ( ! is_array( $body ) || ( $body['slot'] ?? null ) !== $state['slot'] || ( $body['expected_revision'] ?? null ) !== $state['revision'] ) {

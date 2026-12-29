@@ -102,7 +102,7 @@ $tests['merchant_copy_discloses_scope_risk_retention_and_separate_legal_duties']
 };
 
 $tests['the_agreement_gate_states_who_must_accept_and_where'] = static function () use ( $vue, $dpa_copy, $dpa_tab ): void {
-	// XFT-154 moved acceptance to the common DPA tab. Assert what the merchant is told there, and
+	// moved acceptance to the common DPA tab. Assert what the merchant is told there, and
 	// that Zero Results still names the gate and links to it instead of accepting anything itself.
 	foreach ( array(
 		'A Data Processing Agreement is required',

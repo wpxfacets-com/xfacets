@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-213 scope addition: the filter-form editor's `query_budget` notice, its support diagnostic and
+ * scope addition: the filter-form editor's `query_budget` notice, its support diagnostic and
  * its clear action, plus the broken-link notice data.
  *
  * Phase B's `XFacets_Query_Budget_Log` is stubbed with the agreed interface

@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-181 admin placement contracts: the menu order and Elastic Server visibility in every
+ * admin placement contracts: the menu order and Elastic Server visibility in every
  * connection state, the moved Settings bookmarks, the Connection tab bootstrap, and the two
  * settings forms that each save only their own settings behind the existing capability and nonce.
  *
@@ -311,7 +311,7 @@ namespace {
 	};
 
 	$tests['the_connection_tab_bootstrap_carries_a_pending_environment_without_license_or_list'] = static function (): void {
-		// XFT-197: a pending disconnect survives an inactive license and an unreachable control plane.
+		// a pending disconnect survives an inactive license and an unreachable control plane.
 		xf_nav_reset();
 		$GLOBALS['xf_nav_options']['xfacets_settings'] = xf_nav_stored();
 		xf_nav_state( 'missing' );

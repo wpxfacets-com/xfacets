@@ -1,6 +1,6 @@
 # Query Debugger — WordPress, gateway and browser integration
 
-XFT-81 end-to-end checks of the storefront Query Debugger: capture, Run, Check product, access,
+end-to-end checks of the storefront Query Debugger: capture, Run, Check product, access,
 failure paths and side effects. They reuse the disposable runtime of
 [`../facet-usage/`](../facet-usage/README.md) unchanged — its ownership marker, refusal rules,
 network boundary and `down` cleanup — and add only a scenario file and a browser driver.

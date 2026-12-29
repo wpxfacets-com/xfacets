@@ -1,4 +1,4 @@
-// Local Popular Facets in a real Chrome (XFT-164/165): consent, the first-party session cookie,
+// Local Popular Facets in a real Chrome: consent, the first-party session cookie,
 // duplicates and retries, cached pages, withdrawal, the disabled state and the admin switch.
 //
 //   XFT_INT_DIR=… runtime.sh popular && XFT_INT_DIR=… runtime.sh order   # fixture and pages
@@ -191,7 +191,7 @@ async function useBrand( tab, name ) {
 const enable = () => wpEval( '$r = ( new XFacets_Facet_Usage_Lifecycle() )->enable( XFacets_Facet_Usage_State::DISCLOSURE_CONFIRMATION ); echo is_wp_error( $r ) ? $r->get_error_code() : "on";' )
 
 // Free: no managed assignment or license; collection on for this address; the synthetic form is
-// the default one, which REST refinements resolve (XFT-146).
+// the default one, which REST refinements resolve.
 wpEval( 'delete_option( XFacets\\Indexables\\XFacets_Index_Slot_Assignment::OPTION_NAME ); $f = get_option( "xft143_int_fixture" ); update_option( "xfacets_default_filter_form_id", $f["form"]["id"] ); update_option( "xfacets_initial_form_setup", true ); echo "free";' )
 assert.equal( enable(), 'on' )
 const gatewayCalls = () => wpEval( 'echo substr_count( (string) file_get_contents( XFT_INT_STATE_DIR . "/http.jsonl" ), "facet-usage" );' )

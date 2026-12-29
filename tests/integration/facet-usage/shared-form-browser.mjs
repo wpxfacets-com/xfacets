@@ -1,4 +1,4 @@
-// One shared form, two categories, two orders, in a real Chrome (XFT-165).
+// One shared form, two categories, two orders, in a real Chrome.
 //
 //   XFT_INT_DIR=… runtime.sh shared-form       # leaves Pantaloni ordered, Geci iarnă configured
 //   XFT_INT_DIR=… runtime.sh serve &
@@ -165,7 +165,7 @@ const titles = `[ ...document.querySelectorAll( '.xfacets-form-app [data-facet-i
 const JACKETS = [ 'pret', 'umplutura', 'material', 'greutate', 'marime', 'culoare' ]
 const TROUSERS = [ 'pret', 'marime', 'material', 'culoare' ]
 
-// REST refinements resolve only the default form (XFT-146): the shared form is the default one
+// REST refinements resolve only the default form: the shared form is the default one
 // for this run, as it is on a store where one form holds every facet. Collection stays off.
 const previousDefault = wpEval( 'echo (int) get_option( "xfacets_default_filter_form_id" );' )
 wpEval( `update_option( "xfacets_default_filter_form_id", ${ form.id } ); update_option( "xfacets_initial_form_setup", true ); echo "default";` )

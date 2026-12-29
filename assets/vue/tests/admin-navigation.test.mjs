@@ -1,34 +1,34 @@
-// XFT-181 admin placement: the shared navigation order, the Filter forms tabs, and the editor
+// admin placement: the shared navigation order, the Filter forms tabs, and the editor
 // taking over an order the Popular Facets report stored instead of keeping the one it loaded.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { applyStoredOrder, filterFormTabParams, normalizeFilterFormTab, reportRequestConfig } from './src/apps/admin/filter-form-tabs.js'
-import { replaceUrlParams } from './src/apps/admin/url-state.js'
+import { applyStoredOrder, filterFormTabParams, normalizeFilterFormTab, reportRequestConfig } from '../src/apps/admin/filter-form-tabs.js'
+import { replaceUrlParams } from '../src/apps/admin/url-state.js'
 
 const source = ( path ) => readFileSync( new URL( path, import.meta.url ), 'utf8' )
 
 test( 'every app bar lists Filter forms, Elastic Server, Sync, Settings, with no hidden item', () => {
-	const bar = source( './src/components/admin/AppBar.vue' )
+	const bar = source( '../src/components/admin/AppBar.vue' )
 	const nav = bar.slice( bar.indexOf( '<nav' ), bar.indexOf( '</nav>' ) )
 	assert.deepEqual( [ ...nav.matchAll( /:href="urls\.(\w+)"/g ) ].map( ( match ) => match[ 1 ] ), [ 'filter_forms', 'elastic_server', 'sync', 'settings' ] )
 	assert.equal( /v-if|v-show/.test( nav ), false )
 	for ( const app of [ 'FilterFormApp', 'ElasticServerAdminApp', 'SyncAdminApp', 'SettingsAdminApp' ] ) {
-		const appSource = source( `./src/apps/admin/${ app }.vue` )
+		const appSource = source( `../src/apps/admin/${ app }.vue` )
 		assert.match( appSource, /<AppBar[\s\S]*?active=/, `${ app } has no app bar` )
 		assert.equal( appSource.includes( 'elastic-server-visible' ), false, `${ app } can still hide Elastic Server` )
 	}
 } )
 
 test( 'the moved tabs live on their new pages only', () => {
-	const settings = source( './src/apps/admin/SettingsAdminApp.vue' )
+	const settings = source( '../src/apps/admin/SettingsAdminApp.vue' )
 	assert.equal( /popular-facets|FacetUsageTab|ConnectionTab|ElasticServerTab/.test( settings ), false )
 	assert.match( settings, /name="settings_section" value="settings"/ )
-	const elastic = source( './src/apps/admin/ElasticServerAdminApp.vue' )
+	const elastic = source( '../src/apps/admin/ElasticServerAdminApp.vue' )
 	assert.match( elastic, /<TabPanel name="connection"[\s\S]*?<form[^>]*method="post"[\s\S]*?name="settings_section" value="connection"[\s\S]*?<ConnectionTab/ )
 	// The connection form wraps the Connection tab only; no other tab can submit into it.
 	assert.equal( ( elastic.match( /<form/g ) || [] ).length, 1 )
-	const forms = source( './src/apps/admin/FilterFormApp.vue' )
+	const forms = source( '../src/apps/admin/FilterFormApp.vue' )
 	assert.match( forms, /<TabPanel name="popular-facets"[\s\S]*?<FacetUsageTab/ )
 } )
 

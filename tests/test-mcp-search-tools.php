@@ -1,6 +1,6 @@
 <?php
 /**
- * Site MCP server, Elasticsearch tools (XFT-229): ability arguments, input and output schemas,
+ * Site MCP server, Elasticsearch tools: ability arguments, input and output schemas,
  * fixed error codes, truncation, engine/fallback mapping, the failure matrix through the gateway
  * client's transport seam, the per-user budget, the leak scan and the write/side-effect audit.
  *

@@ -1,4 +1,4 @@
-// XFT-184: the Zero Results report's Add synonym shortcut. A row opens the existing Synonyms
+// the Zero Results report's Add synonym shortcut. A row opens the existing Synonyms
 // editor in exactly its own catalogue language, or not at all; nothing is saved or deployed.
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -9,7 +9,7 @@ import {
 	resolveSynonymLanguage,
 	rowSynonymShortcut,
 	synonymTermProblem,
-} from './src/apps/admin/elastic-server/zero-result-synonym.js'
+} from '../src/apps/admin/elastic-server/zero-result-synonym.js'
 
 const source = ( path ) => readFileSync( new URL( path, import.meta.url ), 'utf8' )
 const languages = [ { language: 'de', locale: 'de_DE' }, { language: 'en', locale: 'en_US' } ]
@@ -74,7 +74,7 @@ test( 'Data from Main, unsupported synonyms and no languages hide the shortcut w
 } )
 
 test( 'the report renders the query as text and hands only validated values to the editor', () => {
-	const report = source( './src/apps/admin/elastic-server/ZeroResultsTab.vue' )
+	const report = source( '../src/apps/admin/elastic-server/ZeroResultsTab.vue' )
 	assert.equal( /v-html|innerHTML/.test( report ), false )
 	assert.match( report, /<strong :id="`xfacets-zero-query-\$\{ index \}`">\{\{ row\.query \}\}<\/strong>/ )
 	assert.match( report, /openSynonymEditor\( \{ query: shortcut\.query, language: shortcut\.language\.language \} \)/ )
@@ -84,7 +84,7 @@ test( 'the report renders the query as text and hands only validated values to t
 } )
 
 test( 'the editor opens through the existing add flow, without a request, save or deploy', () => {
-	const tab = source( './src/apps/admin/elastic-server/SynonymsTab.vue' )
+	const tab = source( '../src/apps/admin/elastic-server/SynonymsTab.vue' )
 	const open = tab.slice( tab.indexOf( 'function openFromReport' ), tab.indexOf( 'defineExpose' ) )
 	assert.equal( /postAction|request\(|saveRule|deployNow/.test( open ), false )
 	assert.match( open, /if \( editorOpen\.value \) \{[\s\S]*?return 'busy'/ )
@@ -97,9 +97,9 @@ test( 'the editor opens through the existing add flow, without a request, save o
 } )
 
 test( 'both tabs stay mounted and the app switches tabs only after the editor opened', () => {
-	const app = source( './src/apps/admin/ElasticServerAdminApp.vue' )
+	const app = source( '../src/apps/admin/ElasticServerAdminApp.vue' )
 	assert.match( app, /<SynonymsTab ref="synonymsTab"/ )
 	assert.match( app, /:open-synonym-editor="addSynonymFromReport"/ )
 	assert.match( app, /if \( result === 'opened' \) \{\s*setTab\( 'synonyms' \)/ )
-	assert.match( source( './src/components/admin/TabPanel.vue' ), /v-show="active === name"/ )
+	assert.match( source( '../src/components/admin/TabPanel.vue' ), /v-show="active === name"/ )
 } )

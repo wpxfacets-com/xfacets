@@ -1,6 +1,6 @@
 <?php
 /**
- * XFT-188: admin value suggestions for swatch mappings are bounded, exact and honest.
+ * admin value suggestions for swatch mappings are bounded, exact and honest.
  *
  * Runs `XFacets_Swatch_Value_Provider::meta_values()` against real SQL on the repository's SQLite
  * `$wpdb` (tests/lib/class-wpdb-sqlite-stub.php), recording every statement and every byte it

@@ -47,7 +47,7 @@ final class XFacets_Facet_Usage_Report_Reader {
 	public static function build( array $selection ) {
 		$form    = xfacets_get_filter_form( $selection['form_id'] );
 		$context = array_merge( $selection, self::labels( $selection['form_id'], $selection['category_id'] ) );
-		// Only the site's Filters (the default form) is reported (XFT-146). Usage stored for
+		// Only the site's default Filters form is reported. Usage stored for
 		// another form is kept, not read.
 		if ( ! $form->get_id() || (int) xfacets_get_default_filter_form_id() !== $selection['form_id'] ) {
 			return array(
@@ -70,7 +70,7 @@ final class XFacets_Facet_Usage_Report_Reader {
 			return $response;
 		}
 
-		// The report shows and suggests from the scope's effective order and pins (XFT-144), and
+		// The report shows and suggests from the scope's effective order and pins, and
 		// counts positions over the facets shoppers see in this category.
 		$no_category = XFacets_Facet_Scope::NO_CATEGORY === $selection['category_id'];
 		$order       = $no_category

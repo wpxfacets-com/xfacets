@@ -37,6 +37,7 @@ final class XFacets_Gateway_Client {
 	const SYNONYM_DEPLOY_CONTRACT_VERSION = 1;
 	const ENTITLEMENT_TRANSIENT           = 'xfacets_gateway_entitlement_v1';
 	const CAPABILITIES_TRANSIENT          = 'xfacets_gateway_capabilities_v1';
+	const ANALYTICS_CAPABILITY_TRANSIENT  = 'xfacets_gateway_analytics_capability_v1';
 
 	/**
 	 * Request header listing optional status capabilities this client understands.
@@ -271,7 +272,7 @@ final class XFacets_Gateway_Client {
 	}
 
 	/** @return array|WP_Error */
-	private function read_status( bool $observe_semantic = false ) {
+	private function read_status( bool $observe_semantic = false, bool $retried = false ) {
 		if ( ! $this->enabled ) {
 			return $this->error( 'disabled', 'The managed gateway transport is not enabled.' );
 		}
@@ -317,6 +318,14 @@ final class XFacets_Gateway_Client {
 		$status = (int) wp_remote_retrieve_response_code( $response );
 		$body   = wp_remote_retrieve_body( $response );
 		if ( 200 !== $status ) {
+			$decoded_error = is_string( $body ) && 65536 >= strlen( $body ) ? json_decode( $body, true ) : null;
+			$remote_code   = $this->remote_error_code_from_decoded( $decoded_error );
+			if ( $this->is_cutover_error( $status, $remote_code ) ) {
+				$reconciled = $this->handle_cutover_error( $assignment );
+				if ( ! $observe_semantic && ! $retried && $reconciled ) {
+					return $this->read_status( false, true );
+				}
+			}
 			return $this->error( 'request_failed', 'The managed gateway rejected the status request.', $status );
 		}
 		if ( ! is_string( $body ) || 65536 < strlen( $body ) ) {
@@ -327,6 +336,24 @@ final class XFacets_Gateway_Client {
 		$semantic = is_array( $decoded ) && array_key_exists( 'semantic_search', $decoded ) ? $decoded['semantic_search'] : null;
 		if ( $observe_semantic && is_array( $decoded ) ) {
 			unset( $decoded['semantic_search'] );
+		}
+		// When a cutover reset the slot after the local entitlement cache already expired, the new
+		// dedicated gateway can return 200 with committed_manifest_revision=null while this site
+		// still holds the pre-cutover committed manifest. Reconcile strictly via the control plane.
+		if (
+			! $observe_semantic
+			&& ! $retried
+			&& is_array( $decoded )
+			&& self::API_VERSION === ( $decoded['api_version'] ?? null )
+			&& $assignment->slot() === ( $decoded['slot'] ?? null )
+			&& null !== $assignment->committed_manifest_revision()
+			&& array_key_exists( 'committed_manifest_revision', $decoded )
+			&& null === $decoded['committed_manifest_revision']
+			&& null === $this->debug_deadline
+			&& $this->remaining_listing_time() > 0
+			&& $this->reconcile_assignment_from_control_plane( $assignment )
+		) {
+			return $this->read_status( false, true );
 		}
 		if ( ! is_array( $decoded ) || ! XFacets_Gateway_Payload_Validator::valid_status( $decoded, $assignment, null !== $this->submitted_search ) ) {
 			return $this->error( 'invalid_response', 'The managed gateway status does not match the expected contract.' );
@@ -339,12 +366,18 @@ final class XFacets_Gateway_Client {
 			return $decoded;
 		}
 
+		$now = ( $this->clock )();
 		XFacets_Gateway_Entitlement_Cache::cache_search_capabilities(
 			$assignment,
-			( $this->clock )(),
+			$now,
 			(bool) ( $decoded['capabilities']['suggestions'] ?? false ),
 			(bool) ( $decoded['capabilities']['query_dsl_v1'] ?? false ),
 			true === ( $decoded['capabilities'][ self::SUGGESTION_MATCHES_CAPABILITY ] ?? null )
+		);
+		XFacets_Gateway_Entitlement_Cache::cache_analytics_capability(
+			$assignment,
+			$now,
+			true === ( $decoded['capabilities']['analytics'] ?? false )
 		);
 
 		return $decoded;
@@ -412,6 +445,41 @@ final class XFacets_Gateway_Client {
 
 		$status = $this->status();
 		return ! is_wp_error( $status ) && true === ( $status['capabilities']['query_dsl_v1'] ?? false );
+	}
+
+	/**
+	 * Read the cached gateway Search Analytics capability without network I/O.
+	 *
+	 * Returns null when uncached or disabled so admin bootstrap paths stay non-blocking.
+	 */
+	public function cached_analytics_capability(): ?bool {
+		if ( ! $this->enabled ) {
+			return null;
+		}
+		$assignment = XFacets_Index_Slot_Assignment::current();
+		if ( ! $assignment ) {
+			return null;
+		}
+
+		return XFacets_Gateway_Entitlement_Cache::read_analytics_capability( $assignment, ( $this->clock )() );
+	}
+
+	/** Whether the assigned managed gateway advertises Search Analytics support. */
+	public function analytics_available(): bool {
+		if ( ! $this->enabled ) {
+			return false;
+		}
+		$assignment = XFacets_Index_Slot_Assignment::current();
+		if ( ! $assignment ) {
+			return false;
+		}
+		$cached = XFacets_Gateway_Entitlement_Cache::read_analytics_capability( $assignment, ( $this->clock )() );
+		if ( null !== $cached ) {
+			return $cached;
+		}
+
+		$status = $this->status();
+		return ! is_wp_error( $status ) && true === ( $status['capabilities']['analytics'] ?? false );
 	}
 
 	/** Start one atomic full sync across the complete language manifest. */
@@ -1477,10 +1545,10 @@ final class XFacets_Gateway_Client {
 			}
 		}
 		if ( ! in_array( $status, $success_codes, true ) ) {
-			$remote_code = is_array( $decoded ) && is_string( $decoded['error']['code'] ?? null )
-				&& 1 === preg_match( '/^[a-z][a-z0-9_]{0,63}$/', $decoded['error']['code'] )
-				? $decoded['error']['code']
-				: 'request_failed';
+			$remote_code = $this->remote_error_code_from_decoded( $decoded );
+			if ( $this->is_cutover_error( $status, $remote_code ) ) {
+				$this->handle_cutover_error( $assignment );
+			}
 			return $this->error( $remote_code, 'The managed gateway rejected the request.', $status );
 		}
 		if ( ! is_array( $decoded ) || array_is_list( $decoded ) ) {
@@ -1488,6 +1556,105 @@ final class XFacets_Gateway_Client {
 		}
 
 		return $decoded;
+	}
+
+	/** Extract a safe gateway error code from a decoded error envelope. */
+	private function remote_error_code_from_decoded( $decoded ): string {
+		return is_array( $decoded ) && is_string( $decoded['error']['code'] ?? null )
+			&& 1 === preg_match( '/^[a-z][a-z0-9_]{0,63}$/', $decoded['error']['code'] )
+			? $decoded['error']['code']
+			: 'request_failed';
+	}
+
+	/** Whether a gateway refusal indicates a server cutover or manifest reset. */
+	private function is_cutover_error( int $status, string $remote_code ): bool {
+		return ( 403 === $status && 'tenant_fenced' === $remote_code )
+			|| ( 409 === $status && 'stale_manifest_revision' === $remote_code );
+	}
+
+	/**
+	 * Flush cached entitlement/capabilities and reconcile the local slot assignment via the
+	 * authoritative control plane when not constrained by Query Debugger or an exhausted budget.
+	 */
+	private function handle_cutover_error( XFacets_Index_Slot_Assignment $assignment ): bool {
+		$this->flush_entitlement();
+		if ( null !== $this->debug_deadline || $this->remaining_listing_time() <= 0 ) {
+			return false;
+		}
+
+		return $this->reconcile_assignment_from_control_plane( $assignment );
+	}
+
+	/**
+	 * Reconcile a stale local slot assignment against `list_slots()` after a server cutover
+	 * (`sync_required` + `committed_manifest_revision = null`) or newer committed manifest.
+	 */
+	private function reconcile_assignment_from_control_plane( XFacets_Index_Slot_Assignment $assignment ): bool {
+		if ( ! method_exists( $this->control_plane, 'list_slots' ) ) {
+			return false;
+		}
+
+		$state = $this->control_plane->list_slots();
+		if ( is_wp_error( $state ) || ! is_array( $state ) ) {
+			return false;
+		}
+
+		$revision = $state['revision'] ?? null;
+		$slots    = $state['slots'] ?? null;
+		if ( ! is_int( $revision ) || $revision <= $assignment->revision() || ! is_array( $slots ) ) {
+			return false;
+		}
+
+		$row = null;
+		foreach ( $slots as $candidate ) {
+			if ( is_array( $candidate ) && ( $candidate['slot'] ?? null ) === $assignment->slot() ) {
+				$row = $candidate;
+				break;
+			}
+		}
+		if ( null === $row ) {
+			return false;
+		}
+
+		$connection_state = $row['connection_state'] ?? null;
+		$manifest         = $row['committed_manifest_revision'] ?? null;
+		if ( 'sync_required' !== $connection_state && 'connected' !== $connection_state ) {
+			return false;
+		}
+		if ( 'sync_required' === $connection_state && null !== $manifest ) {
+			return false;
+		}
+		if ( 'connected' === $connection_state && ( ! is_int( $manifest ) || 1 > $manifest ) ) {
+			return false;
+		}
+
+		$next_data                                = $assignment->to_array();
+		$next_data['assignment_revision']         = $revision;
+		$next_data['label']                       = is_string( $row['label'] ?? null ) && '' !== trim( $row['label'] ) ? trim( $row['label'] ) : $assignment->label();
+		$next_data['requires_full_sync']          = 'sync_required' === $connection_state;
+		$next_data['committed_manifest_revision'] = $manifest;
+		if ( is_string( $row['index_mode'] ?? null ) && '' !== $row['index_mode'] ) {
+			$next_data['index_mode'] = $row['index_mode'];
+		}
+
+		$updated = XFacets_Index_Slot_Assignment::from_array( $next_data );
+		if ( is_wp_error( $updated ) ) {
+			return false;
+		}
+
+		$stored = XFacets_Index_Slot_Assignment::replace( $assignment, $updated );
+		XFacets_Index_Slot_Datastore::reset_memo();
+		if ( is_wp_error( $stored ) ) {
+			$current = XFacets_Index_Slot_Assignment::current();
+			if ( $current instanceof XFacets_Index_Slot_Assignment && $current->revision() > $assignment->revision() ) {
+				$this->flush_entitlement();
+				return true;
+			}
+			return false;
+		}
+
+		$this->flush_entitlement();
+		return true;
 	}
 
 	/** @return string|WP_Error */

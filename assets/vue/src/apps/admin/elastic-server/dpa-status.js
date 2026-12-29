@@ -1,4 +1,4 @@
-// Pure view helpers for the subscription-level Data Processing Agreement (XFT-154). The status is
+// Pure view helpers for the subscription-level Data Processing Agreement. The status is
 // always the server-derived {status, version, accept_url} object; nothing here decides acceptance
 // or eligibility, and nothing here enables collection. Titles and details are translation keys.
 //

@@ -1,4 +1,4 @@
-// XFT-181 QA: the Popular Facets report and the facet editor share the Filter forms page. When the
+// the Popular Facets report and the facet editor share the Filter forms page. When the
 // report stores a new default order while the editor has a category open that inherits it, the
 // editor must read that category again — locked while it reads — before anything can be dragged.
 // Otherwise it keeps the old list at version 0, and a drag stores that stale list as the category's
@@ -11,7 +11,7 @@ import assert from 'node:assert/strict'
 import { register } from 'node:module'
 
 // The composables import through the Vite `@/` alias and without extensions.
-const src = new URL( './src/', import.meta.url ).href
+const src = new URL( '../src/', import.meta.url ).href
 register( 'data:text/javascript,' + encodeURIComponent( `
 export async function resolve( specifier, context, next ) {
 	if ( specifier.startsWith( '@/' ) ) {
@@ -22,8 +22,8 @@ export async function resolve( specifier, context, next ) {
 }` ) )
 
 const { reactive, nextTick } = await import( 'vue' )
-const { useCategoryOrder } = await import( './src/composables/useCategoryOrder.js' )
-const { adoptReportOrder } = await import( './src/apps/admin/filter-form-tabs.js' )
+const { useCategoryOrder } = await import( '../src/composables/useCategoryOrder.js' )
+const { adoptReportOrder } = await import( '../src/apps/admin/filter-form-tabs.js' )
 
 /** The stored orders of form 84: the shared default, and category 21 without an order of its own. */
 function server() {

@@ -1,5 +1,5 @@
 // Delivery of queued facet-usage events to this site's own
-// `POST /xfacets/v1/facet-usage/events` (XFT-142, local since XFT-164).
+// `POST /xfacets/v1/facet-usage/events`.
 //
 // Batches of at most 20 events leave the tab as `text/plain` JSON, which needs no CORS preflight
 // and lets `navigator.sendBeacon()` deliver the last batch while the page unloads. Requests are

@@ -1,12 +1,12 @@
-// XFT-188: one refinement per native activation of a facet row's include input, and a Space press
+// one refinement per native activation of a facet row's include input, and a Space press
 // that turns a selected radio off can never leave the facet unable to refine. Exercises the real
 // `includeActivation.js` with recorded events and a window that keeps its listeners, in the order a
 // browser dispatches them. The same behaviour runs in real Chrome in
 // `tests/integration/swatches/storefront-browser.mjs`.
-// Run: node --test assets/vue/*.test.mjs
+// Run: node --test assets/vue/tests/*.test.mjs
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createIncludeActivation } from './src/components/composable/includeActivation.js'
+import { createIncludeActivation } from '../src/components/composable/includeActivation.js'
 
 function harness( { radio = true, selected = null } = {} ) {
 	const state = { selected: radio ? selected : new Set( selected ? [ selected ] : [] ), calls: [], prevented: [] }
