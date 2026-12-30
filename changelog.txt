@@ -1,5 +1,10 @@
 *** XFacets — Advanced Product Filters for WooCommerce ***
 
+2026-12-30 - version 0.2.3
+
+* Fix Managed Elasticsearch date sorting so `published` and `latest` sort keys map to the indexed `post_date` field rather than an unmapped field name.
+* Add deterministic product ID tie-breaking (`p.ID`) to local WordPress fallback `price` and `date`/`published`/`latest` sorting so paginated pages remain stable when products share identical prices or timestamps.
+
 2026-12-29 - version 0.2.2
 
 * Add opt-in variation-level product attribute and stock matching (XFacets → Settings → General → Match variation attributes and stock, off by default): requires a single visible, purchasable variation to satisfy selected product attributes and stock status together across both Managed Elasticsearch and the free WordPress fallback, with accurate disjunctive sidebar counts, wildcard ("Any value") support without double-counting, and non-variation parent attribute support — with no reindex required.

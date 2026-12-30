@@ -4,7 +4,7 @@ Tags: woocommerce, product filters, faceted search, elasticsearch, ajax filter
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -128,6 +128,10 @@ Full third-party license notices are shipped in `THIRD-PARTY-NOTICES.txt`, inclu
 5. Optional Managed Elasticsearch connection, Search Bar, and Synonyms settings (`XFacets → Elastic Server`).
 
 == Changelog ==
+
+= 0.2.3 =
+* Fix Managed Elasticsearch date sorting so `published` and `latest` sort keys map to the indexed `post_date` field rather than an unmapped field name.
+* Add deterministic product ID tie-breaking (`p.ID`) to local WordPress fallback `price` and `date`/`published`/`latest` sorting so paginated pages remain stable when products share identical prices or timestamps.
 
 = 0.2.2 =
 * Add opt-in variation-level product attribute and stock matching (**XFacets → Settings → General → Match variation attributes and stock**, off by default): requires a single visible, purchasable variation to satisfy selected product attributes and stock status together across both Managed Elasticsearch and the free WordPress fallback, with accurate disjunctive sidebar counts, wildcard ("Any value") support without double-counting, and non-variation parent attribute support — with no reindex required.

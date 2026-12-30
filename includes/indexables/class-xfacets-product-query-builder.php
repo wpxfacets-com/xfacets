@@ -810,7 +810,7 @@ class XFacets_Product_Query_Builder implements XFacets_Abstract_Query_Builder {
 						'order' => $order,
 					),
 				);
-			} elseif ( 'date' === $orderby ) {
+			} elseif ( in_array( $orderby, array( 'date', 'published', 'latest' ), true ) ) {
 				$sort[] = array(
 					'post_date' => array(
 						'order' => $order,

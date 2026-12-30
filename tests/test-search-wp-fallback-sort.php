@@ -45,13 +45,13 @@ $tests['latest_published_date_and_modified_use_real_wp_posts_columns'] = static 
 	$query = xfacets_test_wp_query_sort_instance();
 
 	$cases = array(
-		'latest'         => ' ORDER BY p.post_date DESC',
-		'latest-desc'    => ' ORDER BY p.post_date DESC',
-		'latest-asc'     => ' ORDER BY p.post_date ASC',
-		'published'      => ' ORDER BY p.post_date DESC',
-		'published-asc'  => ' ORDER BY p.post_date ASC',
-		'published-desc' => ' ORDER BY p.post_date DESC',
-		'date'           => ' ORDER BY p.post_date DESC',
+		'latest'         => ' ORDER BY p.post_date DESC, p.ID DESC',
+		'latest-desc'    => ' ORDER BY p.post_date DESC, p.ID DESC',
+		'latest-asc'     => ' ORDER BY p.post_date ASC, p.ID ASC',
+		'published'      => ' ORDER BY p.post_date DESC, p.ID DESC',
+		'published-asc'  => ' ORDER BY p.post_date ASC, p.ID ASC',
+		'published-desc' => ' ORDER BY p.post_date DESC, p.ID DESC',
+		'date'           => ' ORDER BY p.post_date DESC, p.ID DESC',
 		'modified'       => ' ORDER BY p.post_modified DESC',
 		'modified-asc'   => ' ORDER BY p.post_modified ASC',
 	);
@@ -67,9 +67,9 @@ $tests['price_menu_order_popularity_rating_and_title_are_supported'] = static fu
 	$query = xfacets_test_wp_query_sort_instance();
 
 	$cases = array(
-		'price'           => ' ORDER BY p_meta_lookup.min_price ASC',
-		'price-asc'       => ' ORDER BY p_meta_lookup.min_price ASC',
-		'price-desc'      => ' ORDER BY p_meta_lookup.min_price DESC',
+		'price'           => ' ORDER BY p_meta_lookup.min_price ASC, p.ID ASC',
+		'price-asc'       => ' ORDER BY p_meta_lookup.min_price ASC, p.ID ASC',
+		'price-desc'      => ' ORDER BY p_meta_lookup.min_price DESC, p.ID DESC',
 		'menu_order'      => ' ORDER BY p.menu_order ASC, p.post_title ASC',
 		'menu_order-desc' => ' ORDER BY p.menu_order DESC, p.post_title ASC',
 		'popularity'      => ' ORDER BY p_meta_lookup.total_sales DESC, p.ID DESC',
@@ -92,7 +92,7 @@ $tests['unknown_sort_or_injection_payload_falls_back_safely'] = static function 
 		'Unknown sort key did not fall back to relevance.'
 	);
 	xfacets_same(
-		' ORDER BY p_meta_lookup.min_price ASC',
+		' ORDER BY p_meta_lookup.min_price ASC, p.ID ASC',
 		$query->build_order_clause( 'price-desc; DROP TABLE wp_posts' ),
 		'Unallowlisted sort direction was interpolated into SQL.'
 	);

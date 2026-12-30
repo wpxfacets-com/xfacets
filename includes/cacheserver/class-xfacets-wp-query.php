@@ -245,13 +245,15 @@ class XFacets_WP_Query {
 
 		switch ( $orderby ) {
 			case 'price':
-				$clause = 'p_meta_lookup.min_price ' . ( '' !== $direction ? $direction : 'ASC' );
+				$resolved_direction = '' !== $direction ? $direction : 'ASC';
+				$clause             = 'p_meta_lookup.min_price ' . $resolved_direction . ', p.ID ' . $resolved_direction;
 				break;
 
 			case 'latest':
 			case 'published':
 			case 'date':
-				$clause = 'p.post_date ' . ( '' !== $direction ? $direction : 'DESC' );
+				$resolved_direction = '' !== $direction ? $direction : 'DESC';
+				$clause             = 'p.post_date ' . $resolved_direction . ', p.ID ' . $resolved_direction;
 				break;
 
 			case 'modified':
